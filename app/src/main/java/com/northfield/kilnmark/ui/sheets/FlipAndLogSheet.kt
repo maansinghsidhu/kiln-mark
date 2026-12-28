@@ -68,8 +68,6 @@ fun FlipAndLogSheet(
     onImportJson: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val calc = state.flipCalculation
-
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -82,114 +80,18 @@ fun FlipAndLogSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.sheet_flip_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_flip_sheet"),
-                ) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
-                }
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = state.flipPurchaseText,
-                    onValueChange = { onUpdateFlipField(it, null, null, null, null) },
-                    label = { Text(stringResource(R.string.label_purchase_price)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("input_flip_purchase"),
-                )
-                OutlinedTextField(
-                    value = state.flipSaleText,
-                    onValueChange = { onUpdateFlipField(null, it, null, null, null) },
-                    label = { Text(stringResource(R.string.label_sale_price)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("input_flip_sale"),
-                )
-                OutlinedTextField(
-                    value = state.flipShippingText,
-                    onValueChange = { onUpdateFlipField(null, null, it, null, null) },
-                    label = { Text(stringResource(R.string.label_shipping_cost)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("input_flip_shipping"),
-                )
-            }
-
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(PlatformPreset.entries, key = { it.name }) { preset ->
-                    FilterChip(
-                        selected = state.flipPlatform == preset,
-                        onClick = { onUpdateFlipField(null, null, null, null, preset) },
-                        label = { Text(preset.label) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    )
-                }
-            }
-
-            FlipMetricsSummaryCard(
-                netProfit = calc.netProfit,
-                roiPercent = calc.roiPercent,
-                breakeven = calc.breakevenSalePrice,
-                rating = calc.rating,
+            FlipSheetHeader(onDismiss = onDismiss)
+            FlipCalculatorSection(
+                state = state,
+                onUpdateFlipField = onUpdateFlipField,
+                onPickPhoto = onPickPhoto,
+                onLogCurrentFind = onLogCurrentFind,
             )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onPickPhoto,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_pick_find_photo"),
-                ) {
-                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_pick_photo),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-                Button(
-                    onClick = onLogCurrentFind,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_log_current_find"),
-                ) {
-                    Text(stringResource(R.string.action_log_current_find))
-                }
-            }
-
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
             Text(
                 text = "${stringResource(R.string.section_saved_finds)} (${state.finds.size})",
                 style = MaterialTheme.typography.titleMedium,
             )
-
             ExportActionStrip(
                 onExportCsv = onExportCsv,
                 onExportPlainText = onExportPlainText,
@@ -197,37 +99,152 @@ fun FlipAndLogSheet(
                 onExportJson = onExportJson,
                 onImportJson = onImportJson,
             )
+            SavedFindsListSection(finds = state.finds, onDeleteFind = onDeleteFind)
+        }
+    }
+}
 
-            if (state.finds.isEmpty()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.empty_finds_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        text = stringResource(R.string.empty_finds_body),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            } else {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 220.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    items(state.finds, key = { it.id }) { find ->
-                        SavedFindRow(find = find, onDelete = { onDeleteFind(find.id) })
-                    }
-                }
+@Composable
+private fun FlipSheetHeader(onDismiss: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.sheet_flip_title),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("btn_close_flip_sheet"),
+        ) {
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
+        }
+    }
+}
+
+@Composable
+private fun FlipCalculatorSection(
+    state: KilnMarkUiState,
+    onUpdateFlipField: (String?, String?, String?, String?, PlatformPreset?) -> Unit,
+    onPickPhoto: () -> Unit,
+    onLogCurrentFind: () -> Unit,
+) {
+    val calc = state.flipCalculation
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedTextField(
+            value = state.flipPurchaseText,
+            onValueChange = { onUpdateFlipField(it, null, null, null, null) },
+            label = { Text(stringResource(R.string.label_purchase_price)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("input_flip_purchase"),
+        )
+        OutlinedTextField(
+            value = state.flipSaleText,
+            onValueChange = { onUpdateFlipField(null, it, null, null, null) },
+            label = { Text(stringResource(R.string.label_sale_price)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("input_flip_sale"),
+        )
+        OutlinedTextField(
+            value = state.flipShippingText,
+            onValueChange = { onUpdateFlipField(null, null, it, null, null) },
+            label = { Text(stringResource(R.string.label_shipping_cost)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("input_flip_shipping"),
+        )
+    }
+
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        items(PlatformPreset.entries, key = { it.name }) { preset ->
+            FilterChip(
+                selected = state.flipPlatform == preset,
+                onClick = { onUpdateFlipField(null, null, null, null, preset) },
+                label = { Text(preset.label) },
+                modifier = Modifier.heightIn(min = 48.dp),
+            )
+        }
+    }
+
+    FlipMetricsSummaryCard(calc.netProfit, calc.roiPercent, calc.breakevenSalePrice, calc.rating)
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onPickPhoto,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_pick_find_photo"),
+        ) {
+            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
+            Text(
+                text = stringResource(R.string.action_pick_photo),
+                modifier = Modifier.padding(start = 6.dp),
+            )
+        }
+        Button(
+            onClick = onLogCurrentFind,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_log_current_find"),
+        ) {
+            Text(stringResource(R.string.action_log_current_find))
+        }
+    }
+}
+
+@Composable
+private fun SavedFindsListSection(
+    finds: List<ThriftFindEntity>,
+    onDeleteFind: (String) -> Unit,
+) {
+    if (finds.isEmpty()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.empty_finds_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(R.string.empty_finds_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    } else {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 220.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(finds, key = { it.id }) { find ->
+                SavedFindRow(find = find, onDelete = { onDeleteFind(find.id) })
             }
         }
     }
@@ -282,8 +299,9 @@ private fun FlipMetricsSummaryCard(
             )
         }
         Column(horizontalAlignment = Alignment.End) {
+            val beText = String.format(Locale.US, "%.2f", breakeven)
             Text(
-                text = "${stringResource(R.string.label_breakeven)} $${String.format(Locale.US, "%.2f", breakeven)}",
+                text = "${stringResource(R.string.label_breakeven)} $$beText",
                 style = MaterialTheme.typography.labelMedium.tabular(),
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
             )

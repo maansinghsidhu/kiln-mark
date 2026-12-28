@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.kilnmark.R
 import com.northfield.kilnmark.data.billing.BillingPlanType
+import com.northfield.kilnmark.data.billing.ProPlanDisplay
 import com.northfield.kilnmark.ui.KilnMarkUiState
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -66,139 +67,167 @@ fun SettingsSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.sheet_settings_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_settings_sheet"),
-                ) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
-                }
-            }
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.section_pro_status),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    text = stringResource(
-                        if (state.billing.isProUnlocked) R.string.badge_pro_active else R.string.badge_free_tier,
-                    ),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Button(
-                    onClick = onOpenPaywall,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_open_paywall"),
-                ) {
-                    Text(stringResource(R.string.action_manage_pro))
-                }
-
-                SettingsToggleRow(
-                    label = stringResource(R.string.label_debug_pro_preview),
-                    checked = state.billing.isDebugProPreview,
-                    onCheckedChange = onToggleDebugProPreview,
-                    testTagName = "switch_debug_pro_preview",
-                )
-            }
-
+            SheetTitleCloseRow(
+                title = stringResource(R.string.sheet_settings_title),
+                closeTag = "btn_close_settings_sheet",
+                onDismiss = onDismiss,
+            )
+            ProStatusSettingsCard(
+                isPro = state.billing.isProUnlocked,
+                isDebugPreview = state.billing.isDebugProPreview,
+                onOpenPaywall = onOpenPaywall,
+                onToggleDebugProPreview = onToggleDebugProPreview,
+            )
             SettingsToggleRow(
                 label = stringResource(R.string.label_dynamic_color),
                 checked = state.useDynamicColor,
                 onCheckedChange = onToggleDynamicColor,
                 testTagName = "switch_dynamic_color",
             )
-
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.section_cloud_sync),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                state.cloudSync.userEmail?.let { email ->
-                    Text(text = email, style = MaterialTheme.typography.bodyMedium)
-                }
-                state.cloudSync.statusMessage?.let { status ->
-                    Text(
-                        text = status,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (state.cloudSync.isSignedIn) {
-                        OutlinedButton(
-                            onClick = onSignOut,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_google_signout"),
-                        ) {
-                            Text(stringResource(R.string.action_google_signout))
-                        }
-                    } else {
-                        OutlinedButton(
-                            onClick = onSignInGoogle,
-                            modifier = Modifier
-                                .weight(1f)
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_google_signin"),
-                        ) {
-                            Text(stringResource(R.string.action_google_signin))
-                        }
-                    }
-                    Button(
-                        onClick = onSyncNow,
-                        enabled = !state.cloudSync.isSyncing,
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_sync_now"),
-                    ) {
-                        Text(stringResource(R.string.action_sync_now))
-                    }
-                }
-            }
-
+            CloudVaultSettingsCard(
+                state = state,
+                onSignInGoogle = onSignInGoogle,
+                onSignOut = onSignOut,
+                onSyncNow = onSyncNow,
+            )
             Text(
                 text = stringResource(R.string.label_offline_engine_info),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
+        }
+    }
+}
+
+@Composable
+private fun SheetTitleCloseRow(
+    title: String,
+    closeTag: String,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag(closeTag),
+        ) {
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
+        }
+    }
+}
+
+@Composable
+private fun ProStatusSettingsCard(
+    isPro: Boolean,
+    isDebugPreview: Boolean,
+    onOpenPaywall: () -> Unit,
+    onToggleDebugProPreview: (Boolean) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(text = stringResource(R.string.section_pro_status), style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = stringResource(if (isPro) R.string.badge_pro_active else R.string.badge_free_tier),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Button(
+            onClick = onOpenPaywall,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .testTag("btn_open_paywall"),
+        ) {
+            Text(stringResource(R.string.action_manage_pro))
+        }
+        SettingsToggleRow(
+            label = stringResource(R.string.label_debug_pro_preview),
+            checked = isDebugPreview,
+            onCheckedChange = onToggleDebugProPreview,
+            testTagName = "switch_debug_pro_preview",
+        )
+    }
+}
+
+@Composable
+private fun CloudVaultSettingsCard(
+    state: KilnMarkUiState,
+    onSignInGoogle: () -> Unit,
+    onSignOut: () -> Unit,
+    onSyncNow: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(text = stringResource(R.string.section_cloud_sync), style = MaterialTheme.typography.titleMedium)
+        state.cloudSync.userEmail?.let { email ->
+            Text(text = email, style = MaterialTheme.typography.bodyMedium)
+        }
+        state.cloudSync.statusMessage?.let { status ->
+            Text(
+                text = status,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (state.cloudSync.isSignedIn) {
+                OutlinedButton(
+                    onClick = onSignOut,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_google_signout"),
+                ) {
+                    Text(stringResource(R.string.action_google_signout))
+                }
+            } else {
+                OutlinedButton(
+                    onClick = onSignInGoogle,
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_google_signin"),
+                ) {
+                    Text(stringResource(R.string.action_google_signin))
+                }
+            }
+            Button(
+                onClick = onSyncNow,
+                enabled = !state.cloudSync.isSyncing,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_sync_now"),
+            ) {
+                Text(stringResource(R.string.action_sync_now))
+            }
         }
     }
 }
@@ -255,29 +284,7 @@ fun PaywallSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.sheet_paywall_title), style = MaterialTheme.typography.headlineSmall)
-                    Text(
-                        text = stringResource(R.string.sheet_paywall_sub),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_paywall_sheet"),
-                ) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
-                }
-            }
-
+            PaywallHeader(onDismiss = onDismiss)
             if (state.billing.hasPendingPurchase) {
                 Text(
                     text = stringResource(R.string.banner_pending_purchase),
@@ -285,75 +292,13 @@ fun PaywallSheet(
                     color = MaterialTheme.colorScheme.secondary,
                 )
             }
-
             PaywallPerkRow(stringResource(R.string.pro_perk_ai))
             PaywallPerkRow(stringResource(R.string.pro_perk_pdf))
             PaywallPerkRow(stringResource(R.string.pro_perk_sync))
             PaywallPerkRow(stringResource(R.string.pro_perk_watch))
-
             state.billing.plans.forEach { plan ->
-                val title = when (plan.planType) {
-                    BillingPlanType.YEARLY -> stringResource(R.string.plan_yearly_title)
-                    BillingPlanType.MONTHLY -> stringResource(R.string.plan_monthly_title)
-                    BillingPlanType.LIFETIME -> stringResource(R.string.plan_lifetime_title)
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            if (plan.isBestValue) {
-                                MaterialTheme.colorScheme.secondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerLow
-                            },
-                        )
-                        .border(
-                            1.dp,
-                            if (plan.isBestValue) {
-                                MaterialTheme.colorScheme.secondary
-                            } else {
-                                MaterialTheme.colorScheme.outlineVariant
-                            },
-                            RoundedCornerShape(14.dp),
-                        )
-                        .padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        if (plan.isBestValue) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(MaterialTheme.colorScheme.primary)
-                                    .padding(horizontal = 6.dp, vertical = 2.dp),
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.badge_best_value),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                )
-                            }
-                        }
-                        Text(text = title, style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            text = plan.formattedPrice,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    Button(
-                        onClick = { onSelectPlan(plan.productId) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_plan_${plan.productId}"),
-                    ) {
-                        Text(stringResource(R.string.action_subscribe))
-                    }
-                }
+                PaywallPlanRow(plan = plan, onSelectPlan = onSelectPlan)
             }
-
             state.billing.statusMessage?.let { msg ->
                 Text(
                     text = msg,
@@ -361,7 +306,6 @@ fun PaywallSheet(
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-
             OutlinedButton(
                 onClick = onRestorePurchases,
                 modifier = Modifier
@@ -371,13 +315,105 @@ fun PaywallSheet(
             ) {
                 Text(stringResource(R.string.action_restore_purchases))
             }
-
             SettingsToggleRow(
                 label = stringResource(R.string.label_debug_pro_preview),
                 checked = state.billing.isDebugProPreview,
                 onCheckedChange = onToggleDebugProPreview,
                 testTagName = "switch_paywall_pro_preview",
             )
+        }
+    }
+}
+
+@Composable
+private fun PaywallHeader(onDismiss: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(stringResource(R.string.sheet_paywall_title), style = MaterialTheme.typography.headlineSmall)
+            Text(
+                text = stringResource(R.string.sheet_paywall_sub),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("btn_close_paywall_sheet"),
+        ) {
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
+        }
+    }
+}
+
+@Composable
+private fun PaywallPlanRow(
+    plan: ProPlanDisplay,
+    onSelectPlan: (String) -> Unit,
+) {
+    val title = when (plan.planType) {
+        BillingPlanType.YEARLY -> stringResource(R.string.plan_yearly_title)
+        BillingPlanType.MONTHLY -> stringResource(R.string.plan_monthly_title)
+        BillingPlanType.LIFETIME -> stringResource(R.string.plan_lifetime_title)
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(
+                if (plan.isBestValue) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                },
+            )
+            .border(
+                1.dp,
+                if (plan.isBestValue) {
+                    MaterialTheme.colorScheme.secondary
+                } else {
+                    MaterialTheme.colorScheme.outlineVariant
+                },
+                RoundedCornerShape(14.dp),
+            )
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            if (plan.isBestValue) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(MaterialTheme.colorScheme.primary)
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.badge_best_value),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onPrimary,
+                    )
+                }
+            }
+            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = plan.formattedPrice,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Button(
+            onClick = { onSelectPlan(plan.productId) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_plan_${plan.productId}"),
+        ) {
+            Text(stringResource(R.string.action_subscribe))
         }
     }
 }

@@ -149,8 +149,8 @@ object ExportFormatter {
         return runCatching {
             val text = rawBytes.toString(Charsets.UTF_8)
             val envelope = jsonCodec.decodeFromString<KilnMarkBackupEnvelope>(text)
-            if (envelope.finds.size > MAX_IMPORT_RECORDS) {
-                throw IllegalArgumentException("Backup exceeds $MAX_IMPORT_RECORDS item limit.")
+            require(envelope.finds.size <= MAX_IMPORT_RECORDS) {
+                "Backup exceeds $MAX_IMPORT_RECORDS item limit."
             }
             envelope.finds.map { find ->
                 find.copy(

@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
 plugins {
@@ -15,19 +16,21 @@ if (file("google-services.json").exists()) {
 }
 
 val keystorePropertiesFile = rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.exists()) {
-        keystorePropertiesFile.inputStream().use { load(it) }
+val keystoreProperties =
+    Properties().apply {
+        if (keystorePropertiesFile.exists()) {
+            keystorePropertiesFile.inputStream().use { load(it) }
+        }
     }
-}
 
 val envKeystorePath = System.getenv("PLAY_KEYSTORE_PATH")
-val resolvedKeystoreFile = when {
-    !envKeystorePath.isNullOrBlank() -> file(envKeystorePath)
-    !keystoreProperties.getProperty("storeFile").isNullOrBlank() ->
-        rootProject.file(keystoreProperties.getProperty("storeFile"))
-    else -> null
-}
+val resolvedKeystoreFile =
+    when {
+        !envKeystorePath.isNullOrBlank() -> file(envKeystorePath)
+        !keystoreProperties.getProperty("storeFile").isNullOrBlank() ->
+            rootProject.file(keystoreProperties.getProperty("storeFile"))
+        else -> null
+    }
 
 android {
     namespace = "com.northfield.kilnmark"
@@ -48,19 +51,23 @@ android {
         buildConfigField("boolean", "BILLING_ENABLED", "true")
     }
 
-    val releaseSigningConfig = if (resolvedKeystoreFile != null && resolvedKeystoreFile.exists()) {
-        signingConfigs.create("release") {
-            storeFile = resolvedKeystoreFile
-            storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD")
-                ?: keystoreProperties.getProperty("storePassword", "")
-            keyAlias = System.getenv("PLAY_KEY_ALIAS")
-                ?: keystoreProperties.getProperty("keyAlias", "")
-            keyPassword = System.getenv("PLAY_KEY_PASSWORD")
-                ?: keystoreProperties.getProperty("keyPassword", "")
+    val releaseSigningConfig =
+        if (resolvedKeystoreFile != null && resolvedKeystoreFile.exists()) {
+            signingConfigs.create("release") {
+                storeFile = resolvedKeystoreFile
+                storePassword =
+                    System.getenv("PLAY_KEYSTORE_PASSWORD")
+                        ?: keystoreProperties.getProperty("storePassword", "")
+                keyAlias =
+                    System.getenv("PLAY_KEY_ALIAS")
+                        ?: keystoreProperties.getProperty("keyAlias", "")
+                keyPassword =
+                    System.getenv("PLAY_KEY_PASSWORD")
+                        ?: keystoreProperties.getProperty("keyPassword", "")
+            }
+        } else {
+            null
         }
-    } else {
-        null
-    }
 
     buildTypes {
         release {
@@ -85,10 +92,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = "17"
     }
 
     buildFeatures {
@@ -117,6 +120,12 @@ android {
         abortOnError = true
         warningsAsErrors = false
         checkReleaseBuilds = false
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

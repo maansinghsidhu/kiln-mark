@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.kilnmark.KilnMarkApp
+import com.northfield.kilnmark.MainActivity
 import com.northfield.kilnmark.data.ai.MacroDecodeReport
 import com.northfield.kilnmark.data.billing.BillingUiState
 import com.northfield.kilnmark.data.export.ProvenancePdfGenerator

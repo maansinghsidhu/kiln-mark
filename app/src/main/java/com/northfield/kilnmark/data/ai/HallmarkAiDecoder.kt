@@ -97,60 +97,74 @@ class HallmarkAiDecoder(private val context: Context) {
     internal fun decodeOfflinePreview(bitmap: Bitmap?, visualHint: String): MacroDecodeReport {
         val cleanHint = visualHint.trim()
         val lower = cleanHint.lowercase()
-
-        if (lower.contains("epns") || lower.contains("plate") || lower.contains("wmf")) {
-            val mark = SilverAssayEngine.searchElectroplate(cleanHint).firstOrNull()
-                ?: SilverAssayEngine.electroplateMarks.first()
-            return MacroDecodeReport(
-                maker = mark.makerOrOrigin,
-                category = ItemCategory.ELECTROPLATE.name,
-                assayCityOrKiln = "Electroplate Workshop",
-                purityOrBody = mark.metalBase,
-                yearWindowStart = 1860,
-                yearWindowEnd = 1930,
-                markCode = mark.code,
-                reproductionRisk = "HIGH",
-                reproductionNotes = mark.warningNote,
-                confidencePercent = 88,
-                appraisalGuidance = "Value depends on form & maker pattern; avoid sterling melt pricing.",
-                isLiveGeminiAi = false,
-            )
+        val isPlate = listOf("epns", "plate", "wmf").any { lower.contains(it) }
+        val isPorcelainHint = listOf("crown", "sword", "porcelain", "diamond").any {
+            lower.contains(it)
         }
-
         val matchingBackstamp = if (cleanHint.isNotEmpty()) {
             PorcelainBackstampEngine.filterBackstamps(query = cleanHint).firstOrNull()
         } else {
             null
         }
-        if (matchingBackstamp != null || lower.contains("crown") ||
-            lower.contains("sword") || lower.contains("porcelain") || lower.contains("diamond")
-        ) {
-            val entry = matchingBackstamp ?: PorcelainBackstampEngine.backstamps.first()
-            return MacroDecodeReport(
-                maker = entry.maker,
-                category = ItemCategory.PORCELAIN.name,
-                assayCityOrKiln = entry.origin,
-                purityOrBody = "Glazed Ceramic / Porcelain",
-                yearWindowStart = 1875,
-                yearWindowEnd = 1920,
-                markCode = entry.motif.label,
-                reproductionRisk = "MEDIUM",
-                reproductionNotes = entry.reproductionAlert,
-                confidencePercent = 84,
-                appraisalGuidance = entry.kilnCodeTip,
-                isLiveGeminiAi = false,
-            )
-        }
 
+        return when {
+            isPlate -> buildElectroplatePreview(cleanHint)
+            matchingBackstamp != null || isPorcelainHint ->
+                buildPorcelainPreview(matchingBackstamp)
+            else -> buildSilverPreview(bitmap, lower)
+        }
+    }
+
+    private fun buildElectroplatePreview(cleanHint: String): MacroDecodeReport {
+        val mark = SilverAssayEngine.searchElectroplate(cleanHint).firstOrNull()
+            ?: SilverAssayEngine.electroplateMarks.first()
+        return MacroDecodeReport(
+            maker = mark.makerOrOrigin,
+            category = ItemCategory.ELECTROPLATE.name,
+            assayCityOrKiln = "Electroplate Workshop",
+            purityOrBody = mark.metalBase,
+            yearWindowStart = 1860,
+            yearWindowEnd = 1930,
+            markCode = mark.code,
+            reproductionRisk = "HIGH",
+            reproductionNotes = mark.warningNote,
+            confidencePercent = 88,
+            appraisalGuidance = "Value depends on form & maker pattern; avoid sterling melt pricing.",
+            isLiveGeminiAi = false,
+        )
+    }
+
+    private fun buildPorcelainPreview(
+        matchingBackstamp: com.northfield.kilnmark.domain.PorcelainBackstampEntry?,
+    ): MacroDecodeReport {
+        val entry = matchingBackstamp ?: PorcelainBackstampEngine.backstamps.first()
+        return MacroDecodeReport(
+            maker = entry.maker,
+            category = ItemCategory.PORCELAIN.name,
+            assayCityOrKiln = entry.origin,
+            purityOrBody = "Glazed Ceramic / Porcelain",
+            yearWindowStart = 1875,
+            yearWindowEnd = 1920,
+            markCode = entry.motif.label,
+            reproductionRisk = "MEDIUM",
+            reproductionNotes = entry.reproductionAlert,
+            confidencePercent = 84,
+            appraisalGuidance = entry.kilnCodeTip,
+            isLiveGeminiAi = false,
+        )
+    }
+
+    private fun buildSilverPreview(bitmap: Bitmap?, lowerHint: String): MacroDecodeReport {
         val office = SilverAssayEngine.offices.firstOrNull {
-            lower.contains(it.name.lowercase()) || lower.contains(it.townMarkSymbol.lowercase())
+            lowerHint.contains(it.name.lowercase()) ||
+                lowerHint.contains(it.townMarkSymbol.lowercase())
         } ?: SilverAssayEngine.officeById("london")
 
         val decoded = SilverAssayEngine.decodeByOfficeAndYear(office.id, 1887)
         val contrastNote = if (bitmap != null) {
             "Macro bitmap analyzed (${bitmap.width}x${bitmap.height}px, offline preview)."
         } else {
-            "Offline Hallmark Preview (enable network + Play release Google config for live Gemini 2.5 Flash)."
+            "Offline Hallmark Preview (enable network + Play Google config for live Gemini 2.5 Flash)."
         }
 
         return MacroDecodeReport(

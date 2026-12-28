@@ -24,7 +24,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.northfield.kilnmark.domain.AtlasMode
 import com.northfield.kilnmark.ui.ActiveSheet
+import com.northfield.kilnmark.ui.KilnMarkUiState
 import com.northfield.kilnmark.ui.KilnMarkViewModel
 import com.northfield.kilnmark.ui.screens.AtlasStudioScreen
 import com.northfield.kilnmark.ui.sheets.AiMacroDecoderSheet
@@ -51,10 +53,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .semantics { testTagsAsResourceId = true },
                 ) {
-                    KilnMarkRoot(
-                        activity = this,
-                        viewModel = viewModel,
-                    )
+                    KilnMarkRoot(activity = this, viewModel = viewModel)
                 }
             }
         }
@@ -77,35 +76,27 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+private data class ActivityLaunchers(
+    val onPickFindPhoto: () -> Unit,
+    val onPickMacroPhoto: () -> Unit,
+    val onCaptureMacroCamera: () -> Unit,
+    val onExportCsv: () -> Unit,
+    val onExportJson: () -> Unit,
+    val onImportJson: () -> Unit,
+)
+
 @Composable
-private fun KilnMarkRoot(
-    activity: ComponentActivity,
-    viewModel: KilnMarkViewModel,
-) {
+private fun rememberActivityLaunchers(viewModel: KilnMarkViewModel): ActivityLaunchers {
     val context = LocalContext.current
-    val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val snackbarHostState = remember { SnackbarHostState() }
-
-    LaunchedEffect(state.snackbarMessage) {
-        val msg = state.snackbarMessage
-        if (msg != null) {
-            snackbarHostState.showSnackbar(msg)
-            viewModel.clearSnackbar()
-        }
-    }
-
     val findPhotoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
-    ) { uri ->
-        viewModel.attachPhotoUri(uri)
-    }
+    ) { uri -> viewModel.attachPhotoUri(uri) }
 
     val macroPhotoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
         if (uri != null) {
-            val bmp = decodeBitmapFromUri(context, uri)
-            viewModel.setMacroBitmap(bmp)
+            viewModel.setMacroBitmap(decodeBitmapFromUri(context, uri))
         }
     }
 
@@ -117,7 +108,7 @@ private fun KilnMarkRoot(
         }
     }
 
-    val csvCreateLauncher = rememberLauncherForActivityResult(
+    val csvLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv"),
     ) { uri ->
         if (uri != null) {
@@ -141,12 +132,39 @@ private fun KilnMarkRoot(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri != null) {
-            val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
-                input.readBytes()
-            }
-            if (bytes != null) {
-                viewModel.importBackupJson(bytes)
-            }
+            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+            if (bytes != null) viewModel.importBackupJson(bytes)
+        }
+    }
+
+    return ActivityLaunchers(
+        onPickFindPhoto = {
+            findPhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        },
+        onPickMacroPhoto = {
+            macroPhotoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        },
+        onCaptureMacroCamera = { macroCameraLauncher.launch(null) },
+        onExportCsv = { csvLauncher.launch("kilnmark_finds.csv") },
+        onExportJson = { jsonCreateLauncher.launch("kilnmark_backup.json") },
+        onImportJson = { jsonImportLauncher.launch(arrayOf("application/json")) },
+    )
+}
+
+@Composable
+private fun KilnMarkRoot(
+    activity: ComponentActivity,
+    viewModel: KilnMarkViewModel,
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val launchers = rememberActivityLaunchers(viewModel)
+
+    LaunchedEffect(state.snackbarMessage) {
+        val msg = state.snackbarMessage
+        if (msg != null) {
+            snackbarHostState.showSnackbar(msg)
+            viewModel.clearSnackbar()
         }
     }
 
@@ -161,7 +179,7 @@ private fun KilnMarkRoot(
         onOpenSheet = viewModel::openSheet,
         onQuickSaveFind = viewModel::logCurrentAtlasFind,
         onWatchCurrentMaker = {
-            val name = if (state.mode == com.northfield.kilnmark.domain.AtlasMode.SILVER_ASSAY) {
+            val name = if (state.mode == AtlasMode.SILVER_ASSAY) {
                 "${state.decodedAssay.office.name} ${state.decodedAssay.dateLetter}"
             } else {
                 "Class ${state.decodedDiamond.diamondClass.roman} (${state.decodedDiamond.year})"
@@ -170,6 +188,22 @@ private fun KilnMarkRoot(
         },
     )
 
+    KilnMarkSheetHost(
+        activity = activity,
+        state = state,
+        viewModel = viewModel,
+        launchers = launchers,
+    )
+}
+
+@Composable
+private fun KilnMarkSheetHost(
+    activity: ComponentActivity,
+    state: KilnMarkUiState,
+    viewModel: KilnMarkViewModel,
+    launchers: ActivityLaunchers,
+) {
+    val context = LocalContext.current
     when (state.activeSheet) {
         ActiveSheet.NONE -> Unit
         ActiveSheet.STAMP_MATRIX -> StampMatrixSheet(
@@ -186,50 +220,22 @@ private fun KilnMarkRoot(
             state = state,
             onDismiss = { viewModel.openSheet(ActiveSheet.NONE) },
             onUpdateFlipField = viewModel::updateFlipField,
-            onPickPhoto = {
-                findPhotoPicker.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                )
-            },
+            onPickPhoto = launchers.onPickFindPhoto,
             onLogCurrentFind = viewModel::logCurrentAtlasFind,
             onDeleteFind = viewModel::deleteFind,
-            onExportCsv = { csvCreateLauncher.launch("kilnmark_finds.csv") },
-            onExportPlainText = {
-                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/plain"
-                    putExtra(Intent.EXTRA_TEXT, viewModel.buildPlainTextExport())
-                }
-                context.startActivity(Intent.createChooser(shareIntent, "Share KilnMark Ledger"))
-            },
+            onExportCsv = launchers.onExportCsv,
+            onExportPlainText = { sharePlainText(context, viewModel.buildPlainTextExport()) },
             onExportPdf = {
-                viewModel.exportEstatePdf { pdfFile ->
-                    val uri = FileProvider.getUriForFile(
-                        context,
-                        "${context.packageName}.fileprovider",
-                        pdfFile,
-                    )
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "application/pdf"
-                        putExtra(Intent.EXTRA_STREAM, uri)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    runCatching {
-                        context.startActivity(Intent.createChooser(intent, "Share Appraisal PDF"))
-                    }
-                }
+                viewModel.exportEstatePdf { pdfFile -> sharePdfFile(context, pdfFile) }
             },
-            onExportJson = { jsonCreateLauncher.launch("kilnmark_backup.json") },
-            onImportJson = { jsonImportLauncher.launch(arrayOf("application/json")) },
+            onExportJson = launchers.onExportJson,
+            onImportJson = launchers.onImportJson,
         )
         ActiveSheet.AI_MACRO -> AiMacroDecoderSheet(
             state = state,
             onDismiss = { viewModel.openSheet(ActiveSheet.NONE) },
-            onCaptureCamera = { macroCameraLauncher.launch(null) },
-            onPickPhoto = {
-                macroPhotoPicker.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                )
-            },
+            onCaptureCamera = launchers.onCaptureMacroCamera,
+            onPickPhoto = launchers.onPickMacroPhoto,
             onHintChange = viewModel::updateMacroHint,
             onRunDecode = viewModel::runAiMacroDecode,
             onSaveAiFind = viewModel::saveAiReportToLedger,
@@ -259,6 +265,26 @@ private fun KilnMarkRoot(
             onRestorePurchases = viewModel::restorePurchases,
             onToggleDebugProPreview = viewModel::setDebugProPreview,
         )
+    }
+}
+
+private fun sharePlainText(context: android.content.Context, text: String) {
+    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, text)
+    }
+    context.startActivity(Intent.createChooser(shareIntent, "Share KilnMark Ledger"))
+}
+
+private fun sharePdfFile(context: android.content.Context, pdfFile: java.io.File) {
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", pdfFile)
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    runCatching {
+        context.startActivity(Intent.createChooser(intent, "Share Appraisal PDF"))
     }
 }
 

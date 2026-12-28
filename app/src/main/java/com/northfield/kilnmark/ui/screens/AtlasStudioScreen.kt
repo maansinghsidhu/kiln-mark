@@ -198,51 +198,64 @@ private fun StudioTopHeader(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(
-                                if (isPro) {
-                                    MaterialTheme.colorScheme.secondaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                },
-                            )
-                            .clickable(onClick = onOpenPaywall)
-                            .padding(horizontal = 12.dp, vertical = 8.dp)
-                            .testTag("btn_tier_badge"),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (isPro) R.string.badge_pro_active else R.string.badge_free_tier,
-                            ),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (isPro) {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            },
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .testTag("btn_open_settings"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Settings,
-                            contentDescription = stringResource(R.string.cd_settings),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
+                    HeaderTierAndSettings(
+                        isPro = isPro,
+                        onOpenPaywall = onOpenPaywall,
+                        onOpenSettings = onOpenSettings,
+                    )
                 }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
+    }
+}
+
+@Composable
+private fun HeaderTierAndSettings(
+    isPro: Boolean,
+    onOpenPaywall: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(
+                if (isPro) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.primaryContainer
+                },
+            )
+            .clickable(onClick = onOpenPaywall)
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .testTag("btn_tier_badge"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = stringResource(
+                if (isPro) R.string.badge_pro_active else R.string.badge_free_tier,
+            ),
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isPro) {
+                MaterialTheme.colorScheme.onSecondaryContainer
+            } else {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            },
+        )
+    }
+
+    IconButton(
+        onClick = onOpenSettings,
+        modifier = Modifier
+            .size(48.dp)
+            .testTag("btn_open_settings"),
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Settings,
+            contentDescription = stringResource(R.string.cd_settings),
+            tint = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 

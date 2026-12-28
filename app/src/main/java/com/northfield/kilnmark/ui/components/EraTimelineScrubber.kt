@@ -67,56 +67,17 @@ fun EraTimelineScrubber(
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            FilledTonalIconButton(
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onYearChange((clamped - 1).coerceIn(minYear, maxYear))
-                },
-                modifier = Modifier
-                    .size(48.dp)
-                    .testTag("btn_year_prev"),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
-                    contentDescription = stringResource(R.string.cd_year_prev),
-                )
-            }
-
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = stringResource(R.string.label_era_timeline),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    text = clamped.toString(),
-                    style = MaterialTheme.typography.headlineSmall.tabular(),
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.testTag("txt_selected_year"),
-                )
-            }
-
-            FilledTonalIconButton(
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onYearChange((clamped + 1).coerceIn(minYear, maxYear))
-                },
-                modifier = Modifier
-                    .size(48.dp)
-                    .testTag("btn_year_next"),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = stringResource(R.string.cd_year_next),
-                )
-            }
-        }
-
+        ScrubberStepHeader(
+            clampedYear = clamped,
+            onPrev = {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onYearChange((clamped - 1).coerceIn(minYear, maxYear))
+            },
+            onNext = {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onYearChange((clamped + 1).coerceIn(minYear, maxYear))
+            },
+        )
         Slider(
             value = clamped.toFloat(),
             onValueChange = { raw ->
@@ -136,44 +97,105 @@ fun EraTimelineScrubber(
                 .fillMaxWidth()
                 .testTag("scrubber_era_timeline"),
         )
+        ScrubberAnchorRow(
+            anchorYears = anchorYears,
+            currentYear = clamped,
+            onPickAnchor = { anchor ->
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onYearChange(anchor.coerceIn(minYear, maxYear))
+            },
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+    }
+}
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+@Composable
+private fun ScrubberStepHeader(
+    clampedYear: Int,
+    onPrev: () -> Unit,
+    onNext: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        FilledTonalIconButton(
+            onClick = onPrev,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("btn_year_prev"),
         ) {
-            anchorYears.forEach { anchor ->
-                val isCurrent = anchor == clamped
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(
-                            if (isCurrent) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceContainerHigh
-                            },
-                        )
-                        .clickable {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onYearChange(anchor.coerceIn(minYear, maxYear))
-                        }
-                        .padding(horizontal = 8.dp, vertical = 6.dp)
-                        .testTag("chip_era_$anchor"),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = anchor.toString(),
-                        style = MaterialTheme.typography.labelMedium.tabular(),
-                        color = if (isCurrent) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                contentDescription = stringResource(R.string.cd_year_prev),
+            )
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = stringResource(R.string.label_era_timeline),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = clampedYear.toString(),
+                style = MaterialTheme.typography.headlineSmall.tabular(),
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.testTag("txt_selected_year"),
+            )
+        }
+        FilledTonalIconButton(
+            onClick = onNext,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("btn_year_next"),
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = stringResource(R.string.cd_year_next),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ScrubberAnchorRow(
+    anchorYears: List<Int>,
+    currentYear: Int,
+    onPickAnchor: (Int) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        anchorYears.forEach { anchor ->
+            val isCurrent = anchor == currentYear
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(
+                        if (isCurrent) {
+                            MaterialTheme.colorScheme.primaryContainer
                         } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
+                            MaterialTheme.colorScheme.surfaceContainerHigh
                         },
                     )
-                }
-                Spacer(modifier = Modifier.width(2.dp))
+                    .clickable { onPickAnchor(anchor) }
+                    .padding(horizontal = 8.dp, vertical = 6.dp)
+                    .testTag("chip_era_$anchor"),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = anchor.toString(),
+                    style = MaterialTheme.typography.labelMedium.tabular(),
+                    color = if (isCurrent) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
             }
+            Spacer(modifier = Modifier.width(2.dp))
         }
-        Spacer(modifier = Modifier.height(2.dp))
     }
 }

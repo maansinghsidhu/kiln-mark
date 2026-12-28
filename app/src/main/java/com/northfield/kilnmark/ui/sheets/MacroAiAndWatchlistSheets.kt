@@ -47,6 +47,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.kilnmark.R
 import com.northfield.kilnmark.data.ai.MacroDecodeReport
+import com.northfield.kilnmark.data.local.MakerBookmarkEntity
+import com.northfield.kilnmark.domain.CategoryFlipMetric
 import com.northfield.kilnmark.ui.KilnMarkUiState
 import com.northfield.kilnmark.ui.theme.tabular
 import java.util.Locale
@@ -76,134 +78,155 @@ fun AiMacroDecoderSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.sheet_macro_title), style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        text = stringResource(R.string.sheet_macro_sub),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_macro_sheet"),
-                ) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
-                }
-            }
-
+            MacroSheetHeader(onDismiss = onDismiss)
             if (!state.billing.isProUnlocked) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(MaterialTheme.colorScheme.secondaryContainer)
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.banner_pro_required),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
-                    Button(
-                        onClick = onOpenPaywall,
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("btn_macro_open_paywall"),
-                    ) {
-                        Text(stringResource(R.string.action_manage_pro))
-                    }
-                }
+                MacroProGateBanner(onOpenPaywall = onOpenPaywall)
             }
-
-            state.macroBitmap?.let { bmp ->
-                Image(
-                    bitmap = bmp.asImageBitmap(),
-                    contentDescription = stringResource(R.string.sheet_macro_title),
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(120.dp)
-                        .clip(RoundedCornerShape(12.dp)),
-                )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onCaptureCamera,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_macro_camera"),
-                ) {
-                    Icon(Icons.Outlined.CameraAlt, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_capture_photo),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-                OutlinedButton(
-                    onClick = onPickPhoto,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_macro_gallery"),
-                ) {
-                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_pick_gallery),
-                        modifier = Modifier.padding(start = 6.dp),
-                    )
-                }
-            }
-
-            OutlinedTextField(
-                value = state.macroHintText,
-                onValueChange = onHintChange,
-                label = { Text(stringResource(R.string.hint_macro_clues)) },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_macro_hint"),
+            MacroCaptureControls(
+                state = state,
+                onCaptureCamera = onCaptureCamera,
+                onPickPhoto = onPickPhoto,
+                onHintChange = onHintChange,
+                onRunDecode = onRunDecode,
             )
-
-            Button(
-                onClick = onRunDecode,
-                enabled = !state.isAiDecoding,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_run_ai_decode"),
-            ) {
-                if (state.isAiDecoding) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        strokeWidth = 2.dp,
-                    )
-                } else {
-                    Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
-                    Text(
-                        text = stringResource(R.string.action_run_ai_decode),
-                        modifier = Modifier.padding(start = 8.dp),
-                    )
-                }
-            }
-
             state.macroReport?.let { report ->
                 MacroDecodeResultCard(report = report, onSaveAiFind = onSaveAiFind)
             }
+        }
+    }
+}
+
+@Composable
+private fun MacroSheetHeader(onDismiss: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(stringResource(R.string.sheet_macro_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                text = stringResource(R.string.sheet_macro_sub),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("btn_close_macro_sheet"),
+        ) {
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
+        }
+    }
+}
+
+@Composable
+private fun MacroProGateBanner(onOpenPaywall: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.banner_pro_required),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+        Button(
+            onClick = onOpenPaywall,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("btn_macro_open_paywall"),
+        ) {
+            Text(stringResource(R.string.action_manage_pro))
+        }
+    }
+}
+
+@Composable
+private fun MacroCaptureControls(
+    state: KilnMarkUiState,
+    onCaptureCamera: () -> Unit,
+    onPickPhoto: () -> Unit,
+    onHintChange: (String) -> Unit,
+    onRunDecode: () -> Unit,
+) {
+    state.macroBitmap?.let { bmp ->
+        Image(
+            bitmap = bmp.asImageBitmap(),
+            contentDescription = stringResource(R.string.sheet_macro_title),
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(120.dp)
+                .clip(RoundedCornerShape(12.dp)),
+        )
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onCaptureCamera,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_macro_camera"),
+        ) {
+            Icon(Icons.Outlined.CameraAlt, contentDescription = null)
+            Text(
+                text = stringResource(R.string.action_capture_photo),
+                modifier = Modifier.padding(start = 6.dp),
+            )
+        }
+        OutlinedButton(
+            onClick = onPickPhoto,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = 48.dp)
+                .testTag("btn_macro_gallery"),
+        ) {
+            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
+            Text(
+                text = stringResource(R.string.action_pick_gallery),
+                modifier = Modifier.padding(start = 6.dp),
+            )
+        }
+    }
+    OutlinedTextField(
+        value = state.macroHintText,
+        onValueChange = onHintChange,
+        label = { Text(stringResource(R.string.hint_macro_clues)) },
+        singleLine = true,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("input_macro_hint"),
+    )
+    Button(
+        onClick = onRunDecode,
+        enabled = !state.isAiDecoding,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_run_ai_decode"),
+    ) {
+        if (state.isAiDecoding) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(18.dp),
+                color = MaterialTheme.colorScheme.onPrimary,
+                strokeWidth = 2.dp,
+            )
+        } else {
+            Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
+            Text(
+                text = stringResource(R.string.action_run_ai_decode),
+                modifier = Modifier.padding(start = 8.dp),
+            )
         }
     }
 }
@@ -246,7 +269,8 @@ private fun MacroDecodeResultCard(
             color = MaterialTheme.colorScheme.secondary,
         )
         Text(
-            text = "${report.assayCityOrKiln} · ${report.yearWindowStart}-${report.yearWindowEnd} · ${report.markCode}",
+            text = "${report.assayCityOrKiln} · ${report.yearWindowStart}-${report.yearWindowEnd} · " +
+                report.markCode,
             style = MaterialTheme.typography.bodyMedium.tabular(),
         )
         Text(
@@ -289,140 +313,160 @@ fun WatchlistAndAnalyticsSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.sheet_watchlist_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                IconButton(
-                    onClick = onDismiss,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_watchlist_sheet"),
-                ) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
-                }
-            }
+            WatchlistHeader(onDismiss = onDismiss)
+            WatchlistInputForm(
+                makerInput = state.watchMakerInput,
+                maxPriceText = state.watchMaxPriceText,
+                onUpdateWatchInputs = onUpdateWatchInputs,
+                onAddWatch = onAddWatch,
+            )
+            WatchlistItemsSection(bookmarks = state.bookmarks, onDeleteWatch = onDeleteWatch)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            CategoryAnalyticsSection(analytics = state.categoryAnalytics)
+        }
+    }
+}
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = state.watchMakerInput,
-                    onValueChange = { onUpdateWatchInputs(it, null) },
-                    label = { Text(stringResource(R.string.label_watch_maker_name)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(1.4f)
-                        .testTag("input_watch_maker"),
-                )
-                OutlinedTextField(
-                    value = state.watchMaxPriceText,
-                    onValueChange = { onUpdateWatchInputs(null, it) },
-                    label = { Text(stringResource(R.string.label_watch_max_price)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.weight(0.9f),
-                )
-            }
+@Composable
+private fun WatchlistHeader(onDismiss: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.sheet_watchlist_title),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(
+            onClick = onDismiss,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("btn_close_watchlist_sheet"),
+        ) {
+            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.cd_close_sheet))
+        }
+    }
+}
 
-            Button(
-                onClick = onAddWatch,
+@Composable
+private fun WatchlistInputForm(
+    makerInput: String,
+    maxPriceText: String,
+    onUpdateWatchInputs: (String?, String?) -> Unit,
+    onAddWatch: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedTextField(
+            value = makerInput,
+            onValueChange = { onUpdateWatchInputs(it, null) },
+            label = { Text(stringResource(R.string.label_watch_maker_name)) },
+            singleLine = true,
+            modifier = Modifier
+                .weight(1.4f)
+                .testTag("input_watch_maker"),
+        )
+        OutlinedTextField(
+            value = maxPriceText,
+            onValueChange = { onUpdateWatchInputs(null, it) },
+            label = { Text(stringResource(R.string.label_watch_max_price)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(0.9f),
+        )
+    }
+    Button(
+        onClick = onAddWatch,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .testTag("btn_add_watch"),
+    ) {
+        Text(stringResource(R.string.action_add_watch))
+    }
+}
+
+@Composable
+private fun WatchlistItemsSection(
+    bookmarks: List<MakerBookmarkEntity>,
+    onDeleteWatch: (String) -> Unit,
+) {
+    if (bookmarks.isEmpty()) {
+        Text(
+            text = stringResource(R.string.empty_watchlist),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        return
+    }
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 160.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        items(bookmarks, key = { it.id }) { bm ->
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_add_watch"),
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(stringResource(R.string.action_add_watch))
-            }
-
-            if (state.bookmarks.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.empty_watchlist),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            } else {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 160.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(bm.makerName, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = String.format(Locale.US, "%s · Cap $%.0f", bm.origin, bm.watchMaxPrice),
+                        style = MaterialTheme.typography.bodyMedium.tabular(),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                IconButton(
+                    onClick = { onDeleteWatch(bm.id) },
+                    modifier = Modifier.size(48.dp),
                 ) {
-                    items(state.bookmarks, key = { it.id }) { bm ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                                .padding(horizontal = 12.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(bm.makerName, style = MaterialTheme.typography.titleMedium)
-                                Text(
-                                    text = String.format(
-                                        Locale.US,
-                                        "%s · Cap $%.0f",
-                                        bm.origin,
-                                        bm.watchMaxPrice,
-                                    ),
-                                    style = MaterialTheme.typography.bodyMedium.tabular(),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            IconButton(
-                                onClick = { onDeleteWatch(bm.id) },
-                                modifier = Modifier.size(48.dp),
-                            ) {
-                                Icon(
-                                    Icons.Outlined.DeleteOutline,
-                                    contentDescription = stringResource(R.string.cd_delete_item),
-                                )
-                            }
-                        }
-                    }
+                    Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.cd_delete_item))
                 }
             }
+        }
+    }
+}
 
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Text(
-                text = stringResource(R.string.section_category_analytics),
-                style = MaterialTheme.typography.titleMedium,
-            )
-
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                state.categoryAnalytics.forEach { metric ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = "${metric.category.name} (${metric.itemCount})",
-                            style = MaterialTheme.typography.labelLarge.tabular(),
-                        )
-                        Text(
-                            text = String.format(
-                                Locale.US,
-                                "Est $%.0f · Net $%.0f",
-                                metric.totalEstimatedValue,
-                                metric.estimatedNetProfit,
-                            ),
-                            style = MaterialTheme.typography.bodyMedium.tabular(),
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
+@Composable
+private fun CategoryAnalyticsSection(analytics: List<CategoryFlipMetric>) {
+    Text(
+        text = stringResource(R.string.section_category_analytics),
+        style = MaterialTheme.typography.titleMedium,
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        analytics.forEach { metric ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "${metric.category.name} (${metric.itemCount})",
+                    style = MaterialTheme.typography.labelLarge.tabular(),
+                )
+                Text(
+                    text = String.format(
+                        Locale.US,
+                        "Est $%.0f · Net $%.0f",
+                        metric.totalEstimatedValue,
+                        metric.estimatedNetProfit,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium.tabular(),
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
     }

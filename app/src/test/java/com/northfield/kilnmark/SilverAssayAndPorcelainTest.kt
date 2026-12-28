@@ -1,6 +1,7 @@
 package com.northfield.kilnmark
 
 import com.northfield.kilnmark.domain.DiamondClass
+import com.northfield.kilnmark.domain.DiamondCodeInput
 import com.northfield.kilnmark.domain.DiamondPeriod
 import com.northfield.kilnmark.domain.PorcelainBackstampEngine
 import com.northfield.kilnmark.domain.SilverAssayEngine
@@ -67,12 +68,14 @@ class SilverAssayAndPorcelainTest {
     @Test
     fun registry_diamond_from_codes_decodes_1876_november() {
         val decoded = PorcelainBackstampEngine.decodeDiamondFromCodes(
-            period = DiamondPeriod.PERIOD_2_1868_1883,
-            diamondClass = DiamondClass.CLASS_I_METAL,
-            yearCode = "V",
-            monthCode = "K",
-            dayOfMonth = 22,
-            parcelNumber = 4,
+            DiamondCodeInput(
+                period = DiamondPeriod.PERIOD_2_1868_1883,
+                diamondClass = DiamondClass.CLASS_I_METAL,
+                yearCode = "V",
+                monthCode = "K",
+                dayOfMonth = 22,
+                parcelNumber = 4,
+            ),
         )
         assertEquals(1876, decoded.year)
         assertEquals("November", decoded.monthName)

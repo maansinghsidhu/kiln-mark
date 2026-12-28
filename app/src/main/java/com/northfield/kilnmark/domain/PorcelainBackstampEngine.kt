@@ -21,6 +21,15 @@ enum class MotifCategory(val label: String) {
     KILN_IMPRESS("Kiln Impress"),
 }
 
+data class DiamondCodeInput(
+    val period: DiamondPeriod,
+    val diamondClass: DiamondClass,
+    val yearCode: String,
+    val monthCode: String,
+    val dayOfMonth: Int,
+    val parcelNumber: Int,
+)
+
 data class DecodedDiamondResult(
     val period: DiamondPeriod,
     val diamondClass: DiamondClass,
@@ -257,40 +266,35 @@ object PorcelainBackstampEngine {
         )
     }
 
-    fun decodeDiamondFromCodes(
-        period: DiamondPeriod,
-        diamondClass: DiamondClass,
-        yearCode: String,
-        monthCode: String,
-        dayOfMonth: Int,
-        parcelNumber: Int,
-    ): DecodedDiamondResult {
-        val cleanYearCode = yearCode.trim().uppercase()
-        val cleanMonthCode = monthCode.trim().uppercase()
+    fun decodeDiamondFromCodes(input: DiamondCodeInput): DecodedDiamondResult {
+        val cleanYearCode = input.yearCode.trim().uppercase()
+        val cleanMonthCode = input.monthCode.trim().uppercase()
 
-        val year = if (period == DiamondPeriod.PERIOD_1_1842_1867) {
+        val year = if (input.period == DiamondPeriod.PERIOD_1_1842_1867) {
             period1YearMap[cleanYearCode] ?: 1851
         } else {
             period2YearMap[cleanYearCode] ?: 1872
         }
 
         val monthInfo = monthCodeToInfo[cleanMonthCode] ?: (5 to "May")
-        val ambiguity = if (period == DiamondPeriod.PERIOD_1_1842_1867 && cleanYearCode == "W") {
+        val ambiguity = if (input.period == DiamondPeriod.PERIOD_1_1842_1867 &&
+            cleanYearCode == "W"
+        ) {
             "Letter 'W' represents 1847 (or 1861 reissue) in Period 1."
         } else {
             null
         }
 
         return DecodedDiamondResult(
-            period = period,
-            diamondClass = diamondClass,
+            period = input.period,
+            diamondClass = input.diamondClass,
             year = year,
             yearCode = cleanYearCode.ifEmpty { "X" },
             monthNumber = monthInfo.first,
             monthName = monthInfo.second,
             monthCode = cleanMonthCode.ifEmpty { "E" },
-            dayOfMonth = dayOfMonth.coerceIn(1, 31),
-            parcelNumber = parcelNumber.coerceIn(1, 99),
+            dayOfMonth = input.dayOfMonth.coerceIn(1, 31),
+            parcelNumber = input.parcelNumber.coerceIn(1, 99),
             ambiguityNote = ambiguity,
         )
     }

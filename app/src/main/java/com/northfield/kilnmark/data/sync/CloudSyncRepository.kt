@@ -50,8 +50,7 @@ class CloudSyncRepository(private val context: Context) {
             }
             return
         }
-        val auth = getTenantAuth()
-        val user = auth?.currentUser
+        val user = getTenantAuth()?.currentUser
         mutableState.update {
             it.copy(
                 isFirebaseConfigured = true,
@@ -96,11 +95,11 @@ class CloudSyncRepository(private val context: Context) {
             if (cred !is CustomCredential ||
                 cred.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
             ) {
-                throw IllegalStateException("Unexpected credential type returned.")
+                error("Unexpected credential type returned.")
             }
             val googleCred = GoogleIdTokenCredential.createFrom(cred.data)
             val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val auth = getTenantAuth() ?: throw IllegalStateException("FirebaseAuth unavailable")
+            val auth = getTenantAuth() ?: error("FirebaseAuth unavailable")
             auth.signInWithCredential(firebaseCred).await()
             refreshAuthState()
             mutableState.update { it.copy(statusMessage = "Signed in to KilnMark cloud vault.") }
@@ -128,8 +127,7 @@ class CloudSyncRepository(private val context: Context) {
             return@withContext Result.failure(IllegalStateException(msg))
         }
 
-        val auth = getTenantAuth()
-        val uid = auth?.currentUser?.uid
+        val uid = getTenantAuth()?.currentUser?.uid
         if (uid == null) {
             val msg = "Sign in with Google first to sync records to your private cloud vault."
             mutableState.update { it.copy(statusMessage = msg) }
@@ -143,66 +141,16 @@ class CloudSyncRepository(private val context: Context) {
                 BuildConfig.FIRESTORE_DATABASE_ID,
             )
             var count = 0
-            for (find in finds) {
-                val payload = mapOf(
-                    "id" to find.id,
-                    "title" to find.title,
-                    "category" to find.category,
-                    "makerName" to find.makerName,
-                    "origin" to find.origin,
-                    "yearStart" to find.yearStart,
-                    "yearEnd" to find.yearEnd,
-                    "dateLetterOrCode" to find.dateLetterOrCode,
-                    "purityOrBody" to find.purityOrBody,
-                    "purchasePrice" to find.purchasePrice,
-                    "estimatedValue" to find.estimatedValue,
-                    "platformFeePercent" to find.platformFeePercent,
-                    "shippingCost" to find.shippingCost,
-                    "notes" to find.notes,
-                    "reproductionWarning" to find.reproductionWarning,
-                    "updatedAtMillis" to find.updatedAtMillis,
-                )
-                db.collection("users").document(uid)
-                    .collection("records").document("thrift_finds")
-                    .collection("items").document(find.id)
-                    .set(payload, SetOptions.merge())
-                    .await()
+            finds.forEach { find ->
+                writeRecord(db, uid, "thrift_finds", find.id, findToPayload(find))
                 count++
             }
-            for (bm in bookmarks) {
-                val payload = mapOf(
-                    "id" to bm.id,
-                    "makerName" to bm.makerName,
-                    "category" to bm.category,
-                    "origin" to bm.origin,
-                    "eraSummary" to bm.eraSummary,
-                    "watchMaxPrice" to bm.watchMaxPrice,
-                    "notes" to bm.notes,
-                    "createdAtMillis" to bm.createdAtMillis,
-                )
-                db.collection("users").document(uid)
-                    .collection("records").document("maker_bookmarks")
-                    .collection("items").document(bm.id)
-                    .set(payload, SetOptions.merge())
-                    .await()
+            bookmarks.forEach { bm ->
+                writeRecord(db, uid, "maker_bookmarks", bm.id, bookmarkToPayload(bm))
                 count++
             }
-            for (lot in lots) {
-                val payload = mapOf(
-                    "id" to lot.id,
-                    "lotName" to lot.lotName,
-                    "clientName" to lot.clientName,
-                    "itemCount" to lot.itemCount,
-                    "totalPurchaseCost" to lot.totalPurchaseCost,
-                    "totalEstimatedValue" to lot.totalEstimatedValue,
-                    "notes" to lot.notes,
-                    "updatedAtMillis" to lot.updatedAtMillis,
-                )
-                db.collection("users").document(uid)
-                    .collection("records").document("estate_lots")
-                    .collection("items").document(lot.id)
-                    .set(payload, SetOptions.merge())
-                    .await()
+            lots.forEach { lot ->
+                writeRecord(db, uid, "estate_lots", lot.id, lotToPayload(lot))
                 count++
             }
             mutableState.update {
@@ -215,6 +163,61 @@ class CloudSyncRepository(private val context: Context) {
             }
         }
     }
+
+    private suspend fun writeRecord(
+        db: FirebaseFirestore,
+        uid: String,
+        collectionName: String,
+        docId: String,
+        payload: Map<String, Any?>,
+    ) {
+        db.collection("users").document(uid)
+            .collection("records").document(collectionName)
+            .collection("items").document(docId)
+            .set(payload, SetOptions.merge())
+            .await()
+    }
+
+    private fun findToPayload(find: ThriftFindEntity): Map<String, Any?> = mapOf(
+        "id" to find.id,
+        "title" to find.title,
+        "category" to find.category,
+        "makerName" to find.makerName,
+        "origin" to find.origin,
+        "yearStart" to find.yearStart,
+        "yearEnd" to find.yearEnd,
+        "dateLetterOrCode" to find.dateLetterOrCode,
+        "purityOrBody" to find.purityOrBody,
+        "purchasePrice" to find.purchasePrice,
+        "estimatedValue" to find.estimatedValue,
+        "platformFeePercent" to find.platformFeePercent,
+        "shippingCost" to find.shippingCost,
+        "notes" to find.notes,
+        "reproductionWarning" to find.reproductionWarning,
+        "updatedAtMillis" to find.updatedAtMillis,
+    )
+
+    private fun bookmarkToPayload(bm: MakerBookmarkEntity): Map<String, Any?> = mapOf(
+        "id" to bm.id,
+        "makerName" to bm.makerName,
+        "category" to bm.category,
+        "origin" to bm.origin,
+        "eraSummary" to bm.eraSummary,
+        "watchMaxPrice" to bm.watchMaxPrice,
+        "notes" to bm.notes,
+        "createdAtMillis" to bm.createdAtMillis,
+    )
+
+    private fun lotToPayload(lot: EstateLotEntity): Map<String, Any?> = mapOf(
+        "id" to lot.id,
+        "lotName" to lot.lotName,
+        "clientName" to lot.clientName,
+        "itemCount" to lot.itemCount,
+        "totalPurchaseCost" to lot.totalPurchaseCost,
+        "totalEstimatedValue" to lot.totalEstimatedValue,
+        "notes" to lot.notes,
+        "updatedAtMillis" to lot.updatedAtMillis,
+    )
 
     private fun isFirebaseAvailable(): Boolean {
         return runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)

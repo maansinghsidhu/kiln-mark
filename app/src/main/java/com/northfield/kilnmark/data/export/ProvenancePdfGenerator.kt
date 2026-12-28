@@ -46,6 +46,27 @@ object ProvenancePdfGenerator {
         finds: List<ThriftFindEntity>,
         cropBitmap: Bitmap?,
     ) {
+        drawHeaderBand(canvas)
+        var y = drawMacroEvidence(canvas, cropBitmap, 122f)
+        val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(68, 62, 55)
+            textSize = 10.5f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
+        }
+
+        val itemsToRender = finds.take(8)
+        if (itemsToRender.isEmpty()) {
+            canvas.drawText("No saved estate items in ledger yet.", 36f, y + 16f, bodyPaint)
+            return
+        }
+
+        for (item in itemsToRender) {
+            if (y > 760f) break
+            y = drawFindEntry(canvas, item, y, bodyPaint)
+        }
+    }
+
+    private fun drawHeaderBand(canvas: Canvas) {
         val bgPaint = Paint().apply { color = Color.rgb(250, 247, 242) }
         canvas.drawRect(0f, 0f, 595f, 842f, bgPaint)
 
@@ -66,78 +87,71 @@ object ProvenancePdfGenerator {
         }
         val dateText = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
         canvas.drawText("Northfield Curatorial Ledger · Generated $dateText", 36f, 68f, subPaint)
+    }
 
-        var y = 122f
-        if (cropBitmap != null) {
-            val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.rgb(176, 125, 59)
-                textSize = 11f
-                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            }
-            canvas.drawText("MACRO HALLMARK EVIDENCE", 36f, y, labelPaint)
-            y += 10f
-            val destRect = Rect(36, y.toInt(), 186, (y + 100).toInt())
-            canvas.drawBitmap(cropBitmap, null, destRect, null)
-            y += 120f
+    private fun drawMacroEvidence(canvas: Canvas, cropBitmap: Bitmap?, startY: Float): Float {
+        if (cropBitmap == null) return startY
+        val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = Color.rgb(176, 125, 59)
+            textSize = 11f
+            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
+        canvas.drawText("MACRO HALLMARK EVIDENCE", 36f, startY, labelPaint)
+        val top = startY + 10f
+        val destRect = Rect(36, top.toInt(), 186, (top + 100).toInt())
+        canvas.drawBitmap(cropBitmap, null, destRect, null)
+        return top + 120f
+    }
 
+    private fun drawFindEntry(
+        canvas: Canvas,
+        item: ThriftFindEntity,
+        startY: Float,
+        bodyPaint: Paint,
+    ): Float {
         val sectionPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(28, 25, 23)
             textSize = 14f
             typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
         }
-        val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(68, 62, 55)
-            textSize = 10.5f
-            typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
-        }
         val linePaint = Paint().apply {
             color = Color.rgb(213, 204, 192)
             strokeWidth = 1f
         }
-
-        val itemsToRender = finds.take(8)
-        if (itemsToRender.isEmpty()) {
-            canvas.drawText("No saved estate items in ledger yet.", 36f, y + 16f, bodyPaint)
-            return
-        }
-
-        for (item in itemsToRender) {
-            if (y > 760f) break
-            val calc = FlipMarginCalculator.calculate(
-                FlipCalculationInput(
-                    purchasePrice = item.purchasePrice,
-                    expectedSalePrice = item.estimatedValue,
-                    platformFeePercent = item.platformFeePercent,
-                    shippingAndPackingCost = item.shippingCost,
-                ),
-            )
-            canvas.drawText("${item.title} (${item.category})", 36f, y, sectionPaint)
-            y += 16f
-            val era = "${item.yearStart}-${item.yearEnd}"
-            canvas.drawText(
-                "Maker: ${item.makerName} · ${item.origin} · Era $era · Mark ${item.dateLetterOrCode}",
-                36f,
-                y,
-                bodyPaint,
-            )
-            y += 14f
-            canvas.drawText(
-                String.format(
-                    Locale.US,
-                    "Cost: $%.2f · Est Value: $%.2f · Net Profit: $%.2f (%.1f%% ROI)",
-                    item.purchasePrice,
-                    item.estimatedValue,
-                    calc.netProfit,
-                    calc.roiPercent,
-                ),
-                36f,
-                y,
-                bodyPaint,
-            )
-            y += 12f
-            canvas.drawLine(36f, y, 559f, y, linePaint)
-            y += 22f
-        }
+        val calc = FlipMarginCalculator.calculate(
+            FlipCalculationInput(
+                purchasePrice = item.purchasePrice,
+                expectedSalePrice = item.estimatedValue,
+                platformFeePercent = item.platformFeePercent,
+                shippingAndPackingCost = item.shippingCost,
+            ),
+        )
+        var y = startY
+        canvas.drawText("${item.title} (${item.category})", 36f, y, sectionPaint)
+        y += 16f
+        val era = "${item.yearStart}-${item.yearEnd}"
+        canvas.drawText(
+            "Maker: ${item.makerName} · ${item.origin} · Era $era · Mark ${item.dateLetterOrCode}",
+            36f,
+            y,
+            bodyPaint,
+        )
+        y += 14f
+        canvas.drawText(
+            String.format(
+                Locale.US,
+                "Cost: $%.2f · Est Value: $%.2f · Net Profit: $%.2f (%.1f%% ROI)",
+                item.purchasePrice,
+                item.estimatedValue,
+                calc.netProfit,
+                calc.roiPercent,
+            ),
+            36f,
+            y,
+            bodyPaint,
+        )
+        y += 12f
+        canvas.drawLine(36f, y, 559f, y, linePaint)
+        return y + 22f
     }
 }
