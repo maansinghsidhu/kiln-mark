@@ -1,0 +1,6 @@
+KilnMark v1.0.0 ilk ticari sürümü:
+• İnteraktif Gümüş Ayar Kalkanı & İngiliz Kayıt Elması kaydırıcısı (1842-1930+)
+• Çevrimdışı Londra, Birmingham, Sheffield, Chester, Edinburgh, Dublin & Kıta damga matrisi
+• Porselen arka damgası, Wedgwood 3 harfli kod & 1884 sonrası Rd. No. çözücü + EPNS kalkanı
+• Çevrimdışı ikinci el kâr marjı hesaplayıcı, Fotoğraf Seçici buluntu günlüğü & CSV/JSON dışa aktarımı
+• Pro AI Makro Çözücü, Değerleme PDF dosyaları, İzleme Listeleri & Bulut Senkronizasyonu

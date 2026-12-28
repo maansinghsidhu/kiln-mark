@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">Atlante di Marchi di Ceramica e Argento</string>
+    <string name="tile_hallmark_macro">Macro Marchio</string>
+    <string name="shortcut_macro_short">Scansione Macro</string>
+    <string name="shortcut_macro_long">Scansione Macro Marchio</string>
+    <string name="shortcut_matrix_short">Matrice Date</string>
+    <string name="shortcut_matrix_long">Matrice Lettere Data Argento</string>
+    <string name="widget_title">Curatore KilnMark</string>
+    <string name="widget_description">Ultimo reperto, margine di guadagno netto e scansione rapida del marchio.</string>
+    <string name="widget_empty_title">Pronto per il mercatino</string>
+    <string name="widget_empty_sub">Tocca per decodificare marchi d\'argento e porcellana</string>
+    <string name="widget_cta_matrix">Atlante</string>
+    <string name="widget_cta_macro">Scansione Macro</string>
+
+    <string name="mode_silver_assay">Saggio Argento</string>
+    <string name="mode_porcelain_diamond">Porcellana e Diamante</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRATIS</string>
+    <string name="cd_settings">Apri Impostazioni e Abbonamento Pro</string>
+    <string name="cd_canvas_assay">Punzón interattivo per argento per %1$s, lettera %2$s, anno %3$d</string>
+    <string name="cd_canvas_diamond">Diamante di registrazione britannico interattivo per %1$d, %2$s %3$d</string>
+    <string name="cd_year_prev">Anno precedente</string>
+    <string name="cd_year_next">Anno successivo</string>
+    <string name="cd_close_sheet">Chiudi scheda</string>
+    <string name="cd_delete_item">Rimuovi voce</string>
+
+    <string name="label_era_timeline">CRONOLOGIA ERA</string>
+    <string name="label_assay_office">Ufficio Saggio</string>
+    <string name="label_town_mark">Marchio Cittadino</string>
+    <string name="label_purity_standard">Standard di Purezza</string>
+    <string name="label_date_cycle">Ciclo Date</string>
+    <string name="label_duty_mark">Marchio Fiscale Sovrano</string>
+    <string name="label_diamond_class">Classe Brevetto</string>
+    <string name="label_diamond_decoded">Data Brevetto Decodificata</string>
+    <string name="label_diamond_parcel">Lotto n.</string>
+    <string name="label_estimated_cycle">Corrispondenza ciclo più vicina (oltre il limite principale)</string>
+
+    <string name="action_stamp_matrix">Matrice Marchi</string>
+    <string name="action_flip_log">Registra Affare</string>
+    <string name="action_macro_ai">IA Macro</string>
+    <string name="action_watchlist">Preferiti</string>
+    <string name="action_save_find">Salva Reperto</string>
+    <string name="action_open_matrix">Sfoglia Matrice Completa</string>
+    <string name="action_bookmark_maker">Segui Produttore</string>
+
+    <string name="sheet_matrix_title">Matrice Marchi &amp; Protezione Elettrolitica</string>
+    <string name="sheet_matrix_sub">Tocca qualsiasi lettera data o motivo sul fondo per bloccare la cronologia.</string>
+    <string name="tab_date_letters">Lettere Data</string>
+    <string name="tab_electroplate">Protezione EPNS</string>
+    <string name="tab_porcelain_motifs">Motivi Porcellana</string>
+    <string name="tab_kiln_codes">Codici Fornace &amp; Rd.</string>
+    <string name="hint_search_marks">Cerca produttore, marchio o codice…</string>
+    <string name="label_rd_number_input">N. Rd. post-1884</string>
+    <string name="label_wedgwood_input">Codice a 3 lettere Wedgwood</string>
+    <string name="label_rd_estimate">Stima Era di Design</string>
+    <string name="label_wedgwood_decode">Decodifica Marchio Fornace</string>
+    <string name="label_repro_alert">Controllo Riproduzione</string>
+
+    <string name="sheet_flip_title">Margine di Vendita &amp; Registro Reperti</string>
+    <string name="label_purchase_price">Prezzo Acquisto (€)</string>
+    <string name="label_sale_price">Prezzo Vendita St. (€)</string>
+    <string name="label_shipping_cost">Spedizione (€)</string>
+    <string name="label_restoration_cost">Preparazione / Pulizia (€)</string>
+    <string name="label_platform_fees">Piattaforma di Vendita</string>
+    <string name="label_net_profit">Utile Netto</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">Pareggio</string>
+    <string name="rating_strong">Ottimo Affare</string>
+    <string name="rating_moderate">Moderato</string>
+    <string name="rating_thin">Margine Sottile</string>
+    <string name="rating_pass">Scarta / In Perdita</string>
+
+    <string name="section_saved_finds">Reperti Salvati</string>
+    <string name="empty_finds_title">Nessun reperto registrato</string>
+    <string name="empty_finds_body">Salva un marchio decodificato dall\'Atlante o allega una foto per tracciare i margini reali.</string>
+    <string name="action_pick_photo">Allega Foto</string>
+    <string name="action_log_current_find">Registra Marchio Attuale</string>
+    <string name="action_export_csv">Esporta CSV</string>
+    <string name="action_export_text">Condividi Riepilogo</string>
+    <string name="action_export_pdf">PDF di Stima (Pro)</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_import_json">Ripristina JSON</string>
+
+    <string name="sheet_macro_title">Decodificatore Macro IA per Marchi</string>
+    <string name="sheet_macro_sub">OCR macro con Gemini 2.5 Flash per marchi sul fondo e controllo riproduzioni.</string>
+    <string name="hint_macro_clues">Indizi facoltativi del marchio (es. Ancora, spade Meissen, EPNS)</string>
+    <string name="action_capture_photo">Fotocamera Macro</string>
+    <string name="action_pick_gallery">Libreria Foto</string>
+    <string name="action_run_ai_decode">Decodifica Marchio</string>
+    <string name="label_ai_live">Gemini 2.5 Flash Live</string>
+    <string name="label_ai_offline">Motore Anteprima Offline</string>
+    <string name="label_confidence">Affidabilità</string>
+    <string name="action_save_ai_find">Salva Reperto IA nel Registro</string>
+    <string name="banner_pro_required">Sblocca KilnMark Pro per scansioni macro Gemini 2.5 Flash, dossier PDF e sincronizzazione Cloud.</string>
+
+    <string name="sheet_watchlist_title">Produttori Monitorati &amp; Analisi</string>
+    <string name="label_watch_maker_name">Nome Produttore / Manifattura</string>
+    <string name="label_watch_max_price">Prezzo Max d\'Acquisto (€)</string>
+    <string name="action_add_watch">Aggiungi ai Preferiti</string>
+    <string name="empty_watchlist">Nessun produttore monitorato. Tocca Segui Produttore su qualsiasi marchio o aggiungine uno sopra.</string>
+    <string name="section_category_analytics">Analisi Margini per Categoria</string>
+
+    <string name="sheet_settings_title">Impostazioni Curatore &amp; Vault</string>
+    <string name="section_pro_status">Abbonamento KilnMark Pro</string>
+    <string name="action_manage_pro">Visualizza Piani Pro</string>
+    <string name="label_debug_pro_preview">Interruttore Anteprima Pro (Offline / Test QA)</string>
+    <string name="label_dynamic_color">Palette Dinamica Material You</string>
+    <string name="section_cloud_sync">Cloud Vault Multi-Dispositivo (Pro)</string>
+    <string name="action_google_signin">Accedi con Google</string>
+    <string name="action_google_signout">Disconnetti</string>
+    <string name="action_sync_now">Sincronizza Registro Ora</string>
+    <string name="label_offline_engine_info" formatted="false">Atlante Saggi &amp; Porcellane 100% Offline Attivo</string>
+
+    <string name="sheet_paywall_title">Passa a KilnMark Pro</string>
+    <string name="sheet_paywall_sub">Progettato per antiquari esperti, liquidatori di successi e mercanti d\'argento.</string>
+    <string name="pro_perk_ai">Macro OCR di Gemini 2.5 Flash per marchi usurati e argento</string>
+    <string name="pro_perk_pdf">Dossier di stima e provenienza pronti per i clienti in PDF</string>
+    <string name="pro_perk_sync">Vault cloud crittografato Cloud Firestore multi-dispositivo</string>
+    <string name="pro_perk_watch">Preferiti produttori monitorati e analisi categorie</string>
+    <string name="badge_best_value">MIGLIOR VALORE</string>
+    <string name="plan_yearly_title">Pass Curatore Annuale</string>
+    <string name="plan_monthly_title">Pass Settoriale Mensile</string>
+    <string name="plan_lifetime_title">Sblocco Studio a Vita</string>
+    <string name="action_subscribe">Sblocca Piano</string>
+    <string name="action_restore_purchases">Ripristina Acquisti</string>
+    <string name="banner_pending_purchase">Il tuo acquisto su Google Play è in attesa di conferma. Pro si sbloccherà automaticamente.</string>
+</resources>

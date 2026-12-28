@@ -1,0 +1,10 @@
+KilnMark ist der ultimative Atlas und Begleiter zur Identifizierung von Antiquitäten auf Flohmärkten, in Second-Hand-Läden und bei Auktionen. Entwickelt für Schatzsucher und Sammler, funktioniert er zu 100 % offline direkt in der Ladenzeile.
+
+• Interaktiver Beschauamt-Schild: Entschlüsseln Sie Silberpunzen aus London, Birmingham, Sheffield, Chester, Edinburgh, Dublin sowie kontinentale Marken mit dynamischen Jahresbuchstaben von 1544 bis 1950+.
+• Patent-Registrierungsdiamanten (1842–1883): Analysieren Sie britische intellektuelle Eigentumsrauten präzise nach Jahr, Monat, Tag und Paketnummer.
+• EPNS- &amp; Galvanik-Schutz: Erkennen Sie versilberte Imitationen (EPNS, WBM, WMF, Christofle) sofort, bevor Sie Sterlingsilber-Preise zahlen.
+• Porzellan- &amp; Keramikmarken-Matrix: Durchsuchen Sie Kronen, Anker, gekreuzte Schwerter, Staffordshire-Knoten, Wedgwood-3-Buchstaben-Codes und Nach-1884-Epochenschätzer (Royal Worcester, Meissen, Spode, Minton).
+• Wiederverkaufs-Rechner &amp; Ledger: Berechnen Sie Nettogewinn, ROI % und Break-Even-Verkaufspreis abzüglich eBay-, Etsy- oder Chairish-Gebühren.
+• Pro KI-Makro-Decoder: Nutzen Sie optionales Gemini 2.5 Flash, um abgenutzte Punzen und Reproduktionswarnungen zu erkennen.
+• Kundentaugliche PDF-Schätzungsdossiers: Exportieren Sie übersichtliche A4-Herkunftsblätter mit ausgeschnittenen Punzenbelegen.
+• Hersteller-Beobachtungslisten &amp; optionale Cloud Firestore Sync.

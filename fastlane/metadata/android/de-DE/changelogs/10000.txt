@@ -1,0 +1,6 @@
+Erste kommerzielle Version von KilnMark v1.0.0:
+• Interaktiver Silberbeschau-Schild und Patentdiamanten-Scrubber (1842-1930+)
+• Offline-Punzenmatrix für London, Birmingham, Sheffield, Chester, Edinburgh, Dublin & Europa
+• Porzellan-Markendecoder, Wedgwood 3-Buchstaben-Codes & Rd.-Nr.-Schätzer nach 1884 + EPNS-Schutz
+• Offline-Wiederverkaufsrechner, Fundprotokoll mit Fotorückzug & CSV/JSON-Export
+• Pro KI-Makro-Decoder, PDF-Dossiers, Beobachtungslisten & Cloud-Synchronisierung

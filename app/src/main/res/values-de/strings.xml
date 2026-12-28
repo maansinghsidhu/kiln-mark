@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">Silberpunzen &amp; Keramik Atlas</string>
+    <string name="tile_hallmark_macro">Punzen Makro</string>
+    <string name="shortcut_macro_short">Makro-Scan</string>
+    <string name="shortcut_macro_long">Silberpunzen Makro-Scan</string>
+    <string name="shortcut_matrix_short">Datums-Matrix</string>
+    <string name="shortcut_matrix_long">Silber-Jahresbuchstaben Matrix</string>
+    <string name="widget_title">KilnMark Kurator</string>
+    <string name="widget_description">Letzter Flohmarkt-Fund, Wiederverkaufs-Marge und Schnellscan.</string>
+    <string name="widget_empty_title">Bereit für den Flohmarkt</string>
+    <string name="widget_empty_sub">Tippen, um Silber- &amp; Porzellanmarken zu entschlüsseln</string>
+    <string name="widget_cta_matrix">Atlas</string>
+    <string name="widget_cta_macro">Makro-Scan</string>
+
+    <string name="mode_silver_assay">Silberbeschauamt</string>
+    <string name="mode_porcelain_diamond">Porzellan &amp; Patentdiamant</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRATIS</string>
+    <string name="cd_settings">Einstellungen und Pro-Abo öffnen</string>
+    <string name="cd_canvas_assay">Interaktiver Silberstempel für %1$s, Buchstabe %2$s, Jahr %3$d</string>
+    <string name="cd_canvas_diamond">Interaktiver britischer Registrierungsdiamant für %1$d, %2$s %3$d</string>
+    <string name="cd_year_prev">Vorheriges Jahr</string>
+    <string name="cd_year_next">Nächstes Jahr</string>
+    <string name="cd_close_sheet">Blatt schließen</string>
+    <string name="cd_delete_item">Eintrag löschen</string>
+
+    <string name="label_era_timeline">EPOCHEN-ZEITLEISTE</string>
+    <string name="label_assay_office">Beschauamt</string>
+    <string name="label_town_mark">Stadtmarke</string>
+    <string name="label_purity_standard">Feingehalt</string>
+    <string name="label_date_cycle">Datumszyklus</string>
+    <string name="label_duty_mark">Steuerstempel</string>
+    <string name="label_diamond_class">Patentklasse</string>
+    <string name="label_diamond_decoded">Entschlüsseltes Patentdatum</string>
+    <string name="label_diamond_parcel">Paket-Nr.</string>
+    <string name="label_estimated_cycle">Nächstgelegene Zyklusübereinstimmung (außerhalb des Kerns)</string>
+
+    <string name="action_stamp_matrix">Stempel-Matrix</string>
+    <string name="action_flip_log">Marge erfassen</string>
+    <string name="action_macro_ai">Makro-KI</string>
+    <string name="action_watchlist">Beobachtungsliste</string>
+    <string name="action_save_find">Fund speichern</string>
+    <string name="action_open_matrix">Komplette Matrix durchsuchen</string>
+    <string name="action_bookmark_maker">Hersteller folgen</string>
+
+    <string name="sheet_matrix_title">Stempel-Matrix &amp; EPNS-Schutz</string>
+    <string name="sheet_matrix_sub">Tippen Sie auf einen Jahresbuchstaben oder ein Motiv, um die Zeitleiste anzupassen.</string>
+    <string name="tab_date_letters">Jahresbuchstaben</string>
+    <string name="tab_electroplate">EPNS-Schutz</string>
+    <string name="tab_porcelain_motifs">Porzellanmotive</string>
+    <string name="tab_kiln_codes">Brennofen &amp; Rd. Nr.</string>
+    <string name="hint_search_marks">Hersteller, Marke oder Code suchen…</string>
+    <string name="label_rd_number_input">Rd. Nr. nach 1884</string>
+    <string name="label_wedgwood_input">Wedgwood 3-Buchstaben-Code</string>
+    <string name="label_rd_estimate">Design-Epochen-Schätzung</string>
+    <string name="label_wedgwood_decode">Brennofen-Stempel Entschlüsselung</string>
+    <string name="label_repro_alert">Reproduktionsprüfung</string>
+
+    <string name="sheet_flip_title">Wiederverkaufs-Marge &amp; Flohmarkt-Protokoll</string>
+    <string name="label_purchase_price">Kaufpreis ($)</string>
+    <string name="label_sale_price">Est. Verkauf ($)</string>
+    <string name="label_shipping_cost">Versand ($)</string>
+    <string name="label_restoration_cost">Vorbereitung / Politur ($)</string>
+    <string name="label_platform_fees">Verkaufsplattform</string>
+    <string name="label_net_profit">Nettogewinn</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">Gewinnschwelle</string>
+    <string name="rating_strong">Starker Gewinn</string>
+    <string name="rating_moderate">Moderat</string>
+    <string name="rating_thin">Geringe Marge</string>
+    <string name="rating_pass">Verwerfen / Verlust</string>
+
+    <string name="section_saved_finds">Gespeicherte Funde</string>
+    <string name="empty_finds_title">Noch keine Funde protokolliert</string>
+    <string name="empty_finds_body">Speichern Sie eine entschlüsselte Punze aus dem Atlas oder fügen Sie ein Foto hinzu, um reale Gewinnmargen zu verfolgen.</string>
+    <string name="action_pick_photo">Foto anhängen</string>
+    <string name="action_log_current_find">Aktuelle Marke protokollieren</string>
+    <string name="action_export_csv">CSV exportieren</string>
+    <string name="action_export_text">Zusammenfassung teilen</string>
+    <string name="action_export_pdf">Wertgutachten-PDF (Pro)</string>
+    <string name="action_export_json">JSON-Backup</string>
+    <string name="action_import_json">JSON wiederherstellen</string>
+
+    <string name="sheet_macro_title">Punzen-Makro-KI-Decoder</string>
+    <string name="sheet_macro_sub">Gemini 2.5 Flash Makro-Bodenmarken-OCR mit Reproduktionsprüfung.</string>
+    <string name="hint_macro_clues">Optionale Hinweise (z. B. Anker, Meissen-Schwerter, EPNS)</string>
+    <string name="action_capture_photo">Makro-Kamera</string>
+    <string name="action_pick_gallery">Fotomediathek</string>
+    <string name="action_run_ai_decode">Punze entschlüsseln</string>
+    <string name="label_ai_live">Live Gemini 2.5 Flash</string>
+    <string name="label_ai_offline">Offline-Vorschau-Engine</string>
+    <string name="label_confidence">Konfidenz</string>
+    <string name="action_save_ai_find">KI-Fund im Buch speichern</string>
+    <string name="banner_pro_required">Schalten Sie KilnMark Pro für Gemini 2.5 Flash Makro-Scans, PDF-Dossiers und Cloud-Sync frei.</string>
+
+    <string name="sheet_watchlist_title">Hersteller-Beobachtungsliste &amp; Analyse</string>
+    <string name="label_watch_maker_name">Hersteller- / Manufakturname</string>
+    <string name="label_watch_max_price">Maximales Einkaufslimit ($)</string>
+    <string name="action_add_watch">Zur Liste hinzufügen</string>
+    <string name="empty_watchlist">Noch keine Hersteller beobachtet. Tippen Sie bei einer Punze auf Hersteller folgen oder fügen Sie oben einen hinzu.</string>
+    <string name="section_category_analytics">Kategorie-Margenanalyse</string>
+
+    <string name="sheet_settings_title">Kurator-Einstellungen &amp; Tresor</string>
+    <string name="section_pro_status">KilnMark Pro-Mitgliedschaft</string>
+    <string name="action_manage_pro">Pro-Tarife ansehen</string>
+    <string name="label_debug_pro_preview">Pro-Vorschau-Schalter (Offline / QA-Tests)</string>
+    <string name="label_dynamic_color">Material You Dynamische Palette</string>
+    <string name="section_cloud_sync">Geräteübergreifender Cloud-Tresor (Pro)</string>
+    <string name="action_google_signin">Mit Google anmelden</string>
+    <string name="action_google_signout">Abmelden</string>
+    <string name="action_sync_now">Buch jetzt synchronisieren</string>
+    <string name="label_offline_engine_info" formatted="false">100% Offline-Silber- &amp; Porzellanatlas aktiv</string>
+
+    <string name="sheet_paywall_title">Auf KilnMark Pro upgraden</string>
+    <string name="sheet_paywall_sub">Entwickelt für ernsthafte Antiquitäten-Sammler, Nachlassverwalter und Silberhändler.</string>
+    <string name="pro_perk_ai">Gemini 2.5 Flash Makro-OCR für Bodenmarken &amp; abgenutztes Silber</string>
+    <string name="pro_perk_pdf">Kundenfertige Provenienz- &amp; Nachlassgutachten-PDFs</string>
+    <string name="pro_perk_sync">Geräteübergreifend verschlüsselter Cloud Firestore Tresor</string>
+    <string name="pro_perk_watch">Gespeicherte Hersteller-Listen &amp; Kategorie-Margenanalyse</string>
+    <string name="badge_best_value">BESTER WERT</string>
+    <string name="plan_yearly_title">Jährlicher Kurator-Pass</string>
+    <string name="plan_monthly_title">Monatlicher Feld-Pass</string>
+    <string name="plan_lifetime_title">Lebenslange Studio-Freischaltung</string>
+    <string name="action_subscribe">Tarif freischalten</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+    <string name="banner_pending_purchase">Ihr Play Store-Kauf wartet auf Bestätigung. Pro wird nach Freigabe automatisch aktiviert.</string>
+</resources>

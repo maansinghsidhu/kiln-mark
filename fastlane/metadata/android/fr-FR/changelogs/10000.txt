@@ -1,0 +1,6 @@
+Sortie v1.0.0 :
+• Écusson interactif d'argent et diamants (1842-1930+)
+• Matrice offline de Londres, Birmingham, Sheffield et Europe
+• Décodeur de porcelaine, codes Wedgwood et numéros Rd.
+• Calculateur offline de revente et journal de trouvailles
+• IA Pro Macro OCR, dossiers PDF et synchro cloud

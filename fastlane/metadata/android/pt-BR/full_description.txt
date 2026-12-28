@@ -1,0 +1,10 @@
+KilnMark é o atlas e companheiro definitivo para identificar antiguidades em feiras de antiguidades, brechós e leilões. Desenvolvido para caçadores de tesouros e colecionadores, funciona 100% offline no corredor da loja.
+
+• Escudo de Ensaios Interativo: Decodifique marcas de prata de Londres, Birmingham, Sheffield, Chester, Edimburgo, Dublin e marcas continentales com letras de data dinâmicas de 1544 a 1950+.
+• Diamantes de Registro de Patente (1842–1883): Analise com precisão os losangos de propriedade intelectual britânicos por ano, mês, dia e número de lote.
+• Proteção contra Eletroprata (EPNS): Identifique instantaneamente falsificações prateadas (EPNS, WBM, WMF, Christofle) antes de pagar preços de prata esterlina.
+• Matriz de Marcas de Porcelana e Cerâmica: Pesquise coroas, âncoras, espadas cruzadas, nós de Staffordshire, códigos de 3 letras Wedgwood e estimadores de era pós-1884 (Royal Worcester, Meissen, Spode, Minton).
+• Calculadora de Revenda e Livro-Razão: Calcule lucro líquido, ROI % e ponto de equilíbrio deduzindo taxas de eBay, Etsy ou Chairish.
+• Inteligência Artificial Macro Pro: Utilize o Gemini 2.5 Flash opcional para decifrar marcas desgastadas e alertas de reprodução.
+• Dossiês de Avaliação em PDF: Exporte folhas profissionais de providência A4 com evidência fotográfica recortada.
+• Listas de Observação e Sincronização Cloud Firestore opcional.

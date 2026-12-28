@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">Seramik ve Gümüş Damga Atlası</string>
+    <string name="tile_hallmark_macro">Damga Makrosu</string>
+    <string name="shortcut_macro_short">Makro Tarama</string>
+    <string name="shortcut_macro_long">Damga Makro Taraması</string>
+    <string name="shortcut_matrix_short">Tarih Matrisi</string>
+    <string name="shortcut_matrix_long">Gümüş Tarih Harfi Matrisi</string>
+    <string name="widget_title">KilnMark Küratör</string>
+    <string name="widget_description">En son ikinci el buluntusu, net kâr marjı ve hızlı damga taraması.</string>
+    <string name="widget_empty_title">İkinci el avı için hazır</string>
+    <string name="widget_empty_sub">Gümüş ve porselen damgalarını çözmek için dokunun</string>
+    <string name="widget_cta_matrix">Atlas</string>
+    <string name="widget_cta_macro">Makro Tarama</string>
+
+    <string name="mode_silver_assay">Gümüş Ayar</string>
+    <string name="mode_porcelain_diamond">Porselen &amp; Pırlanta</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">ÜCRETSİZ</string>
+    <string name="cd_settings">Ayarları ve Pro Aboneliği Aç</string>
+    <string name="cd_canvas_assay">%1$s, harf %2$s, yıl %3$d için interaktif gümüş damga zımbası</string>
+    <string name="cd_canvas_diamond">%1$d, %2$s %3$d için interaktif İngiliz tescil elması</string>
+    <string name="cd_year_prev">Önceki yıl</string>
+    <string name="cd_year_next">Sonraki yıl</string>
+    <string name="cd_close_sheet">Sayfayı kapat</string>
+    <string name="cd_delete_item">Kaydı kaldır</string>
+
+    <string name="label_era_timeline">DÖNEM ZAMAN ÇİZELGESİ KAYDIRICISI</string>
+    <string name="label_assay_office">Ayar Ofisi</string>
+    <string name="label_town_mark">Şehir Damgası</string>
+    <string name="label_purity_standard">Saflık Standardı</string>
+    <string name="label_date_cycle">Tarih Döngüsü</string>
+    <string name="label_duty_mark">Vergi Damgası</string>
+    <string name="label_diamond_class">Patent Sınıfı</string>
+    <string name="label_diamond_decoded">Çözülen Patent Tarihi</string>
+    <string name="label_diamond_parcel">Parsel #</string>
+    <string name="label_estimated_cycle">En yakın döngü eşleşmesi (ana aralık ötesinde)</string>
+
+    <string name="action_stamp_matrix">Damga Matrisi</string>
+    <string name="action_flip_log">Çevir &amp; Kaydet</string>
+    <string name="action_macro_ai">Makro Yapay Zeka</string>
+    <string name="action_watchlist">İzleme Listesi</string>
+    <string name="action_save_find">Buluntuyu Kaydet</string>
+    <string name="action_open_matrix">Tam Matrisi İncele</string>
+    <string name="action_bookmark_maker">Üreticiyi İzle</string>
+
+    <string name="sheet_matrix_title">Damga Matrisi &amp; Kaplama Koruyucu</string>
+    <string name="sheet_matrix_sub">Zaman çizelgesine uyması için herhangi bir tarih harfine veya arka damga motifine dokunun.</string>
+    <string name="tab_date_letters">Tarih Harfleri</string>
+    <string name="tab_electroplate">EPNS Kalkanı</string>
+    <string name="tab_porcelain_motifs">Porselen Motifleri</string>
+    <string name="tab_kiln_codes">Fırın &amp; Rd. No.</string>
+    <string name="hint_search_marks">Üretici, damga veya kod ara…</string>
+    <string name="label_rd_number_input">1884 Sonrası Rd. No.</string>
+    <string name="label_wedgwood_input">Wedgwood 3 Harfli Kod</string>
+    <string name="label_rd_estimate">Tasarım Dönemi Tahmini</string>
+    <string name="label_wedgwood_decode">Fırın Baskısı Çözümleme</string>
+    <string name="label_repro_alert">Reproduksiyon Kontrolü</string>
+
+    <string name="sheet_flip_title">Kâr Marjı &amp; İkinci El Buluntu Günlüğü</string>
+    <string name="label_purchase_price">Alış Fiyatı ($)</string>
+    <string name="label_sale_price">Tahm. Satış ($)</string>
+    <string name="label_shipping_cost">Kargo ($)</string>
+    <string name="label_restoration_cost">Hazırlık / Cilalama ($)</string>
+    <string name="label_platform_fees">Satış Yeri</string>
+    <string name="label_net_profit">Net Kâr</string>
+    <string name="label_roi_pct">Yatırım Getirisi (ROI)</string>
+    <string name="label_breakeven">Başa Baş Noktası</string>
+    <string name="rating_strong">Güçlü Kâr</string>
+    <string name="rating_moderate">Orta</string>
+    <string name="rating_thin">İnce Marj</string>
+    <string name="rating_pass">Pas / Zarar</string>
+
+    <string name="section_saved_finds">Kaydedilen İkinci El Buluntular</string>
+    <string name="empty_finds_title">Henüz kayıtlı buluntu yok</string>
+    <string name="empty_finds_body">Atlas\'tan çözümlenmiş bir damga kaydedin veya gerçek kâr marjlarını takip etmek için bir foto ekleyin.</string>
+    <string name="action_pick_photo">Fotoğraf Ekle</string>
+    <string name="action_log_current_find">Mevcut Damgayı Kaydet</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="action_export_text">Özeti Paylaş</string>
+    <string name="action_export_pdf">Değerleme PDF (Pro)</string>
+    <string name="action_export_json">JSON Yedekle</string>
+    <string name="action_import_json">JSON Geri Yükle</string>
+
+    <string name="sheet_macro_title">Damga Makro AI Çözümleyici</string>
+    <string name="sheet_macro_sub">Reproduksiyon korumalı Gemini 2.5 Flash makro arka damga OCR\'ı.</string>
+    <string name="hint_macro_clues">İsteğe bağlı damga ipuçları (örn. Çapa, Meissen kılıçları, EPNS)</string>
+    <string name="action_capture_photo">Kamera Makrosu</string>
+    <string name="action_pick_gallery">Fotoğraf Kütüphanesi</string>
+    <string name="action_run_ai_decode">Damgayı Çöz</string>
+    <string name="label_ai_live">Canlı Gemini 2.5 Flash</string>
+    <string name="label_ai_offline">Çevrimdışı Önizleme Motoru</string>
+    <string name="label_confidence">Güvenilirlik</string>
+    <string name="action_save_ai_find">AI Buluntusunu Deftere Kaydet</string>
+    <string name="banner_pro_required">Gemini 2.5 Flash makro taramaları, emlak PDF dosyaları ve Bulut Senkronizasyonu için KilnMark Pro\'nun kilidini açın.</string>
+
+    <string name="sheet_watchlist_title">Üretici İzleme Listeleri &amp; Analitik</string>
+    <string name="label_watch_maker_name">Üretici / Fabrika Adı</string>
+    <string name="label_watch_max_price">Hedef Alış Üst Sınırı ($)</string>
+    <string name="action_add_watch">İzleme Listesine Ekle</string>
+    <string name="empty_watchlist">Henüz izlenen üretici yok. Herhangi bir damgada Üreticiyi İzle\'ye dokunun veya yukarıdan ekleyin.</string>
+    <string name="section_category_analytics">Kategori Kâr Analitiği</string>
+
+    <string name="sheet_settings_title">Küratör Ayarları &amp; Kasa</string>
+    <string name="section_pro_status">KilnMark Pro Üyeliği</string>
+    <string name="action_manage_pro">Pro Planları Gör</string>
+    <string name="label_debug_pro_preview">Pro Önizleme Anahtarı (Çevrimdışı / QA Testi)</string>
+    <string name="label_dynamic_color">Material You Dinamik Palet</string>
+    <string name="section_cloud_sync">Çoklu Cihaz Bulut Kasası (Pro)</string>
+    <string name="action_google_signin">Google ile Oturum Aç</string>
+    <string name="action_google_signout">Oturumu Kapat</string>
+    <string name="action_sync_now">Defteri Şimdi Senkronize Et</string>
+    <string name="label_offline_engine_info" formatted="false">%100 Çevrimdışı Ayar &amp; Porselen Atlası Etkin</string>
+
+    <string name="sheet_paywall_title">KilnMark Pro\'ya Yükselt</string>
+    <string name="sheet_paywall_sub">Ciddi antika avcıları, tasfiye memurları ve gümüş satıcıları için üretildi.</string>
+    <string name="pro_perk_ai">Gemini 2.5 Flash makro arka damga &amp; aşınmış gümüş OCR</string>
+    <string name="pro_perk_pdf">Müşteriye hazır menşe &amp; emlak değerleme PDF dosyaları</string>
+    <string name="pro_perk_sync">Çoklu cihaz şifreli bulut Firestore emlak kasası</string>
+    <string name="pro_perk_watch">Kaydedilen üretici izleme listeleri &amp; kategori kâr analitiği</string>
+    <string name="badge_best_value">EN İYİ DEĞER</string>
+    <string name="plan_yearly_title">Yıllık Küratör Kartı</string>
+    <string name="plan_monthly_title">Aylık Saha Kartı</string>
+    <string name="plan_lifetime_title">Ömür Boyu Stüdyo Kilidi Açma</string>
+    <string name="action_subscribe">Planı Etkinleştir</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="banner_pending_purchase">Play Store satın alımınız onay bekliyor. Tamamlandığında Pro otomatik olarak açılır.</string>
+</resources>

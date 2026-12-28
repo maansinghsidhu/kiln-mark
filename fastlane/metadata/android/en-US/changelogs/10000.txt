@@ -1,0 +1,6 @@
+Initial commercial release of KilnMark v1.0.0:
+• Interactive Silver Assay Shield & British Registry Diamond scrubber (1842-1930+)
+• Offline London, Birmingham, Sheffield, Chester, Edinburgh, Dublin & Continental hallmark matrix
+• Porcelain backstamp, Wedgwood 3-letter code & post-1884 Rd. No. decoder + EPNS guard
+• Offline thrift flip margin calculator, Photo Picker find log & CSV/JSON export
+• Pro AI Macro Decoder, Appraisal PDF dossiers, Watchlists & Cloud Sync

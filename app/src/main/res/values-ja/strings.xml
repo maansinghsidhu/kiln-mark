@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">陶磁器・銀器ホールマークアトラス</string>
+    <string name="tile_hallmark_macro">マクロ刻印</string>
+    <string name="shortcut_macro_short">マクロスキャン</string>
+    <string name="shortcut_macro_long">ホールマークマクロスキャン</string>
+    <string name="shortcut_matrix_short">年代マトリクス</string>
+    <string name="shortcut_matrix_long">銀器デートレターマトリクス</string>
+    <string name="widget_title">KilnMark キュレーター</string>
+    <string name="widget_description">最新の発見、純利益マージン、迅速な刻印スキャン。</string>
+    <string name="widget_empty_title">フリマ・骨董市へ準備完了</string>
+    <string name="widget_empty_sub">タップして銀器や磁器の刻印を解読</string>
+    <string name="widget_cta_matrix">アトラス</string>
+    <string name="widget_cta_macro">マクロスキャン</string>
+
+    <string name="mode_silver_assay">銀器アッセイ</string>
+    <string name="mode_porcelain_diamond">磁器・ダイヤモンド</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">無料</string>
+    <string name="cd_settings">設定とProサブスクリプションを開く</string>
+    <string name="cd_canvas_assay">%1$sのインタラクティブな銀器ホールマークパンチ（文字: %2$s, 年: %3$d）</string>
+    <string name="cd_canvas_diamond">%1$d年 %2$s %3$dのインタラクティブ英国登録ダイヤモンド</string>
+    <string name="cd_year_prev">前年</string>
+    <string name="cd_year_next">翌年</string>
+    <string name="cd_close_sheet">シートを閉じる</string>
+    <string name="cd_delete_item">エントリを削除</string>
+
+    <string name="label_era_timeline">時代タイムラインスクラバー</string>
+    <string name="label_assay_office">試金所</string>
+    <string name="label_town_mark">都市マーク</string>
+    <string name="label_purity_standard">純度基準</string>
+    <string name="label_date_cycle">デートサイクル</string>
+    <string name="label_duty_mark">国王税マーク</string>
+    <string name="label_diamond_class">特許クラス</string>
+    <string name="label_diamond_decoded">解読された特許日</string>
+    <string name="label_diamond_parcel">パーセル番号</string>
+    <string name="label_estimated_cycle">最寄りのサイクル一致（基準スパン外）</string>
+
+    <string name="action_stamp_matrix">スタンプマトリクス</string>
+    <string name="action_flip_log">フリップ記録</string>
+    <string name="action_macro_ai">マクロ AI</string>
+    <string name="action_watchlist">ウォッチリスト</string>
+    <string name="action_save_find">発見を保存</string>
+    <string name="action_open_matrix">全マトリクスを表示</string>
+    <string name="action_bookmark_maker">メーカーを追跡</string>
+
+    <string name="sheet_matrix_title">スタンプマトリクス &amp; メッキ保護</string>
+    <string name="sheet_matrix_sub">任意のデートレターや裏印モチーフをタップしてタイムラインを固定します。</string>
+    <string name="tab_date_letters">デートレター</string>
+    <string name="tab_electroplate">EPNS ガード</string>
+    <string name="tab_porcelain_motifs">磁器モチーフ</string>
+    <string name="tab_kiln_codes">窯 &amp; 登録番号</string>
+    <string name="hint_search_marks">メーカー、マーク、コードを検索…</string>
+    <string name="label_rd_number_input">1884年以降の登録番号</string>
+    <string name="label_wedgwood_input">ウェッジウッド3文字コード</string>
+    <string name="label_rd_estimate">デザイン時代推定</string>
+    <string name="label_wedgwood_decode">窯刻印解読</string>
+    <string name="label_repro_alert">レプリカ判定</string>
+
+    <string name="sheet_flip_title">利益マージン &amp; フリマ発見ログ</string>
+    <string name="label_purchase_price">購入価格 (¥)</string>
+    <string name="label_sale_price">想定販売価格 (¥)</string>
+    <string name="label_shipping_cost">送料 (¥)</string>
+    <string name="label_restoration_cost">修復・磨き費用 (¥)</string>
+    <string name="label_platform_fees">販売プラットフォーム</string>
+    <string name="label_net_profit">純利益</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">損益分岐点</string>
+    <string name="rating_strong">優良フリップ</string>
+    <string name="rating_moderate">中程度</string>
+    <string name="rating_thin">薄利</string>
+    <string name="rating_pass">パス / 損失</string>
+
+    <string name="section_saved_finds">保存された発見品</string>
+    <string name="empty_finds_title">発見記録がありません</string>
+    <string name="empty_finds_body">アトラスから解読したマークを保存するか、写真を添付して実際のフリップマージンを追跡しましょう。</string>
+    <string name="action_pick_photo">写真を追加</string>
+    <string name="action_log_current_find">現在のマークを記録</string>
+    <string name="action_export_csv">CSV エクスポート</string>
+    <string name="action_export_text">概要を共有</string>
+    <string name="action_export_pdf">鑑定書 PDF (Pro)</string>
+    <string name="action_export_json">JSON バックアップ</string>
+    <string name="action_import_json">JSON を復元</string>
+
+    <string name="sheet_macro_title">ホールマーク マクロ AI 解読</string>
+    <string name="sheet_macro_sub">Gemini 2.5 Flash による裏印マクロ OCR と複製ガード。</string>
+    <string name="hint_macro_clues">任意の刻印ヒント（例：錨、マイセンの剣、EPNS）</string>
+    <string name="action_capture_photo">マクロカメラ</string>
+    <string name="action_pick_gallery">フォトライブラリ</string>
+    <string name="action_run_ai_decode">刻印を解読</string>
+    <string name="label_ai_live">ライブ Gemini 2.5 Flash</string>
+    <string name="label_ai_offline">オフラインプレビューエンジン</string>
+    <string name="label_confidence">信頼度</string>
+    <string name="action_save_ai_find">AI 発見を台帳に保存</string>
+    <string name="banner_pro_required">KilnMark Pro をロック解除すると、Gemini 2.5 Flash マクロスキャン、遺産査定 PDF、クラウド同期が使えます。</string>
+
+    <string name="sheet_watchlist_title">ウォッチリスト &amp; 分析</string>
+    <string name="label_watch_maker_name">メーカー / 窯元名</string>
+    <string name="label_watch_max_price">目標購入上限 (¥)</string>
+    <string name="action_add_watch">ウォッチリストに追加</string>
+    <string name="empty_watchlist">監視中のメーカーはありません。任意のホールマークの「メーカーを追跡」をタップするか、上から追加してください。</string>
+    <string name="section_category_analytics">カテゴリ別フリップ分析</string>
+
+    <string name="sheet_settings_title">キュレーター設定 &amp; Vault</string>
+    <string name="section_pro_status">KilnMark Pro メンバーシップ</string>
+    <string name="action_manage_pro">Proプランを表示</string>
+    <string name="label_debug_pro_preview">Proプレビュー切替 (オフライン / QAテスト)</string>
+    <string name="label_dynamic_color">マテリアルユー ダイナミックパレット</string>
+    <string name="section_cloud_sync">マルチデバイス クラウド Vault (Pro)</string>
+    <string name="action_google_signin">Googleでサインイン</string>
+    <string name="action_google_signout">サインアウト</string>
+    <string name="action_sync_now">今すぐ元帳を同期</string>
+    <string name="label_offline_engine_info" formatted="false">100%オフライン試金・磁器アトラス有効</string>
+
+    <string name="sheet_paywall_title">KilnMark Pro にアップグレード</string>
+    <string name="sheet_paywall_sub">本格的なアンティーク発掘者、遺品整理人、銀器ディーラー向けに設計されています。</string>
+    <string name="pro_perk_ai">Gemini 2.5 Flash マクロ刻印 &amp; 摩耗銀器OCR</string>
+    <string name="pro_perk_pdf">クライアント向け素性・査定 PDF ドシエ</string>
+    <string name="pro_perk_sync">マルチデバイス暗号化 Cloud Firestore クラウドボルト</string>
+    <string name="pro_perk_watch">保存されたメーカーウォッチリスト &amp; カテゴリ分析</string>
+    <string name="badge_best_value">ベストバリュー</string>
+    <string name="plan_yearly_title">年間キュレーターパス</string>
+    <string name="plan_monthly_title">月間フィールドパス</string>
+    <string name="plan_lifetime_title">生涯スタジオアンロック</string>
+    <string name="action_subscribe">プランをアンロック</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="banner_pending_purchase">Google Playの購入確認待ちです。完了次第Proが自動的にアンロックされます。</string>
+</resources>

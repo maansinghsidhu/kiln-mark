@@ -1,0 +1,6 @@
+Rilis komersial awal KilnMark v1.0.0:
+• Perisai Uji Kadar Perak Interaktif & scrubber Berlian Registry Inggris (1842-1930+)
+• Matriks hallmark offline London, Birmingham, Sheffield, Chester, Edinburgh, Dublin & Kontinental
+• Backstamp porselen, kode 3-huruf Wedgwood & decoder No. Rd. pasca-1884 + pelindung EPNS
+• Kalkulator margin flip thrift offline, catatan temuan Photo Picker & ekspor CSV/JSON
+• Decoder Makro AI Pro, dossier PDF Penilaian, Daftar Pantau & Sinkronisasi Cloud

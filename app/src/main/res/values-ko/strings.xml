@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">도자기 및 은제품 홀마크 아틀라스</string>
+    <string name="tile_hallmark_macro">매크로 각인</string>
+    <string name="shortcut_macro_short">매크로 스캔</string>
+    <string name="shortcut_macro_long">홀마크 매크로 스캔</string>
+    <string name="shortcut_matrix_short">연도 매트릭스</string>
+    <string name="shortcut_matrix_long">은제품 연도 문자 매트릭스</string>
+    <string name="widget_title">KilnMark 큐레이터</string>
+    <string name="widget_description">최근 발굴품, 순이익 마진 및 빠른 각인 스캔.</string>
+    <string name="widget_empty_title">벼룩시장 및 골동품 탐색 준비 완료</string>
+    <string name="widget_empty_sub">탭하여 은제품 및 도자기 마크 해독</string>
+    <string name="widget_cta_matrix">아틀라스</string>
+    <string name="widget_cta_macro">매크로 스캔</string>
+
+    <string name="mode_silver_assay">은 시금 (Assay)</string>
+    <string name="mode_porcelain_diamond">도자기 및 다이아몬드</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">무료</string>
+    <string name="cd_settings">설정 및 Pro 구독 열기</string>
+    <string name="cd_canvas_assay">%1$s용 대화형 은 홀마크 펀치, 문자 %2$s, 연도 %3$d</string>
+    <string name="cd_canvas_diamond">%1$d년, %2$s %3$d용 대화형 영국 등록 다이아몬드</string>
+    <string name="cd_year_prev">이전 연도</string>
+    <string name="cd_year_next">다음 연도</string>
+    <string name="cd_close_sheet">시트 닫기</string>
+    <string name="cd_delete_item">항목 제거</string>
+
+    <string name="label_era_timeline">시대 타임라인 스크러버</string>
+    <string name="label_assay_office">시금소</string>
+    <string name="label_town_mark">도시 마크</string>
+    <string name="label_purity_standard">순도 기준</string>
+    <string name="label_date_cycle">연도 주기</string>
+    <string name="label_duty_mark">국왕세 마크</string>
+    <string name="label_diamond_class">특허 등급</string>
+    <string name="label_diamond_decoded">해독된 특허일</string>
+    <string name="label_diamond_parcel">소포 번호</string>
+    <string name="label_estimated_cycle">가장 가까운 주기 일치 (기본 범위 외)</string>
+
+    <string name="action_stamp_matrix">스탬프 매트릭스</string>
+    <string name="action_flip_log">플립 기록</string>
+    <string name="action_macro_ai">매크로 AI</string>
+    <string name="action_watchlist">관심 목록</string>
+    <string name="action_save_find">발견 저장</string>
+    <string name="action_open_matrix">전체 매트릭스 탐색</string>
+    <string name="action_bookmark_maker">제조사 팔로우</string>
+
+    <string name="sheet_matrix_title">스탬프 매트릭스 &amp; 도금 보호</string>
+    <string name="sheet_matrix_sub">날짜 문자나 백스탬프 모티프를 탭하여 타임라인을 고정하세요.</string>
+    <string name="tab_date_letters">날짜 문자</string>
+    <string name="tab_electroplate">EPNS 가드</string>
+    <string name="tab_porcelain_motifs">도자기 모티프</string>
+    <string name="tab_kiln_codes">가마 &amp; 등록 번호</string>
+    <string name="hint_search_marks">제조사, 마크 또는 코드 검색…</string>
+    <string name="label_rd_number_input">1884년 이후 등록 번호</string>
+    <string name="label_wedgwood_input">웨지우드 3글자 코드</string>
+    <string name="label_rd_estimate">디자인 시대 추정</string>
+    <string name="label_wedgwood_decode">가마 각인 해독</string>
+    <string name="label_repro_alert">복제품 확인</string>
+
+    <string name="sheet_flip_title">수익 마진 &amp; 벼룩시장 발견 로그</string>
+    <string name="label_purchase_price">구매가 (₩)</string>
+    <string name="label_sale_price">예상 판매가 (₩)</string>
+    <string name="label_shipping_cost">배송비 (₩)</string>
+    <string name="label_restoration_cost">정리 / 폴리싱 (₩)</string>
+    <string name="label_platform_fees">판매 플랫폼</string>
+    <string name="label_net_profit">순이익</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">손익분기점</string>
+    <string name="rating_strong">우수 플립</string>
+    <string name="rating_moderate">보통</string>
+    <string name="rating_thin">박마진</string>
+    <string name="rating_pass">패스 / 손실</string>
+
+    <string name="section_saved_finds">저장된 발견품</string>
+    <string name="empty_finds_title">기록된 발견품이 없습니다</string>
+    <string name="empty_finds_body">아틀라스에서 해독한 마크를 저장하거나 사진을 첨부하여 실제 플립 마진을 추적하세요.</string>
+    <string name="action_pick_photo">사진 첨부</string>
+    <string name="action_log_current_find">현재 마크 기록</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="action_export_text">요약 공유</string>
+    <string name="action_export_pdf">감정서 PDF (Pro)</string>
+    <string name="action_export_json">JSON 백업</string>
+    <string name="action_import_json">JSON 복원</string>
+
+    <string name="sheet_macro_title">홀마크 매크로 AI 디코더</string>
+    <string name="sheet_macro_sub">복제품 가드를 갖춘 Gemini 2.5 Flash 매크로 백스탬프 OCR.</string>
+    <string name="hint_macro_clues">선택적 마크 단서 (예: 닻, 마이센 검, EPNS)</string>
+    <string name="action_capture_photo">매크로 카메라</string>
+    <string name="action_pick_gallery">사진 보관함</string>
+    <string name="action_run_ai_decode">홀마크 해독</string>
+    <string name="label_ai_live">실시간 Gemini 2.5 Flash</string>
+    <string name="label_ai_offline">오프라인 미리보기 엔진</string>
+    <string name="label_confidence">신뢰도</string>
+    <string name="action_save_ai_find">AI 발견을 장부에 저장</string>
+    <string name="banner_pro_required">Gemini 2.5 Flash 매크로 스캔, 유산 PDF 감정서 및 클라우드 동기화를 위해 KilnMark Pro를 잠금 해제하세요.</string>
+
+    <string name="sheet_watchlist_title">관심 제조사 &amp; 분석</string>
+    <string name="label_watch_maker_name">제조사 / 공장 이름</string>
+    <string name="label_watch_max_price">목표 구매 상한 (₩)</string>
+    <string name="action_add_watch">관심 목록에 추가</string>
+    <string name="empty_watchlist">관심 제조사가 없습니다. 홀마크에서 \'제조사 팔로우\'를 누르거나 위에서 추가하세요.</string>
+    <string name="section_category_analytics">카테고리별 플립 분석</string>
+
+    <string name="sheet_settings_title">큐레이터 설정 &amp; 볼트</string>
+    <string name="section_pro_status">KilnMark Pro 멤버십</string>
+    <string name="action_manage_pro">Pro 플랜 보기</string>
+    <string name="label_debug_pro_preview">Pro 미리보기 스위치 (오프라인 / QA 테스트)</string>
+    <string name="label_dynamic_color">Material You 다이내믹 팔레트</string>
+    <string name="section_cloud_sync">멀티디바이스 클라우드 볼트 (Pro)</string>
+    <string name="action_google_signin">Google로 로그인</string>
+    <string name="action_google_signout">로그아웃</string>
+    <string name="action_sync_now">지금 원장 동기화</string>
+    <string name="label_offline_engine_info" formatted="false">100% 오프라인 시금 및 도자기 아틀라스 활성화됨</string>
+
+    <string name="sheet_paywall_title">KilnMark Pro로 업그레이드</string>
+    <string name="sheet_paywall_sub">전문 앤틱 수집가, 유산 정리사 및 은제품 딜러를 위해 제작되었습니다.</string>
+    <string name="pro_perk_ai">Gemini 2.5 Flash 매크로 각인 및 마모된 은제품 OCR</string>
+    <string name="pro_perk_pdf">고객용 진품 증명 및 감정서 PDF 도시에</string>
+    <string name="pro_perk_sync">멀티디바이스 암호화 Cloud Firestore 유산 볼트</string>
+    <string name="pro_perk_watch">저장된 제조사 관심 목록 및 카테고리 플립 분석</string>
+    <string name="badge_best_value">최고의 가치</string>
+    <string name="plan_yearly_title">연간 큐레이터 패스</string>
+    <string name="plan_monthly_title">월간 필드 패스</string>
+    <string name="plan_lifetime_title">평생 스튜디오 언락</string>
+    <string name="action_subscribe">플랜 언락</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="banner_pending_purchase">Google Play 구매 확인 대기 중입니다. 완료되면 Pro가 자동으로 잠금 해제됩니다.</string>
+</resources>
