@@ -178,9 +178,7 @@ class HallmarkAiDecoder(private val context: Context) {
             reproductionRisk = "LOW",
             reproductionNotes = "$contrastNote ${decoded.dutyMarkNote}",
             confidencePercent = 86,
-            appraisalGuidance =
-                "Verify ${office.purityMarkDescription} beside the '${decoded.dateLetter}' " +
-                    "date shield.",
+            appraisalGuidance = "Verify ${office.purityMarkDescription} beside '${decoded.dateLetter}'.",
             isLiveGeminiAi = false,
         )
     }
