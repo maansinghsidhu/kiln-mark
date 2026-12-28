@@ -49,6 +49,7 @@ import com.northfield.kilnmark.ui.theme.PlusJakartaSansFamily
 
 private data class CanvasPalette(
     val primary: Color,
+    val onPrimary: Color,
     val secondary: Color,
     val onSurface: Color,
     val surfaceHigh: Color,
@@ -90,6 +91,7 @@ fun RegistryDiamondAndAssayCanvas(
     val scheme = MaterialTheme.colorScheme
     val palette = CanvasPalette(
         primary = scheme.primary,
+        onPrimary = scheme.onPrimary,
         secondary = scheme.secondary,
         onSurface = scheme.onSurface,
         surfaceHigh = scheme.surfaceContainerHigh,
@@ -427,7 +429,14 @@ private fun DrawScope.drawDiamondShapeAndCrest(
     drawCircle(color = palette.primary, radius = 14.dp.toPx(), center = crestCenter)
     drawCenteredLabel(
         textMeasurer,
-        CanvasLabelSpec(decoded.diamondClass.roman, crestCenter.x, crestCenter.y - 8.dp.toPx(), Color.White, 11f, true),
+        CanvasLabelSpec(
+            decoded.diamondClass.roman,
+            crestCenter.x,
+            crestCenter.y - 8.dp.toPx(),
+            palette.onPrimary,
+            11f,
+            true,
+        ),
     )
     val diamond = Path().apply {
         moveTo(bounds.cx, bounds.cy - bounds.halfH)

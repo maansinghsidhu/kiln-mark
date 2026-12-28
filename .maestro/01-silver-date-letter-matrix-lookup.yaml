@@ -1,0 +1,35 @@
+appId: com.northfield.kilnmark
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "canvas_hallmark_scrubber"
+    timeout: 15000
+- assertVisible:
+    id: "txt_selected_year"
+- tapOn:
+    id: "btn_year_next"
+- assertVisible: "1888"
+- tapOn:
+    id: "chip_office_birmingham"
+- takeScreenshot: "01-silver-assay-atlas"
+- tapOn:
+    id: "dock_stamp_matrix"
+- extendedWaitUntil:
+    visible:
+      id: "matrix_tab_electroplate"
+    timeout: 5000
+- tapOn:
+    id: "matrix_tab_electroplate"
+- assertVisible: "EPNS.*"
+- tapOn:
+    id: "matrix_tab_date_letters"
+- extendedWaitUntil:
+    visible:
+      id: "matrix_cell_1900_a"
+    timeout: 5000
+- tapOn:
+    id: "matrix_cell_1900_a"
+- assertVisible: "1900"
+- takeScreenshot: "01-silver-matrix-snapped"

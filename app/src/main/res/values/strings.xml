@@ -99,7 +99,7 @@
     <string name="label_watch_maker_name">Maker / Factory Name</string>
     <string name="label_watch_max_price">Target Buy Cap ($)</string>
     <string name="action_add_watch">Add to Watchlist</string>
-    <string name="empty_watchlist">No निगरानी वाला makers yet. Tap Watch Maker on any hallmark or add one above.</string>
+    <string name="empty_watchlist">No watched makers yet. Tap Watch Maker on any hallmark or add one above.</string>
     <string name="section_category_analytics">Category Flip Analytics</string>
 
     <string name="sheet_settings_title">Curator Settings &amp; Vault</string>

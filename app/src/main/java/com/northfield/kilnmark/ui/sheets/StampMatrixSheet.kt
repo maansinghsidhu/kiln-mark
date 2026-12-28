@@ -10,14 +10,18 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -69,6 +73,8 @@ fun StampMatrixSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
+                .imePadding()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -219,7 +225,7 @@ private fun DateLetterMatrixContent(
                         val active = yr == selectedYear
                         Box(
                             modifier = Modifier
-                                .size(width = 48.dp, height = 48.dp)
+                                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
                                     if (active) {
@@ -238,6 +244,7 @@ private fun DateLetterMatrixContent(
                                     RoundedCornerShape(8.dp),
                                 )
                                 .clickable { onSnapToYear(office.id, yr) }
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                 .testTag("matrix_cell_${cycle.startYear}_$letter"),
                             contentAlignment = Alignment.Center,
                         ) {

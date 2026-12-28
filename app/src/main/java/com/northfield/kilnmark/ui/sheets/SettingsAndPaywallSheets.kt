@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.kilnmark.BuildConfig
 import com.northfield.kilnmark.R
 import com.northfield.kilnmark.data.billing.BillingPlanType
 import com.northfield.kilnmark.data.billing.ProPlanDisplay
@@ -158,12 +159,14 @@ private fun ProStatusSettingsCard(
         ) {
             Text(stringResource(R.string.action_manage_pro))
         }
-        SettingsToggleRow(
-            label = stringResource(R.string.label_debug_pro_preview),
-            checked = isDebugPreview,
-            onCheckedChange = onToggleDebugProPreview,
-            testTagName = "switch_debug_pro_preview",
-        )
+        if (BuildConfig.DEBUG || !BuildConfig.BILLING_ENABLED) {
+            SettingsToggleRow(
+                label = stringResource(R.string.label_debug_pro_preview),
+                checked = isDebugPreview,
+                onCheckedChange = onToggleDebugProPreview,
+                testTagName = "switch_debug_pro_preview",
+            )
+        }
     }
 }
 
@@ -315,12 +318,14 @@ fun PaywallSheet(
             ) {
                 Text(stringResource(R.string.action_restore_purchases))
             }
-            SettingsToggleRow(
-                label = stringResource(R.string.label_debug_pro_preview),
-                checked = state.billing.isDebugProPreview,
-                onCheckedChange = onToggleDebugProPreview,
-                testTagName = "switch_paywall_pro_preview",
-            )
+            if (BuildConfig.DEBUG || !BuildConfig.BILLING_ENABLED) {
+                SettingsToggleRow(
+                    label = stringResource(R.string.label_debug_pro_preview),
+                    checked = state.billing.isDebugProPreview,
+                    onCheckedChange = onToggleDebugProPreview,
+                    testTagName = "switch_paywall_pro_preview",
+                )
+            }
         }
     }
 }

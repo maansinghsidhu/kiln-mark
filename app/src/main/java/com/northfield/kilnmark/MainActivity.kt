@@ -43,7 +43,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        viewModel.handleShortcutAction(intent?.action)
+        if (savedInstanceState == null) {
+            viewModel.handleShortcutAction(intent?.action)
+        }
 
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -132,8 +134,7 @@ private fun rememberActivityLaunchers(viewModel: KilnMarkViewModel): ActivityLau
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri != null) {
-            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-            if (bytes != null) viewModel.importBackupJson(bytes)
+            viewModel.importBackupFromUri(uri)
         }
     }
 

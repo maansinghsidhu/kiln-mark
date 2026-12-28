@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.os.Build
 import com.northfield.kilnmark.data.local.ThriftFindEntity
 import com.northfield.kilnmark.domain.FlipCalculationInput
 import com.northfield.kilnmark.domain.FlipMarginCalculator
@@ -28,42 +29,58 @@ object ProvenancePdfGenerator {
         val dir = File(context.filesDir, "dossiers").apply { mkdirs() }
         val file = File(dir, "kilnmark_provenance_dossier.pdf")
 
+        val safeBitmap = toSoftwareBitmap(cropBitmap)
         val document = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        val page = document.startPage(pageInfo)
-        drawDossierPage(page.canvas, finds, cropBitmap)
-        document.finishPage(page)
-
-        FileOutputStream(file).use { out ->
-            document.writeTo(out)
+        try {
+            renderAllPages(document, finds, safeBitmap)
+            FileOutputStream(file).use { out ->
+                document.writeTo(out)
+            }
+        } finally {
+            document.close()
         }
-        document.close()
         file
     }
 
-    private fun drawDossierPage(
-        canvas: Canvas,
+    private fun renderAllPages(
+        document: PdfDocument,
         finds: List<ThriftFindEntity>,
         cropBitmap: Bitmap?,
     ) {
-        drawHeaderBand(canvas)
-        var y = drawMacroEvidence(canvas, cropBitmap, 122f)
         val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.rgb(68, 62, 55)
             textSize = 10.5f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL)
         }
-
-        val itemsToRender = finds.take(8)
-        if (itemsToRender.isEmpty()) {
-            canvas.drawText("No saved estate items in ledger yet.", 36f, y + 16f, bodyPaint)
+        if (finds.isEmpty()) {
+            val page = document.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create())
+            drawHeaderBand(page.canvas)
+            val y = drawMacroEvidence(page.canvas, cropBitmap, 122f)
+            page.canvas.drawText("No saved estate items in ledger yet.", 36f, y + 16f, bodyPaint)
+            document.finishPage(page)
             return
         }
 
-        for (item in itemsToRender) {
-            if (y > 760f) break
-            y = drawFindEntry(canvas, item, y, bodyPaint)
+        var pageNumber = 1
+        var index = 0
+        while (index < finds.size) {
+            val page = document.startPage(PdfDocument.PageInfo.Builder(595, 842, pageNumber).create())
+            drawHeaderBand(page.canvas)
+            var y = if (pageNumber == 1) drawMacroEvidence(page.canvas, cropBitmap, 122f) else 122f
+            while (index < finds.size && y <= 760f) {
+                y = drawFindEntry(page.canvas, finds[index], y, bodyPaint)
+                index++
+            }
+            document.finishPage(page)
+            pageNumber++
         }
+    }
+
+    private fun toSoftwareBitmap(bitmap: Bitmap?): Bitmap? {
+        if (bitmap == null) return null
+        val isHardware = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            bitmap.config == Bitmap.Config.HARDWARE
+        return if (isHardware) bitmap.copy(Bitmap.Config.ARGB_8888, false) else bitmap
     }
 
     private fun drawHeaderBand(canvas: Canvas) {
@@ -92,7 +109,7 @@ object ProvenancePdfGenerator {
     private fun drawMacroEvidence(canvas: Canvas, cropBitmap: Bitmap?, startY: Float): Float {
         if (cropBitmap == null) return startY
         val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(176, 125, 59)
+            color = Color.rgb(131, 88, 31)
             textSize = 11f
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }
@@ -127,15 +144,11 @@ object ProvenancePdfGenerator {
             ),
         )
         var y = startY
-        canvas.drawText("${item.title} (${item.category})", 36f, y, sectionPaint)
+        canvas.drawText("${item.title.take(48)} (${item.category})", 36f, y, sectionPaint)
         y += 16f
         val era = "${item.yearStart}-${item.yearEnd}"
-        canvas.drawText(
-            "Maker: ${item.makerName} · ${item.origin} · Era $era · Mark ${item.dateLetterOrCode}",
-            36f,
-            y,
-            bodyPaint,
-        )
+        val line = "Maker: ${item.makerName.take(28)} · ${item.origin.take(24)} · $era · ${item.dateLetterOrCode}"
+        canvas.drawText(line.take(86), 36f, y, bodyPaint)
         y += 14f
         canvas.drawText(
             String.format(

@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.kilnmark.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -46,7 +47,8 @@ data class BillingUiState(
     val plans: List<ProPlanDisplay> = defaultPlans(),
 ) {
     val isProUnlocked: Boolean
-        get() = hasPlayProEntitlement || isDebugProPreview
+        get() = hasPlayProEntitlement ||
+            (isDebugProPreview && (BuildConfig.DEBUG || !BuildConfig.BILLING_ENABLED))
 
     companion object {
         const val SKU_MONTHLY = "kilnmark_pro_monthly"
@@ -185,8 +187,7 @@ class BillingRepository(
             start()
             return
         }
-        queryActivePurchases()
-        mutableState.update { it.copy(statusMessage = "Checked Google Play purchases.") }
+        queryActivePurchases(announceRestore = true)
     }
 
     fun clearStatusMessage() {
@@ -268,7 +269,7 @@ class BillingRepository(
         }
     }
 
-    private fun queryActivePurchases() {
+    private fun queryActivePurchases(announceRestore: Boolean = false) {
         val subsParams = QueryPurchasesParams.newBuilder()
             .setProductType(BillingClient.ProductType.SUBS)
             .build()
@@ -276,16 +277,26 @@ class BillingRepository(
             .setProductType(BillingClient.ProductType.INAPP)
             .build()
 
-        val collected = mutableListOf<Purchase>()
         billingClient.queryPurchasesAsync(subsParams) { subsRes, subsList ->
-            if (subsRes.responseCode == BillingClient.BillingResponseCode.OK) {
-                collected.addAll(subsList)
-            }
             billingClient.queryPurchasesAsync(inAppParams) { inAppRes, inAppList ->
-                if (inAppRes.responseCode == BillingClient.BillingResponseCode.OK) {
-                    collected.addAll(inAppList)
+                val bothOk = subsRes.responseCode == BillingClient.BillingResponseCode.OK &&
+                    inAppRes.responseCode == BillingClient.BillingResponseCode.OK
+                if (bothOk) {
+                    val combined = subsList + inAppList
+                    processPurchases(combined)
+                    if (announceRestore) {
+                        val msg = if (combined.any { it.purchaseState == Purchase.PurchaseState.PURCHASED }) {
+                            "Restored active Google Play Pro purchase."
+                        } else {
+                            "No active Google Play Pro purchases found."
+                        }
+                        mutableState.update { it.copy(statusMessage = msg) }
+                    }
+                } else if (announceRestore) {
+                    mutableState.update {
+                        it.copy(statusMessage = "Could not verify Google Play purchases right now.")
+                    }
                 }
-                processPurchases(collected)
             }
         }
     }
