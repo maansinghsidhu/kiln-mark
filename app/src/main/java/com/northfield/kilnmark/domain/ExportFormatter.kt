@@ -48,10 +48,8 @@ object ExportFormatter {
         val firstRaw = cleaned.firstOrNull()
         val firstTrimmed = trimmed.firstOrNull()
         val dangerousPrefix =
-            (firstRaw == '=' || firstRaw == '+' || firstRaw == '-' ||
-                firstRaw == '@' || firstRaw == '\t' || firstRaw == '\r') ||
-                (firstTrimmed == '=' || firstTrimmed == '+' ||
-                    firstTrimmed == '-' || firstTrimmed == '@')
+            firstRaw in setOf('=', '+', '-', '@', '\t', '\r') ||
+                firstTrimmed in setOf('=', '+', '-', '@')
         val safeValue = if (dangerousPrefix) "'$cleaned" else cleaned
         val escapedQuotes = safeValue.replace("\"", "\"\"")
         return "\"$escapedQuotes\""

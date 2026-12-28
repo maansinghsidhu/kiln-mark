@@ -81,7 +81,5 @@ object FlipMarginCalculator {
         )
     }
 
-    private fun round2(value: Double): Double {
-        return (value * 100.0).roundToInt() / 100.0
-    }
+    private fun round2(value: Double): Double = (value * 100.0).roundToInt() / 100.0
 }

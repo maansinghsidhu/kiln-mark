@@ -219,15 +219,12 @@ class CloudSyncRepository(private val context: Context) {
         "updatedAtMillis" to lot.updatedAtMillis,
     )
 
-    private fun isFirebaseAvailable(): Boolean {
-        return runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
-    }
+    private fun isFirebaseAvailable(): Boolean = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
 
-    private fun getTenantAuth(): FirebaseAuth? {
-        return runCatching {
+    private fun getTenantAuth(): FirebaseAuth? =
+        runCatching {
             FirebaseAuth.getInstance().apply {
                 setTenantId(BuildConfig.FIREBASE_TENANT_ID)
             }
         }.getOrNull()
-    }
 }

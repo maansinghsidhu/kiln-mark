@@ -472,20 +472,16 @@ class KilnMarkViewModel(
         }
     }
 
-    fun buildCsvExport(): String {
-        return ExportFormatter.toCsv(mutableState.value.finds.map { it.toExportable() })
-    }
+    fun buildCsvExport(): String = ExportFormatter.toCsv(mutableState.value.finds.map { it.toExportable() })
 
-    fun buildPlainTextExport(): String {
-        return ExportFormatter.toPlainTextSummary(mutableState.value.finds.map { it.toExportable() })
-    }
+    fun buildPlainTextExport(): String =
+        ExportFormatter.toPlainTextSummary(mutableState.value.finds.map { it.toExportable() })
 
-    fun buildBackupJson(): String {
-        return ExportFormatter.toBackupJson(
+    fun buildBackupJson(): String =
+        ExportFormatter.toBackupJson(
             finds = mutableState.value.finds.map { it.toExportable() },
             nowMillis = System.currentTimeMillis(),
         )
-    }
 
     fun importBackupJson(rawBytes: ByteArray) {
         viewModelScope.launch {

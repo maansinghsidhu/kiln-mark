@@ -475,9 +475,7 @@ object SilverAssayEngine {
         ),
     )
 
-    fun officeById(id: String): AssayOffice {
-        return offices.firstOrNull { it.id == id } ?: offices.first()
-    }
+    fun officeById(id: String): AssayOffice = offices.firstOrNull { it.id == id } ?: offices.first()
 
     fun decodeByOfficeAndYear(officeId: String, year: Int): DecodedAssayResult {
         val office = officeById(officeId)

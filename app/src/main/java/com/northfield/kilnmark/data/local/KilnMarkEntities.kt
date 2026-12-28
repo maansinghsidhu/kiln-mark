@@ -26,12 +26,10 @@ data class ThriftFindEntity(
     val updatedAtMillis: Long,
     val isSynced: Boolean = false,
 ) {
-    fun toCategory(): ItemCategory {
-        return ItemCategory.entries.firstOrNull { it.name == category } ?: ItemCategory.SILVER
-    }
+    fun toCategory(): ItemCategory = ItemCategory.entries.firstOrNull { it.name == category } ?: ItemCategory.SILVER
 
-    fun toExportable(): ExportableThriftFind {
-        return ExportableThriftFind(
+    fun toExportable(): ExportableThriftFind =
+        ExportableThriftFind(
             id = id,
             title = title,
             category = toCategory(),
@@ -49,11 +47,10 @@ data class ThriftFindEntity(
             reproductionWarning = reproductionWarning,
             updatedAtMillis = updatedAtMillis,
         )
-    }
 
     companion object {
-        fun fromExportable(item: ExportableThriftFind, photoUri: String? = null): ThriftFindEntity {
-            return ThriftFindEntity(
+        fun fromExportable(item: ExportableThriftFind, photoUri: String? = null): ThriftFindEntity =
+            ThriftFindEntity(
                 id = item.id,
                 title = item.title,
                 category = item.category.name,
@@ -73,7 +70,6 @@ data class ThriftFindEntity(
                 updatedAtMillis = item.updatedAtMillis,
                 isSynced = false,
             )
-        }
     }
 }
 
