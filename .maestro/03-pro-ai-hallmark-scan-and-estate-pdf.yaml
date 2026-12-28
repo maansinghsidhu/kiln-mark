@@ -1,0 +1,49 @@
+appId: com.northfield.kilnmark
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "btn_open_settings"
+    timeout: 15000
+- tapOn:
+    id: "btn_open_settings"
+- extendedWaitUntil:
+    visible:
+      id: "switch_debug_pro_preview"
+    timeout: 5000
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "btn_close_settings_sheet"
+- assertVisible: "PRO"
+- tapOn:
+    id: "dock_macro_ai"
+- extendedWaitUntil:
+    visible:
+      id: "input_macro_hint"
+    timeout: 5000
+- tapOn:
+    id: "input_macro_hint"
+- inputText: "Meissen crossed swords"
+- hideKeyboard
+- tapOn:
+    id: "btn_run_ai_decode"
+- extendedWaitUntil:
+    visible:
+      id: "card_macro_report"
+    timeout: 10000
+- takeScreenshot: "03-pro-macro-ai-decode"
+- tapOn:
+    id: "btn_save_ai_find"
+- tapOn:
+    id: "btn_close_macro_sheet"
+- tapOn:
+    id: "dock_flip_log"
+- extendedWaitUntil:
+    visible:
+      id: "btn_export_pdf"
+    timeout: 5000
+- tapOn:
+    id: "btn_export_pdf"
+- takeScreenshot: "03-estate-pdf-ledger"

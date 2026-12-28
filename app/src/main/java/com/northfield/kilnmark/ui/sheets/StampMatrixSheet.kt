@@ -8,16 +8,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -69,6 +72,8 @@ fun StampMatrixSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
+                .verticalScroll(rememberScrollState())
+                .imePadding()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
@@ -130,55 +135,49 @@ fun StampMatrixSheet(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MatrixTabRow(
     selected: MatrixTab,
     onSelect: (MatrixTab) -> Unit,
 ) {
-    LazyRow(
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        contentPadding = PaddingValues(vertical = 2.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        item {
-            FilterChip(
-                selected = selected == MatrixTab.DATE_LETTERS,
-                onClick = { onSelect(MatrixTab.DATE_LETTERS) },
-                label = { Text(stringResource(R.string.tab_date_letters)) },
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("matrix_tab_date_letters"),
-            )
-        }
-        item {
-            FilterChip(
-                selected = selected == MatrixTab.ELECTROPLATE,
-                onClick = { onSelect(MatrixTab.ELECTROPLATE) },
-                label = { Text(stringResource(R.string.tab_electroplate)) },
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("matrix_tab_electroplate"),
-            )
-        }
-        item {
-            FilterChip(
-                selected = selected == MatrixTab.PORCELAIN_MOTIFS,
-                onClick = { onSelect(MatrixTab.PORCELAIN_MOTIFS) },
-                label = { Text(stringResource(R.string.tab_porcelain_motifs)) },
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("matrix_tab_porcelain"),
-            )
-        }
-        item {
-            FilterChip(
-                selected = selected == MatrixTab.KILN_CODES,
-                onClick = { onSelect(MatrixTab.KILN_CODES) },
-                label = { Text(stringResource(R.string.tab_kiln_codes)) },
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("matrix_tab_kiln_codes"),
-            )
-        }
+        FilterChip(
+            selected = selected == MatrixTab.DATE_LETTERS,
+            onClick = { onSelect(MatrixTab.DATE_LETTERS) },
+            label = { Text(stringResource(R.string.tab_date_letters)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("matrix_tab_date_letters"),
+        )
+        FilterChip(
+            selected = selected == MatrixTab.ELECTROPLATE,
+            onClick = { onSelect(MatrixTab.ELECTROPLATE) },
+            label = { Text(stringResource(R.string.tab_electroplate)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("matrix_tab_electroplate"),
+        )
+        FilterChip(
+            selected = selected == MatrixTab.PORCELAIN_MOTIFS,
+            onClick = { onSelect(MatrixTab.PORCELAIN_MOTIFS) },
+            label = { Text(stringResource(R.string.tab_porcelain_motifs)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("matrix_tab_porcelain"),
+        )
+        FilterChip(
+            selected = selected == MatrixTab.KILN_CODES,
+            onClick = { onSelect(MatrixTab.KILN_CODES) },
+            label = { Text(stringResource(R.string.tab_kiln_codes)) },
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("matrix_tab_kiln_codes"),
+        )
     }
 }
 
@@ -219,7 +218,7 @@ private fun DateLetterMatrixContent(
                         val active = yr == selectedYear
                         Box(
                             modifier = Modifier
-                                .size(width = 48.dp, height = 48.dp)
+                                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
                                     if (active) {
@@ -238,6 +237,7 @@ private fun DateLetterMatrixContent(
                                     RoundedCornerShape(8.dp),
                                 )
                                 .clickable { onSnapToYear(office.id, yr) }
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
                                 .testTag("matrix_cell_${cycle.startYear}_$letter"),
                             contentAlignment = Alignment.Center,
                         ) {

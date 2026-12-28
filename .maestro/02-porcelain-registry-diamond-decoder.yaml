@@ -1,0 +1,42 @@
+appId: com.northfield.kilnmark
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tab_mode_porcelain"
+    timeout: 15000
+- tapOn:
+    id: "tab_mode_porcelain"
+- tapOn:
+    id: "chip_era_1868"
+- assertVisible: "1868"
+- takeScreenshot: "02-porcelain-registry-diamond"
+- tapOn:
+    id: "dock_stamp_matrix"
+- extendedWaitUntil:
+    visible:
+      id: "matrix_tab_kiln_codes"
+    timeout: 5000
+- tapOn:
+    id: "matrix_tab_kiln_codes"
+- tapOn:
+    id: "input_rd_number"
+- eraseText: 10
+- inputText: "15000"
+- hideKeyboard
+- assertVisible:
+    id: "txt_rd_estimate"
+- tapOn:
+    id: "btn_close_matrix_sheet"
+- tapOn:
+    id: "dock_flip_log"
+- extendedWaitUntil:
+    visible:
+      id: "btn_log_current_find"
+    timeout: 5000
+- tapOn:
+    id: "btn_log_current_find"
+- assertVisible:
+    id: "txt_flip_net_profit"
+- takeScreenshot: "02-flip-calculator-log"

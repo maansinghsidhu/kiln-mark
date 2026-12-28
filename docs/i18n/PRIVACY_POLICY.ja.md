@@ -2,7 +2,7 @@
 
 **発効日:** 2026年12月28日  
 **発行者:** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**連絡先:** maanindersinghsidhu@gmail.com  
+**連絡先:** support@northfieldsoftware.co.uk  
 **ウェブ参照:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. オフラインファーストアーキテクチャ
@@ -18,4 +18,4 @@ KilnMarkのコアである銀試金エクスプローラー、英国登録ダイ
 - **Google Play課金：** サブスクリプションおよび生涯アンロックはGoogle Playによって直接処理されます。KilnMarkは支払いカードの詳細を収集または保存しません。
 
 ## 4. データの削除とエクスポート
-CSV、プレーンテキスト、PDF（Pro）、またはJSONバックアップを通じていつでもローカル元帳全体をエクスポートしたり、アプリ内の個別のレコードを削除したり、`maanindersinghsidhu@gmail.com` に連絡してオプションのクラウド同期レコードの削除を依頼したりできます。
+CSV、プレーンテキスト、PDF（Pro）、またはJSONバックアップを通じていつでもローカル元帳全体をエクスポートしたり、アプリ内の個別のレコードを削除したり、`support@northfieldsoftware.co.uk` に連絡してオプションのクラウド同期レコードの削除を依頼したりできます。

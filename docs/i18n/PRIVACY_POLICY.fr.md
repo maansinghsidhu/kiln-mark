@@ -2,7 +2,7 @@
 
 **Date d'entrée en vigueur :** 28 décembre 2026  
 **Éditeur :** Northfield Software LTD (89 Queens Head Road, Birmingham, Royaume-Uni)  
-**Contact :** maanindersinghsidhu@gmail.com  
+**Contact :** support@northfieldsoftware.co.uk  
 
 ## 1. Architecture Hors Ligne (Offline-First)
 L'explorateur de garantie de l'argent, le décodeur de diamants d'enregistrement britannique, le chercheur de marques de porcelaine, le protecteur EPNS, le calculateur de revente et la base de données locale Room de KilnMark fonctionnent 100 % hors ligne sur votre appareil, sans nécessiter de connexion ni de compte.
@@ -17,4 +17,4 @@ L'explorateur de garantie de l'argent, le décodeur de diamants d'enregistrement
 - **Google Play Billing :** Les abonnements et achats uniques sont traités directement par Google Play. KilnMark ne collecte ni ne stocke de données de carte bancaire.
 
 ## 4. Suppression et Exportation des Données
-Vous pouvez exporter l'intégralité de votre journal local à tout moment via CSV, texte brut, PDF (Pro) ou sauvegarde JSON, supprimer des enregistrements individuels dans l'application ou contacter `maanindersinghsidhu@gmail.com` pour demander la suppression des enregistrements synchronisés dans le cloud.
+Vous pouvez exporter l'intégralité de votre journal local à tout moment via CSV, texte brut, PDF (Pro) ou sauvegarde JSON, supprimer des enregistrements individuels dans l'application ou contacter `support@northfieldsoftware.co.uk` pour demander la suppression des enregistrements synchronisés dans le cloud.

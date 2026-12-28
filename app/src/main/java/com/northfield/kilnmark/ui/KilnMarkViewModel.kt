@@ -31,12 +31,15 @@ import com.northfield.kilnmark.domain.PlatformPreset
 import com.northfield.kilnmark.domain.PorcelainBackstampEngine
 import com.northfield.kilnmark.domain.SilverAssayEngine
 import com.northfield.kilnmark.widget.KilnMarkGlanceWidget
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID
 
@@ -158,9 +161,24 @@ class KilnMarkViewModel(
             } ?: AtlasMode.SILVER_ASSAY,
             selectedOfficeId = savedStateHandle.get<String>(KEY_OFFICE) ?: "london",
             selectedYear = savedStateHandle.get<Int>(KEY_YEAR) ?: 1887,
+            diamondClass = savedStateHandle.get<String>(KEY_DIAMOND_CLASS)?.let {
+                DiamondClass.entries.firstOrNull { d -> d.name == it }
+            } ?: DiamondClass.CLASS_IV_EARTHENWARE,
             activeSheet = savedStateHandle.get<String>(KEY_SHEET)?.let {
                 ActiveSheet.entries.firstOrNull { s -> s.name == it }
             } ?: ActiveSheet.NONE,
+            matrixTab = savedStateHandle.get<String>(KEY_MATRIX_TAB)?.let {
+                MatrixTab.entries.firstOrNull { t -> t.name == it }
+            } ?: MatrixTab.DATE_LETTERS,
+            rdNumberInput = savedStateHandle.get<String>(KEY_RD_INPUT) ?: "215400",
+            wedgwoodCodeInput = savedStateHandle.get<String>(KEY_WEDGWOOD) ?: "WJL",
+            flipPurchaseText = savedStateHandle.get<String>(KEY_FLIP_PURCHASE) ?: "18",
+            flipSaleText = savedStateHandle.get<String>(KEY_FLIP_SALE) ?: "95",
+            flipShippingText = savedStateHandle.get<String>(KEY_FLIP_SHIPPING) ?: "9",
+            flipPlatform = savedStateHandle.get<String>(KEY_FLIP_PLATFORM)?.let {
+                PlatformPreset.entries.firstOrNull { p -> p.name == it }
+            } ?: PlatformPreset.EBAY,
+            macroHintText = savedStateHandle.get<String>(KEY_MACRO_HINT) ?: "",
         ),
     )
     val uiState: StateFlow<KilnMarkUiState> = mutableState.asStateFlow()
@@ -168,7 +186,24 @@ class KilnMarkViewModel(
     init {
         billing.start()
         cloudSync.refreshAuthState()
+        restorePersistedCursorIfFresh()
         observeStreams()
+    }
+
+    private fun restorePersistedCursorIfFresh() {
+        if (savedStateHandle.contains(KEY_MODE)) return
+        viewModelScope.launch {
+            val snap = prefs.snapshot()
+            val mode = AtlasMode.entries.firstOrNull { it.name == snap.selectedMode }
+                ?: AtlasMode.SILVER_ASSAY
+            mutableState.update {
+                it.copy(
+                    mode = mode,
+                    selectedOfficeId = snap.selectedOfficeId,
+                    selectedYear = snap.selectedYear,
+                )
+            }
+        }
     }
 
     private fun observeStreams() {
@@ -253,6 +288,7 @@ class KilnMarkViewModel(
     }
 
     fun selectDiamondClass(diamondClass: DiamondClass) {
+        savedStateHandle[KEY_DIAMOND_CLASS] = diamondClass.name
         mutableState.update { it.copy(diamondClass = diamondClass) }
     }
 
@@ -270,6 +306,7 @@ class KilnMarkViewModel(
     }
 
     fun selectMatrixTab(tab: MatrixTab) {
+        savedStateHandle[KEY_MATRIX_TAB] = tab.name
         mutableState.update { it.copy(matrixTab = tab) }
     }
 
@@ -282,13 +319,15 @@ class KilnMarkViewModel(
     }
 
     fun updateRdNumberInput(value: String) {
-        mutableState.update { it.copy(rdNumberInput = value.filter { ch -> ch.isDigit() }.take(8)) }
+        val clean = value.filter { ch -> ch.isDigit() }.take(8)
+        savedStateHandle[KEY_RD_INPUT] = clean
+        mutableState.update { it.copy(rdNumberInput = clean) }
     }
 
     fun updateWedgwoodCodeInput(value: String) {
-        mutableState.update {
-            it.copy(wedgwoodCodeInput = value.uppercase().filter { ch -> ch.isLetter() }.take(3))
-        }
+        val clean = value.uppercase().filter { ch -> ch.isLetter() }.take(3)
+        savedStateHandle[KEY_WEDGWOOD] = clean
+        mutableState.update { it.copy(wedgwoodCodeInput = clean) }
     }
 
     fun snapToAssayYear(officeId: String, year: Int) {
@@ -305,6 +344,10 @@ class KilnMarkViewModel(
         restoration: String? = null,
         platform: PlatformPreset? = null,
     ) {
+        if (purchase != null) savedStateHandle[KEY_FLIP_PURCHASE] = purchase
+        if (sale != null) savedStateHandle[KEY_FLIP_SALE] = sale
+        if (shipping != null) savedStateHandle[KEY_FLIP_SHIPPING] = shipping
+        if (platform != null) savedStateHandle[KEY_FLIP_PLATFORM] = platform.name
         mutableState.update { cur ->
             cur.copy(
                 flipPurchaseText = purchase ?: cur.flipPurchaseText,
@@ -398,6 +441,7 @@ class KilnMarkViewModel(
     }
 
     fun updateMacroHint(hint: String) {
+        savedStateHandle[KEY_MACRO_HINT] = hint
         mutableState.update { it.copy(macroHintText = hint) }
     }
 
@@ -483,11 +527,41 @@ class KilnMarkViewModel(
             nowMillis = System.currentTimeMillis(),
         )
 
+    fun importBackupFromUri(uri: Uri) {
+        viewModelScope.launch {
+            val bytes = withContext(Dispatchers.IO) {
+                readBoundedBytes(uri, ExportFormatter.MAX_IMPORT_BYTES + 1)
+            }
+            if (bytes != null) {
+                importBackupJson(bytes)
+            } else {
+                mutableState.update { it.copy(snackbarMessage = "Could not open backup file.") }
+            }
+        }
+    }
+
+    private fun readBoundedBytes(uri: Uri, maxBytes: Int): ByteArray? =
+        runCatching {
+            app.contentResolver.openInputStream(uri)?.use { input ->
+                val out = ByteArrayOutputStream()
+                val buf = ByteArray(8192)
+                var total = 0
+                while (total < maxBytes) {
+                    val read = input.read(buf, 0, minOf(buf.size, maxBytes - total))
+                    if (read <= 0) break
+                    out.write(buf, 0, read)
+                    total += read
+                }
+                out.toByteArray()
+            }
+        }.getOrNull()
+
     fun importBackupJson(rawBytes: ByteArray) {
         viewModelScope.launch {
             val parsed = ExportFormatter.parseBackupJson(rawBytes)
             parsed.onSuccess { list ->
                 dao.upsertFinds(list.map { ThriftFindEntity.fromExportable(it) })
+                KilnMarkGlanceWidget.refreshAll(app.applicationContext)
                 mutableState.update { it.copy(snackbarMessage = "Imported ${list.size} finds cleanly.") }
             }.onFailure { err ->
                 mutableState.update { it.copy(snackbarMessage = err.message ?: "Import failed.") }
@@ -612,6 +686,15 @@ class KilnMarkViewModel(
         private const val KEY_MODE = "kiln_mode"
         private const val KEY_OFFICE = "kiln_office"
         private const val KEY_YEAR = "kiln_year"
+        private const val KEY_DIAMOND_CLASS = "kiln_diamond_class"
         private const val KEY_SHEET = "kiln_sheet"
+        private const val KEY_MATRIX_TAB = "kiln_matrix_tab"
+        private const val KEY_RD_INPUT = "kiln_rd_input"
+        private const val KEY_WEDGWOOD = "kiln_wedgwood"
+        private const val KEY_FLIP_PURCHASE = "kiln_flip_purchase"
+        private const val KEY_FLIP_SALE = "kiln_flip_sale"
+        private const val KEY_FLIP_SHIPPING = "kiln_flip_shipping"
+        private const val KEY_FLIP_PLATFORM = "kiln_flip_platform"
+        private const val KEY_MACRO_HINT = "kiln_macro_hint"
     }
 }

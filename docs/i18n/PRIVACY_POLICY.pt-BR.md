@@ -2,7 +2,7 @@
 
 **Data de Vigência:** 28 de dezembro de 2026  
 **Editor:** Northfield Software LTD (89 Queens Head Road, Birmingham, Reino Unido)  
-**Contato:** maanindersinghsidhu@gmail.com  
+**Contato:** support@northfieldsoftware.co.uk  
 
 ## 1. Arquitetura Offline-First
 O explorador de ensaios de prata, o decodificador de diamantes de registro britânico, o localizador de marcas de porcelana, o protetor EPNS, a calculadora de revenda e o banco de dados local Room do KilnMark funcionam 100% offline no seu dispositivo, sem exigir login ou conexão com a internet.
@@ -17,4 +17,4 @@ O explorador de ensaios de prata, o decodificador de diamantes de registro brit�
 - **Google Play Billing:** Assinaturas e compras únicas são processadas diretamente pelo Google Play. O KilnMark não coleta nem armazena dados de cartão de pagamento.
 
 ## 4. Exclusão e Exportação de Dados
-Você pode exportar todo o seu registro local a qualquer momento via CSV, texto plano, PDF (Pro) ou backup em JSON, excluir registros individuais no aplicativo ou entrar em contato com `maanindersinghsidhu@gmail.com` para solicitar a exclusão de registros sincronizados na nuvem.
+Você pode exportar todo o seu registro local a qualquer momento via CSV, texto plano, PDF (Pro) ou backup em JSON, excluir registros individuais no aplicativo ou entrar em contato com `support@northfieldsoftware.co.uk` para solicitar a exclusão de registros sincronizados na nuvem.

@@ -2,7 +2,7 @@
 
 **Effective Date:** December 28, 2026  
 **Publisher:** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**Contact:** maanindersinghsidhu@gmail.com  
+**Contact:** support@northfieldsoftware.co.uk  
 **Web Reference:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. Offline-First Architecture
@@ -18,4 +18,4 @@ KilnMark's core silver assay explorer, British registration diamond decoder, por
 - **Google Play Billing:** Subscriptions and lifetime unlocks are processed directly by Google Play. KilnMark does not collect or store payment card details.
 
 ## 4. Data Deletion & Export
-You may export your entire local ledger at any time via CSV, Plain Text, PDF (Pro), or JSON backup, delete individual records in the app, or contact `maanindersinghsidhu@gmail.com` to request deletion of optional cloud-synced records.
+You may export your entire local ledger at any time via CSV, Plain Text, PDF (Pro), or JSON backup, delete individual records in the app, or contact `support@northfieldsoftware.co.uk` to request deletion of optional cloud-synced records.
