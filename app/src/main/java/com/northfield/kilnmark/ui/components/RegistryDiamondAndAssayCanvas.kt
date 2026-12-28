@@ -487,7 +487,14 @@ private fun DrawScope.drawDiamondQuadrants(
     )
     drawCenteredLabel(
         textMeasurer,
-        CanvasLabelSpec(leftVal, bounds.cx - bounds.halfW * 0.52f, bounds.cy - 9.dp.toPx(), palette.onSurface, 13f, true),
+        CanvasLabelSpec(
+            leftVal,
+            bounds.cx - bounds.halfW * 0.52f,
+            bounds.cy - 9.dp.toPx(),
+            palette.onSurface,
+            13f,
+            true,
+        ),
     )
 }
 
