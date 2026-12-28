@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">أطلس الخزف وعلامات الفضة</string>
+    <string name="tile_hallmark_macro">ماكرو العلامات</string>
+    <string name="shortcut_macro_short">مسح ماكرو</string>
+    <string name="shortcut_macro_long">مسح ماكرو العلامات</string>
+    <string name="shortcut_matrix_short">مصفوفة التواريخ</string>
+    <string name="shortcut_matrix_long">مصفوفة أحرف تاريخ الفضة</string>
+    <string name="widget_title">أمينة KilnMark</string>
+    <string name="widget_description">أحدث اكتشاف أثري، هامش الربح الصافي، ومسح سريع للعلامات.</string>
+    <string name="widget_empty_title">جاهز للبحث عن التحف</string>
+    <string name="widget_empty_sub">انقر لفترة لفحص علامات الفضة والخزف</string>
+    <string name="widget_cta_matrix">الأطلس</string>
+    <string name="widget_cta_macro">مسح ماكرو</string>
+
+    <string name="mode_silver_assay">فحص الفضة</string>
+    <string name="mode_porcelain_diamond">الخزف والماس</string>
+    <string name="badge_pro_active">احترافي</string>
+    <string name="badge_free_tier">مجاني</string>
+    <string name="cd_settings">فتح الإعدادات والاشتراك الاحترافي</string>
+    <string name="cd_canvas_assay">ختم الفضة التفاعلي لـ %1$s، الحرف %2$s، السنة %3$d</string>
+    <string name="cd_canvas_diamond">ألماس التسجيل البريطاني التفاعلي لـ %1$d، %2$s %3$d</string>
+    <string name="cd_year_prev">السنة السابقة</string>
+    <string name="cd_year_next">السنة التالية</string>
+    <string name="cd_close_sheet">إغلاق الورقة</string>
+    <string name="cd_delete_item">إزالة الإدخال</string>
+
+    <string name="label_era_timeline">شريط زمني للعصور</string>
+    <string name="label_assay_office">مكتب الفحص</string>
+    <string name="label_town_mark">علامة المدينة</string>
+    <string name="label_purity_standard">معيار النقاء</string>
+    <string name="label_date_cycle">دورة التاريخ</string>
+    <string name="label_duty_mark">علامة الرسوم الملكية</string>
+    <string name="label_diamond_class">فئة البراءات</string>
+    <string name="label_diamond_decoded">تاريخ البراءة المفكوك</string>
+    <string name="label_diamond_parcel">طرد #</string>
+    <string name="label_estimated_cycle">أقرب مطابقة للدورة (خارج النطاق الأساسي)</string>
+
+    <string name="action_stamp_matrix">مصفوفة الأختام</string>
+    <string name="action_flip_log">اقلب وسجل</string>
+    <string name="action_macro_ai">ذكاء اصطناعي للماكرو</string>
+    <string name="action_watchlist">قائمة المتابعة</string>
+    <string name="action_save_find">حفظ الاكتشاف</string>
+    <string name="action_open_matrix">استعراض المصفوفة الكاملة</string>
+    <string name="action_bookmark_maker">متابعة الصانع</string>
+
+    <string name="sheet_matrix_title">مصفوفة الأختام وحماية الطلاء</string>
+    <string name="sheet_matrix_sub">انقر على أي حرف تاريخ or زخرفة ختم لمزامنة الشريط الزمني.</string>
+    <string name="tab_date_letters">أحرف التاريخ</string>
+    <string name="tab_electroplate">حماية المطلي</string>
+    <string name="tab_porcelain_motifs">زخارف الخزف</string>
+    <string name="tab_kiln_codes">الأفران وأرقام التسجيل</string>
+    <string name="hint_search_marks">ابحث عن الصانع، العلامة، أو الرمز…</string>
+    <string name="label_rd_number_input">رقم التسجيل بعد 1884</string>
+    <string name="label_wedgwood_input">رمز Wedgwood الثلاثي</string>
+    <string name="label_rd_estimate">تقدير عصر التصميم</string>
+    <string name="label_wedgwood_decode">فك رمز طبعة الفرن</string>
+    <string name="label_repro_alert">فحص التقليد</string>
+
+    <string name="sheet_flip_title">هامش الربح وسجل الاكتشافات</string>
+    <string name="label_purchase_price">سعر الشراء ($)</string>
+    <string name="label_sale_price">السعر المتوقع ($)</string>
+    <string name="label_shipping_cost">الشحن ($)</string>
+    <string name="label_restoration_cost">التجهيز / التلميع ($)</string>
+    <string name="label_platform_fees">منصة البيع</string>
+    <string name="label_net_profit">صافي الربح</string>
+    <string name="label_roi_pct">عائد الاستثمار</string>
+    <string name="label_breakeven">نقطة التعادل</string>
+    <string name="rating_strong">ربح قوي</string>
+    <string name="rating_moderate">متوسط</string>
+    <string name="rating_thin">هامش ضئيل</string>
+    <string name="rating_pass">تخطي / خسارة</string>
+
+    <string name="section_saved_finds">الاكتشافات المحفوظة</string>
+    <string name="empty_finds_title">لا توجد اكتشافات مسجلة بعد</string>
+    <string name="empty_finds_body">احفظ علامة مفكوكة من الأطلس أو أرفق صورة لتتبع هوامش الربح الحقيقية.</string>
+    <string name="action_pick_photo">إرفاق صورة</string>
+    <string name="action_log_current_find">تسجيل العلامة الحالية</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="action_export_text">مشاركة الملخص</string>
+    <string name="action_export_pdf">PDF التقييم (احترافي)</string>
+    <string name="action_export_json">نسخة احتياطية JSON</string>
+    <string name="action_import_json">استعادة JSON</string>
+
+    <string name="sheet_macro_title">فك رموز علامات الماكرو بالذكاء الاصطناعي</string>
+    <string name="sheet_macro_sub">التعرف الضوئي على أختام الماكرو عبر Gemini 2.5 Flash مع حماية من التقليد.</string>
+    <string name="hint_macro_clues">تلميحات اختيارية للعلامة (مثل: مرساة، سيوف ميسن، EPNS)</string>
+    <string name="action_capture_photo">كاميرا الماكرو</string>
+    <string name="action_pick_gallery">مكتبة الصور</string>
+    <string name="action_run_ai_decode">فك رموز العلامة</string>
+    <string name="label_ai_live">Gemini 2.5 Flash المباشر</string>
+    <string name="label_ai_offline">محرك المعاينة بدون إنترنت</string>
+    <string name="label_confidence">الثقة</string>
+    <string name="action_save_ai_find">حفظ اكتشاف الذكاء الاصطناعي للسجل</string>
+    <string name="banner_pro_required">افتح KilnMark Pro للحصول على مسح ماكرو Gemini 2.5 Flash وتقارير التقييم وملفات المزامنة السحابية.</string>
+
+    <string name="sheet_watchlist_title">قوائم متابعة الصانع والتحليلات</string>
+    <string name="label_watch_maker_name">اسم الصانع / المصنع</string>
+    <string name="label_watch_max_price">الحد الأقصى المستهدف للشراء ($)</string>
+    <string name="action_add_watch">إضافة إلى قائمة المتابعة</string>
+    <string name="empty_watchlist">لا يوجد صناع متابعون بعد. انقر على متابعة الصانع على أي علامة أو أضف واحدة أعلاه.</string>
+    <string name="section_category_analytics">تحليلات أرباح الفئات</string>
+
+    <string name="sheet_settings_title">إعدادات الأمينة والخزنة</string>
+    <string name="section_pro_status">عضوية KilnMark Pro</string>
+    <string name="action_manage_pro">عرض الخطط الاحترافية</string>
+    <string name="label_debug_pro_preview">مفتاح معاينة الاحترافي (اختبار بدون إنترنت)</string>
+    <string name="label_dynamic_color">لوحة Material You الديناميكية</string>
+    <string name="section_cloud_sync">خزنة سحابية متعددة الأجهزة (احترافي)</string>
+    <string name="action_google_signin">تسجيل الدخول بواسطة Google</string>
+    <string name="action_google_signout">تسجيل الخروج</string>
+    <string name="action_sync_now">مزامنة السجل الآن</string>
+    <string name="label_offline_engine_info" formatted="false">أطلس الفحص والخزف يعمل 100% بدون إنترنت</string>
+
+    <string name="sheet_paywall_title">الترقية إلى KilnMark Pro</string>
+    <string name="sheet_paywall_sub">مصمم للباحثين الجادين عن التحف، ومصفي التركات، وتجار الفضة.</string>
+    <string name="pro_perk_ai">مسح ماكرو Gemini 2.5 Flash والتعرف على الفضة الباهتة</string>
+    <string name="pro_perk_pdf">ملفات تقييم التركات والمنشأ الجاهزة للعملاء</string>
+    <string name="pro_perk_sync">خزنة سحابية مشفرة متعددة الأجهزة عبر Firestore</string>
+    <string name="pro_perk_watch">قوائم متابعة الصناع المحفوظة وتحليلات أرباح الفئات</string>
+    <string name="badge_best_value">أفضل قيمة</string>
+    <string name="plan_yearly_title">تصريح الأمينة السنوي</string>
+    <string name="plan_monthly_title">تصريح الميدان الشهري</string>
+    <string name="plan_lifetime_title">فتح الاستوديو مدى الحياة</string>
+    <string name="action_subscribe">فتح الخطة</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="banner_pending_purchase">عملية الشراء عبر Google Play في انتظار التأكيد. سيتم فتح الميزات الاحترافية تلقائياً فور الاكتمال.</string>
+</resources>

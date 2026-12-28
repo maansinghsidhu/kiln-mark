@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_hallmark"
+        android:shortcutId="macro_scan"
+        android:shortcutLongLabel="@string/shortcut_macro_long"
+        android:shortcutShortLabel="@string/shortcut_macro_short">
+        <intent
+            android:action="com.northfield.kilnmark.ACTION_MACRO_SCAN"
+            android:targetClass="com.northfield.kilnmark.MainActivity"
+            android:targetPackage="com.northfield.kilnmark" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tile_hallmark"
+        android:shortcutId="stamp_matrix"
+        android:shortcutLongLabel="@string/shortcut_matrix_long"
+        android:shortcutShortLabel="@string/shortcut_matrix_short">
+        <intent
+            android:action="com.northfield.kilnmark.ACTION_STAMP_MATRIX"
+            android:targetClass="com.northfield.kilnmark.MainActivity"
+            android:targetPackage="com.northfield.kilnmark" />
+    </shortcut>
+</shortcuts>

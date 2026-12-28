@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">陶瓷与白银 hallmark 图谱</string>
+    <string name="tile_hallmark_macro">微距印记</string>
+    <string name="shortcut_macro_short">微距扫描</string>
+    <string name="shortcut_macro_long">Hallmark 微距扫描</string>
+    <string name="shortcut_matrix_short">年代矩阵</string>
+    <string name="shortcut_matrix_long">白银年份字母矩阵</string>
+    <string name="widget_title">KilnMark 鉴赏家</string>
+    <string name="widget_description">最新淘货发现、净利润率及快速印记扫描。</string>
+    <string name="widget_empty_title">准备好逛古玩市集</string>
+    <string name="widget_empty_sub">点击解码白银与瓷器印记</string>
+    <string name="widget_cta_matrix">图谱</string>
+    <string name="widget_cta_macro">微距扫描</string>
+
+    <string name="mode_silver_assay">白银纯度检测</string>
+    <string name="mode_porcelain_diamond">瓷器与钻石</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">免费版</string>
+    <string name="cd_settings">打开设置与 Pro 订阅</string>
+    <string name="cd_canvas_assay">%1$s 的互动白银检测印记，字母 %2$s，年份 %3$d</string>
+    <string name="cd_canvas_diamond">用于 %1$d年 %2$s %3$d 的互动英国注册钻石</string>
+    <string name="cd_year_prev">上一年</string>
+    <string name="cd_year_next">下一年</string>
+    <string name="cd_close_sheet">关闭面板</string>
+    <string name="cd_delete_item">删除条目</string>
+
+    <string name="label_era_timeline">年代时间轴调节器</string>
+    <string name="label_assay_office">检测所</string>
+    <string name="label_town_mark">城市标记</string>
+    <string name="label_purity_standard">纯度标准</string>
+    <string name="label_date_cycle">年份周期</string>
+    <string name="label_duty_mark">国王税标记</string>
+    <string name="label_diamond_class">专利类别</string>
+    <string name="label_diamond_decoded">解码专利日期</string>
+    <string name="label_diamond_parcel">包裹编号</string>
+    <string name="label_estimated_cycle">最近周期匹配（超出核心跨度）</string>
+
+    <string name="action_stamp_matrix">印记矩阵</string>
+    <string name="action_flip_log">记录淘货</string>
+    <string name="action_macro_ai">微距 AI</string>
+    <string name="action_watchlist">关注列表</string>
+    <string name="action_save_find">保存发现</string>
+    <string name="action_open_matrix">浏览完整矩阵</string>
+    <string name="action_bookmark_maker">关注制造商</string>
+
+    <string name="sheet_matrix_title">印记矩阵与电镀保护</string>
+    <string name="sheet_matrix_sub">点击任意日期字母或底款图案即可锁定时间轴。</string>
+    <string name="tab_date_letters">日期字母</string>
+    <string name="tab_electroplate">EPNS 防护</string>
+    <string name="tab_porcelain_motifs">瓷器图案</string>
+    <string name="tab_kiln_codes">窑口与注册号</string>
+    <string name="hint_search_marks">搜索制造商、标记或代码…</string>
+    <string name="label_rd_number_input">1884年后注册号</string>
+    <string name="label_wedgwood_input">Wedgwood 三字母代码</string>
+    <string name="label_rd_estimate">设计年代估计</string>
+    <string name="label_wedgwood_decode">窑口压印解码</string>
+    <string name="label_repro_alert">仿品检查</string>
+
+    <string name="sheet_flip_title">利润率与淘货日志</string>
+    <string name="label_purchase_price">购入价 (¥)</string>
+    <string name="label_sale_price">预计售价 (¥)</string>
+    <string name="label_shipping_cost">运费 (¥)</string>
+    <string name="label_restoration_cost">整修/抛光 (¥)</string>
+    <string name="label_platform_fees">销售平台</string>
+    <string name="label_net_profit">净利润</string>
+    <string name="label_roi_pct">投资回报率</string>
+    <string name="label_breakeven">盈亏平衡</string>
+    <string name="rating_strong">优质转手</string>
+    <string name="rating_moderate">适中</string>
+    <string name="rating_thin">微利</string>
+    <string name="rating_pass">放弃 / 亏损</string>
+
+    <string name="section_saved_finds">已保存的淘货</string>
+    <string name="empty_finds_title">暂无淘货记录</string>
+    <string name="empty_finds_body">从图谱中保存解码后的标记或附加照片，以追踪真实的转手利润率。</string>
+    <string name="action_pick_photo">添加照片</string>
+    <string name="action_log_current_find">记录当前标记</string>
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="action_export_text">分享摘要</string>
+    <string name="action_export_pdf">鉴定 PDF (Pro)</string>
+    <string name="action_export_json">备份 JSON</string>
+    <string name="action_import_json">恢复 JSON</string>
+
+    <string name="sheet_macro_title">印记微距 AI 解码器</string>
+    <string name="sheet_macro_sub">基于 Gemini 2.5 Flash 的底款微距 OCR 与仿品防护。</string>
+    <string name="hint_macro_clues">可选印记线索（如：船锚、迈森双剑、EPNS）</string>
+    <string name="action_capture_photo">微距相机</string>
+    <string name="action_pick_gallery">相册图片</string>
+    <string name="action_run_ai_decode">解码印记</string>
+    <string name="label_ai_live">实时 Gemini 2.5 Flash</string>
+    <string name="label_ai_offline">离线预览引擎</string>
+    <string name="label_confidence">置信度</string>
+    <string name="action_save_ai_find">将 AI 发现保存至账本</string>
+    <string name="banner_pro_required">解锁 KilnMark Pro，畅享 Gemini 2.5 Flash 微距扫描、遗产 PDF 档案与云端同步。</string>
+
+    <string name="sheet_watchlist_title">关注制造商与分析</string>
+    <string name="label_watch_maker_name">制造商 / 工厂名称</string>
+    <string name="label_watch_max_price">目标买入上限 (¥)</string>
+    <string name="action_add_watch">加入关注列表</string>
+    <string name="empty_watchlist">暂无关注的制造商。点击任意 hallmark 上的“关注制造商”或在上方添加。</string>
+    <string name="section_category_analytics">分类转手分析</string>
+
+    <string name="sheet_settings_title">鉴赏家设置与云库</string>
+    <string name="section_pro_status">KilnMark Pro 会员</string>
+    <string name="action_manage_pro">查看 Pro 方案</string>
+    <string name="label_debug_pro_preview">Pro 预览开关 (离线 / QA 测试)</string>
+    <string name="label_dynamic_color">Material You 动态调色板</string>
+    <string name="section_cloud_sync">多设备云端密码库 (Pro)</string>
+    <string name="action_google_signin">使用 Google 登录</string>
+    <string name="action_google_signout">登出</string>
+    <string name="action_sync_now">立即同步账本</string>
+    <string name="label_offline_engine_info" formatted="false">100% 离线检测与瓷器图谱已激活</string>
+
+    <string name="sheet_paywall_title">升级至 KilnMark Pro</string>
+    <string name="sheet_paywall_sub">专为严肃的古董淘货者、遗产清算人和白银商贩打造。</string>
+    <string name="pro_perk_ai">Gemini 2.5 Flash 微距印记与磨损白银 OCR</string>
+    <string name="pro_perk_pdf">客户级出身证明与遗产估价 PDF 档案</string>
+    <string name="pro_perk_sync">多设备加密 Cloud Firestore 遗产云库</string>
+    <string name="pro_perk_watch">保存的制造商关注列表与分类转手分析</string>
+    <string name="badge_best_value">超值推荐</string>
+    <string name="plan_yearly_title">年度鉴赏家通行证</string>
+    <string name="plan_monthly_title">月度实地通行证</string>
+    <string name="plan_lifetime_title">永久工作室解锁</string>
+    <string name="action_subscribe">解锁方案</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="banner_pending_purchase">您的 Google Play 购买正在确认中。Pro 将在确认后自动解锁。</string>
+</resources>

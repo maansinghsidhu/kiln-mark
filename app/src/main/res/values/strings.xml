@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">Pottery &amp; Silver Hallmark Atlas</string>
+    <string name="tile_hallmark_macro">Hallmark Macro</string>
+    <string name="shortcut_macro_short">Macro Scan</string>
+    <string name="shortcut_macro_long">Hallmark Macro Scan</string>
+    <string name="shortcut_matrix_short">Date Matrix</string>
+    <string name="shortcut_matrix_long">Silver Date Letter Matrix</string>
+    <string name="widget_title">KilnMark Curator</string>
+    <string name="widget_description">Latest thrift find, net flip margin, and quick hallmark scan.</string>
+    <string name="widget_empty_title">Ready for the thrift aisle</string>
+    <string name="widget_empty_sub">Tap to decode silver &amp; porcelain marks</string>
+    <string name="widget_cta_matrix">Atlas</string>
+    <string name="widget_cta_macro">Macro Scan</string>
+
+    <string name="mode_silver_assay">Silver Assay</string>
+    <string name="mode_porcelain_diamond">Porcelain &amp; Diamond</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">FREE</string>
+    <string name="cd_settings">Open Settings and Pro Subscription</string>
+    <string name="cd_canvas_assay">Interactive silver hallmark punch for %1$s, letter %2$s, year %3$d</string>
+    <string name="cd_canvas_diamond">Interactive British registration diamond for %1$d, %2$s %3$d</string>
+    <string name="cd_year_prev">Previous year</string>
+    <string name="cd_year_next">Next year</string>
+    <string name="cd_close_sheet">Close sheet</string>
+    <string name="cd_delete_item">Remove entry</string>
+
+    <string name="label_era_timeline">ERA TIMELINE SCRUBBER</string>
+    <string name="label_assay_office">Assay Office</string>
+    <string name="label_town_mark">Town Mark</string>
+    <string name="label_purity_standard">Purity Standard</string>
+    <string name="label_date_cycle">Date Cycle</string>
+    <string name="label_duty_mark">Sovereign Duty Mark</string>
+    <string name="label_diamond_class">Patent Class</string>
+    <string name="label_diamond_decoded">Decoded Patent Date</string>
+    <string name="label_diamond_parcel">Parcel #</string>
+    <string name="label_estimated_cycle">Nearest cycle match (beyond core span)</string>
+
+    <string name="action_stamp_matrix">Stamp Matrix</string>
+    <string name="action_flip_log">Flip &amp; Log</string>
+    <string name="action_macro_ai">Macro AI</string>
+    <string name="action_watchlist">Watchlist</string>
+    <string name="action_save_find">Save Find</string>
+    <string name="action_open_matrix">Browse Full Matrix</string>
+    <string name="action_bookmark_maker">Watch Maker</string>
+
+    <string name="sheet_matrix_title">Stamp Matrix &amp; Electroplate Guard</string>
+    <string name="sheet_matrix_sub">Tap any date letter or backstamp motif to snap the timeline.</string>
+    <string name="tab_date_letters">Date Letters</string>
+    <string name="tab_electroplate">EPNS Guard</string>
+    <string name="tab_porcelain_motifs">Porcelain Motifs</string>
+    <string name="tab_kiln_codes">Kiln &amp; Rd. No.</string>
+    <string name="hint_search_marks">Search maker, mark, or code…</string>
+    <string name="label_rd_number_input">Post-1884 Rd. No.</string>
+    <string name="label_wedgwood_input">Wedgwood 3-Letter Code</string>
+    <string name="label_rd_estimate">Design Era Estimate</string>
+    <string name="label_wedgwood_decode">Kiln Impress Decode</string>
+    <string name="label_repro_alert">Reproduction Check</string>
+
+    <string name="sheet_flip_title">Flip Margin &amp; Thrift Find Log</string>
+    <string name="label_purchase_price">Purchase ($)</string>
+    <string name="label_sale_price">Est. Sale ($)</string>
+    <string name="label_shipping_cost">Shipping ($)</string>
+    <string name="label_restoration_cost">Prep / Polish ($)</string>
+    <string name="label_platform_fees">Selling Venue</string>
+    <string name="label_net_profit">Net Profit</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">Breakeven</string>
+    <string name="rating_strong">Strong Flip</string>
+    <string name="rating_moderate">Moderate</string>
+    <string name="rating_thin">Thin Margin</string>
+    <string name="rating_pass">Pass / Loss</string>
+
+    <string name="section_saved_finds">Saved Thrift Finds</string>
+    <string name="empty_finds_title">No logged finds yet</string>
+    <string name="empty_finds_body">Save a decoded hallmark from the Atlas or attach a photo to track real flip margins.</string>
+    <string name="action_pick_photo">Attach Photo</string>
+    <string name="action_log_current_find">Log Current Mark</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_export_text">Share Summary</string>
+    <string name="action_export_pdf">Appraisal PDF (Pro)</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_import_json">Restore JSON</string>
+
+    <string name="sheet_macro_title">Hallmark Macro AI Decoder</string>
+    <string name="sheet_macro_sub">Gemini 2.5 Flash macro backstamp OCR with reproduction guard.</string>
+    <string name="hint_macro_clues">Optional mark clues (e.g. Anchor, Meissen swords, EPNS)</string>
+    <string name="action_capture_photo">Camera Macro</string>
+    <string name="action_pick_gallery">Photo Library</string>
+    <string name="action_run_ai_decode">Decode Hallmark</string>
+    <string name="label_ai_live">Live Gemini 2.5 Flash</string>
+    <string name="label_ai_offline">Offline Preview Engine</string>
+    <string name="label_confidence">Confidence</string>
+    <string name="action_save_ai_find">Save AI Find to Ledger</string>
+    <string name="banner_pro_required">Unlock KilnMark Pro for Gemini 2.5 Flash macro scans, Estate PDF dossiers, and Cloud Sync.</string>
+
+    <string name="sheet_watchlist_title">Maker Watchlists &amp; Analytics</string>
+    <string name="label_watch_maker_name">Maker / Factory Name</string>
+    <string name="label_watch_max_price">Target Buy Cap ($)</string>
+    <string name="action_add_watch">Add to Watchlist</string>
+    <string name="empty_watchlist">No निगरानी वाला makers yet. Tap Watch Maker on any hallmark or add one above.</string>
+    <string name="section_category_analytics">Category Flip Analytics</string>
+
+    <string name="sheet_settings_title">Curator Settings &amp; Vault</string>
+    <string name="section_pro_status">KilnMark Pro Membership</string>
+    <string name="action_manage_pro">View Pro Plans</string>
+    <string name="label_debug_pro_preview">Pro Preview Switch (Offline / QA Testing)</string>
+    <string name="label_dynamic_color">Material You Dynamic Palette</string>
+    <string name="section_cloud_sync">Multi-Device Cloud Vault (Pro)</string>
+    <string name="action_google_signin">Sign in with Google</string>
+    <string name="action_google_signout">Sign out</string>
+    <string name="action_sync_now">Sync Ledger Now</string>
+    <string name="label_offline_engine_info" formatted="false">100% Offline Assay &amp; Porcelain Atlas Active</string>
+
+    <string name="sheet_paywall_title">Upgrade to KilnMark Pro</string>
+    <string name="sheet_paywall_sub">Built for serious antique pickers, estate liquidators, and silver dealers.</string>
+    <string name="pro_perk_ai">Gemini 2.5 Flash macro backstamp &amp; worn silver OCR</string>
+    <string name="pro_perk_pdf">Client-ready Provenance &amp; Estate Appraisal PDF dossiers</string>
+    <string name="pro_perk_sync">Multi-device encrypted Cloud Firestore estate vault</string>
+    <string name="pro_perk_watch">Saved maker watchlists &amp; category flip analytics</string>
+    <string name="badge_best_value">BEST VALUE</string>
+    <string name="plan_yearly_title">Annual Curator Pass</string>
+    <string name="plan_monthly_title">Monthly Field Pass</string>
+    <string name="plan_lifetime_title">Lifetime Studio Unlock</string>
+    <string name="action_subscribe">Unlock Plan</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="banner_pending_purchase">Your Play Store purchase is pending confirmation. Pro unlocks automatically once cleared.</string>
+</resources>

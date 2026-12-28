@@ -1,0 +1,10 @@
+KilnMark es el atlas y compañero definitivo para identificar antigüedades en mercados de pulgas, tiendas de segunda mano y subastas. Diseñado para cazatesoros, anticuarios y coleccionistas, funciona 100% sin conexión en el pasillo de la tienda.
+
+• Escudo de Ensayos Interactivo: Decodifica contrastes de plata de Londres, Birmingham, Sheffield, Chester, Edimburgo, Dublín y marcas continentales con letras de fecha dinámicas de 1544 a 1950+.
+• Diamantes de Registro de Patente (1842–1883): Analiza con precisión los rombos de propiedad intelectual británicos por año, mes, día y número de parcela.
+• Protección contra Electroplata (EPNS): Identifica al instante falsificaciones plateadas (EPNS, WBM, WMF, Christofle) antes de pagar precios de plata esterlina.
+• Matriz de Marcas de Porcelana y Cerámica: Busca coronas, áncoras, espadas cruzadas, nudos de Staffordshire, códigos de 3 letras de Wedgwood y estimadores de época post-1884 (Royal Worcester, Meissen, Spode, Minton).
+• Calculadora de Reventa y Libro Contable: Calcula beneficios netos, ROI % y umbrales de rentabilidad deduciendo comisiones de eBay, Etsy o Chairish.
+• Inteligencia Artificial Macro Pro: Utiliza Gemini 2.5 Flash opcional para descifrar marcas desgastadas y alertas de reproducción.
+• Dossiers de Tasación en PDF: Exporta hojas profesionales de procedencia A4 con evidencia fotográfica recortada.
+• Listas de Seguimiento y Sincronización Cloud Firestore opcional.

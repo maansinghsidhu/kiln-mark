@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">मिट्टी के बर्तन और चांदी के हॉलमार्क का एटलस</string>
+    <string name="tile_hallmark_macro">हॉलमार्क मैक्रो</string>
+    <string name="shortcut_macro_short">मैक्रो स्कैन</string>
+    <string name="shortcut_macro_long">हॉलमार्क मैक्रो स्कैन</string>
+    <string name="shortcut_matrix_short">दिनांक मैट्रिक्स</string>
+    <string name="shortcut_matrix_long">चांदी की दिनांक अक्षर मैट्रिक्स</string>
+    <string name="widget_title">KilnMark क्यूरेटर</string>
+    <string name="widget_description">नवीनतम थ्रिफ्ट खोज, शुद्ध फ्लिप मार्जिन, और त्वरित हॉलमार्क स्कैन।</string>
+    <string name="widget_empty_title">थ्रिफ्ट गलियारे के लिए तैयार</string>
+    <string name="widget_empty_sub">चांदी और चीनी मिट्टी के निशानों को डिकोड करने के लिए टैप करें</string>
+    <string name="widget_cta_matrix">एटलस</string>
+    <string name="widget_cta_macro">मैक्रो स्कैन</string>
+
+    <string name="mode_silver_assay">चांदी परख</string>
+    <string name="mode_porcelain_diamond">पोर्सिलीन और हीरा</string>
+    <string name="badge_pro_active">प्रो</string>
+    <string name="badge_free_tier">फ्री</string>
+    <string name="cd_settings">सेटिंग्स और प्रो सब्सक्रिप्शन खोलें</string>
+    <string name="cd_canvas_assay">%1$s के लिए इंटरैक्टिव सिल्वर हॉलमार्क पंच, अक्षर %2$s, वर्ष %3$d</string>
+    <string name="cd_canvas_diamond">%1$d के लिए इंटरैक्टिव ब्रिटिश पंजीकरण हीरा, %2$s %3$d</string>
+    <string name="cd_year_prev">पिछला वर्ष</string>
+    <string name="cd_year_next">अगला वर्ष</string>
+    <string name="cd_close_sheet">शीट बंद करें</string>
+    <string name="cd_delete_item">प्रविष्टि हटाएं</string>
+
+    <string name="label_era_timeline">युग टाइमलाइन स्क्रबर</string>
+    <string name="label_assay_office">परख कार्यालय</string>
+    <string name="label_town_mark">टाउन मार्क</string>
+    <string name="label_purity_standard">शुद्धता मानक</string>
+    <string name="label_date_cycle">दिनांक चक्र</string>
+    <string name="label_duty_mark">सॉवरेन ड्यूटी मार्क</string>
+    <string name="label_diamond_class">पेटेंट श्रेणी</string>
+    <string name="label_diamond_decoded">डिकोड की गई पेटेंट तिथि</string>
+    <string name="label_diamond_parcel">पार्सल #</string>
+    <string name="label_estimated_cycle">निकटतम चक्र मिलान (कोर स्पैन से परे)</string>
+
+    <string name="action_stamp_matrix">स्टैम्प मैट्रिक्स</string>
+    <string name="action_flip_log">फ्लिप और लॉग</string>
+    <string name="action_macro_ai">मैक्रो एआई</string>
+    <string name="action_watchlist">वॉचलिस्ट</string>
+    <string name="action_save_find">खोज सहेजें</string>
+    <string name="action_open_matrix">पूर्ण मैट्रिक्स ब्राउज़ करें</string>
+    <string name="action_bookmark_maker">निर्माता देखें</string>
+
+    <string name="sheet_matrix_title">स्टैम्प मैट्रिक्स और इलेक्ट्रोप्लेट गार्ड</string>
+    <string name="sheet_matrix_sub">टाइमलाइन को स्नैप करने के लिए किसी भी दिनांक अक्षर या बैकस्टैम्प मोटिफ पर टैप करें।</string>
+    <string name="tab_date_letters">दिनांक अक्षर</string>
+    <string name="tab_electroplate">ईपीएनएस गार्ड</string>
+    <string name="tab_porcelain_motifs">पोर्सिलीन मोटिफ्स</string>
+    <string name="tab_kiln_codes">भट्ठा और आरडी. नंबर</string>
+    <string name="hint_search_marks">निर्माता, चिह्न या कोड खोजें…</string>
+    <string name="label_rd_number_input">1884 के बाद का आरडी. नंबर</string>
+    <string name="label_wedgwood_input">वेडवुड 3-अक्षर कोड</string>
+    <string name="label_rd_estimate">डिजाइन युग अनुमान</string>
+    <string name="label_wedgwood_decode">भट्ठा इम्प्रेस डिकोड</string>
+    <string name="label_repro_alert">प्रतिकृति जांच</string>
+
+    <string name="sheet_flip_title">फ्लिप मार्जिन और थ्रिफ्ट फाइंड लॉग</string>
+    <string name="label_purchase_price">खरीद मूल्य ($)</string>
+    <string name="label_sale_price">अनुमानित बिक्री ($)</string>
+    <string name="label_shipping_cost">शिपिंग ($)</string>
+    <string name="label_restoration_cost">तैयारी / पॉलिश ($)</string>
+    <string name="label_platform_fees">बिक्री स्थल</string>
+    <string name="label_net_profit">शुद्ध लाभ</string>
+    <string name="label_roi_pct">आरओआई</string>
+    <string name="label_breakeven">ब्रेकइवेन</string>
+    <string name="rating_strong">मजबूत फ्लिप</string>
+    <string name="rating_moderate">मध्यम</string>
+    <string name="rating_thin">पतला मार्जिन</string>
+    <string name="rating_pass">पास / नुकसान</string>
+
+    <string name="section_saved_finds">सहेजी गई थ्रिफ्ट खोजें</string>
+    <string name="empty_finds_title">अभी तक कोई खोज लॉग नहीं की गई</string>
+    <string name="empty_finds_body">एटलस से डिकोड किया गया हॉलमार्क सहेजें या वास्तविक फ्लिप मार्जिन को ट्रैक करने के लिए एक फोटो संलग्न करें।</string>
+    <string name="action_pick_photo">फोटो संलग्न करें</string>
+    <string name="action_log_current_find">वर्तमान चिह्न लॉग करें</string>
+    <string name="action_export_csv">सीड़ब्लूवी निर्यात करें</string>
+    <string name="action_export_text">सारांश साझा करें</string>
+    <string name="action_export_pdf">मूल्यांकन पीडीएफ (प्रो)</string>
+    <string name="action_export_json">बैकअप जेसन</string>
+    <string name="action_import_json">जेसन पुनर्स्थापित करें</string>
+
+    <string name="sheet_macro_title">हॉलमार्क मैक्रो एआई डिकोडर</string>
+    <string name="sheet_macro_sub">प्रतिकृति गार्ड के साथ जेमिनी 2.5 फ्लैश मैक्रो बैकस्टैम्प ओसीआर।</string>
+    <string name="hint_macro_clues">वैकल्पिक चिह्न संकेत (उदा. एंकर, मेसेन तलवारें, ईपीएनएस)</string>
+    <string name="action_capture_photo">कैमरा मैक्रो</string>
+    <string name="action_pick_gallery">फोटो लाइब्रेरी</string>
+    <string name="action_run_ai_decode">हॉलमार्क डिकोड करें</string>
+    <string name="label_ai_live">लाइव जेमिनी 2.5 फ्लैश</string>
+    <string name="label_ai_offline">ऑफ़लाइन पूर्वावलोकन इंजन</string>
+    <string name="label_confidence">विश्वास</string>
+    <string name="action_save_ai_find">एआई खोज लेजर में सहेजें</string>
+    <string name="banner_pro_required">जेमिनी 2.5 फ्लैश मैक्रो स्कैन, एस्टेट पीडीएफ डोजियर और क्लाउड सिंक के लिए KilnMark Pro अनलॉक करें।</string>
+
+    <string name="sheet_watchlist_title">निर्माता वॉचलिस्ट और एनालिटिक्स</string>
+    <string name="label_watch_maker_name">निर्माता / कारखाना नाम</string>
+    <string name="label_watch_max_price">लक्ष्य खरीद कैप ($)</string>
+    <string name="action_add_watch">वॉचलिस्ट में जोड़ें</string>
+    <string name="empty_watchlist">अभी तक कोई निगरानी वाला निर्माता नहीं। किसी भी हॉलमार्क पर \'निर्माता देखें\' टैप करें या ऊपर एक जोड़ें।</string>
+    <string name="section_category_analytics">श्रेणी फ्लिप एनालिटिक्स</string>
+
+    <string name="sheet_settings_title">क्यूरेटर सेटिंग्स और वॉल्ट</string>
+    <string name="section_pro_status">KilnMark Pro सदस्यता</string>
+    <string name="action_manage_pro">प्रो योजनाएं देखें</string>
+    <string name="label_debug_pro_preview">प्रो पूर्वावलोकन स्विच (ऑफ़लाइन / क्यूए परीक्षण)</string>
+    <string name="label_dynamic_color">मटेरियल यू डायनेमिक पैलेट</string>
+    <string name="section_cloud_sync">मल्टी-डिवाइस क्लाउड वॉल्ट (प्रो)</string>
+    <string name="action_google_signin">गूगल के साथ साइन इन करें</string>
+    <string name="action_google_signout">साइन आउट</string>
+    <string name="action_sync_now">लेजर अब सिंक करें</string>
+    <string name="label_offline_engine_info" formatted="false">100% ऑफ़लाइन परख और पोर्सिलीन एटलस सक्रिय</string>
+
+    <string name="sheet_paywall_title">KilnMark Pro में अपग्रेड करें</string>
+    <string name="sheet_paywall_sub">गंभीर एंटीक पिकर्स, एस्टेट लाइक्विडेटर्स और चांदी के डीलरों के लिए निर्मित।</string>
+    <string name="pro_perk_ai">जेमिनी 2.5 फ्लैश मैक्रो बैकस्टैम्प और घिसी हुई चांदी ओसीआर</string>
+    <string name="pro_perk_pdf">क्लाइंट-तैयार प्रोवेनेंस और एस्टेट मूल्यांकन पीडीएफ डोजियर</string>
+    <string name="pro_perk_sync">मल्टी-डिवाइस एन्क्रिप्टेड क्लाउड Firestore एस्टेट वॉल्ट</string>
+    <string name="pro_perk_watch">सहेजी गई निर्माता वॉचलिस्ट और श्रेणी फ्लिप एनालिटिक्स</string>
+    <string name="badge_best_value">सर्वोत्तम मूल्य</string>
+    <string name="plan_yearly_title">वार्षिक क्यूरेटर पास</string>
+    <string name="plan_monthly_title">मासिक फील्ड पास</string>
+    <string name="plan_lifetime_title">आजीवन स्टूडियो अनलॉक</string>
+    <string name="action_subscribe">योजना अनलॉक करें</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="banner_pending_purchase">आपकी Play Store खरीदारी पुष्टिकरण की प्रतीक्षा में है। साफ़ होने पर प्रो स्वतः अनलॉक हो जाता है।</string>
+</resources>

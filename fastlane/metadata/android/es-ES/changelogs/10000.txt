@@ -1,0 +1,6 @@
+Lanzamiento v1.0.0:
+• Escudo interactivo de ensayos de plata y diamantes (1842-1930+)
+• Matriz offline de Londres, Birmingham, Sheffield y Europa
+• Decodificador de porcelana, códigos Wedgwood y núm. Rd.
+• Calculadora offline de reventa y registro de hallazgos
+• IA Pro Macro OCR, dossiers PDF y Cloud Sync

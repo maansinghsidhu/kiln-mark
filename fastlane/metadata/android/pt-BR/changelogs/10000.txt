@@ -1,0 +1,6 @@
+Lançamento v1.0.0:
+• Escudo interativo de prata e diamantes (1842-1930+)
+• Matriz offline de Londres, Birmingham, Sheffield e Europa
+• Decodificador de porcelana, códigos Wedgwood e núm. Rd.
+• Calculadora offline de revenda e registro de achados
+• IA Pro Macro OCR, dossiês PDF e Cloud Sync

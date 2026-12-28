@@ -1,0 +1,10 @@
+KilnMark est l'atlas et le compagnon indispensable pour identifier les antiquités dans les brocantes, vide-greniers et salles des ventes. Conçu pour les chineurs et collectionneurs, il fonctionne 100% hors ligne.
+
+• Écusson de Garantie Interactif : Décodez les poinçons d'argent de Londres, Birmingham, Sheffield, Chester, Édimbourg, Dublin et d'Europe avec des lettres-dates dynamiques de 1544 à 1950+.
+• Diamants de Brevet (1842–1883) : Analysez avec précision les losanges de propriété intellectuelle britanniques par année, mois, jour et numéro de lot.
+• Protection contre le Métal Argenté (EPNS) : Identifiez instantanément les imitations argentées (EPNS, WBM, WMF, Christofle) avant de payer des prix d'argent massif.
+• Matrice de Porcelaine et Céramique : Recherchez couronnes, ancres, épées croisées, nœuds de Staffordshire, codes Wedgwood à 3 lettres et estimateurs d'époque post-1884 (Royal Worcester, Meissen, Spode, Minton).
+• Calculateur de Revente et Registre : Calculez le bénéfice net, le ROI % et le seuil de rentabilité en déduisant les frais d'eBay, Etsy ou Chairish.
+• Intelligence Artificielle Macro Pro : Utilisez Gemini 2.5 Flash en option pour décoder les marques usées et alertes de reproduction.
+• Dossiers d'Expertise en PDF : Exportez des fiches de provenance A4 professionnelles avec preuves photographiques.
+• Listes de Suivi et Synchro Cloud Firestore en option.

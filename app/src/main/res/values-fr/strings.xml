@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">Atlas des Poinçons d\'Argent et de Céramique</string>
+    <string name="tile_hallmark_macro">Macro de Poinçons</string>
+    <string name="shortcut_macro_short">Scan Macro</string>
+    <string name="shortcut_macro_long">Scan Macro de Poinçons</string>
+    <string name="shortcut_matrix_short">Matrice de Dates</string>
+    <string name="shortcut_matrix_long">Matrice des Lettres-Dates en Argent</string>
+    <string name="widget_title">Curateur KilnMark</string>
+    <string name="widget_description">Dernière trouvaille de brocante, marge de revente et scan rapide.</string>
+    <string name="widget_empty_title">Prêt pour la chine</string>
+    <string name="widget_empty_sub">Touchez pour décoder les poinçons d\'argent et de porcelaine</string>
+    <string name="widget_cta_matrix">Atlas</string>
+    <string name="widget_cta_macro">Scan Macro</string>
+
+    <string name="mode_silver_assay">Garantie de l\'Argent</string>
+    <string name="mode_porcelain_diamond">Porcelaine et Diamant</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRATUIT</string>
+    <string name="cd_settings">Ouvrir les paramètres et l\'abonnement Pro</string>
+    <string name="cd_canvas_assay">Poinçon interactif en argent pour %1$s, lettre %2$s, année %3$d</string>
+    <string name="cd_canvas_diamond">Diamant d\'enregistrement britannique interactif pour %1$d, %2$s %3$d</string>
+    <string name="cd_year_prev">Année précédente</string>
+    <string name="cd_year_next">Année suivante</string>
+    <string name="cd_close_sheet">Fermer la feuille</string>
+    <string name="cd_delete_item">Supprimer l\'entrée</string>
+
+    <string name="label_era_timeline">CHRONOLOGIE DES ÉPOQUES</string>
+    <string name="label_assay_office">Bureau de Garantie</string>
+    <string name="label_town_mark">Poinçon de Ville</string>
+    <string name="label_purity_standard">Titre de Pureté</string>
+    <string name="label_date_cycle">Cycle de Date</string>
+    <string name="label_duty_mark">Poinçon de Taxe Royale</string>
+    <string name="label_diamond_class">Classe de Brevet</string>
+    <string name="label_diamond_decoded">Date de Brevet Décodée</string>
+    <string name="label_diamond_parcel">Lot n°</string>
+    <string name="label_estimated_cycle">Correspondance de cycle la plus proche (au-delà du cœur)</string>
+
+    <string name="action_stamp_matrix">Matrice de Poinçons</string>
+    <string name="action_flip_log">Enregistrer la Revente</string>
+    <string name="action_macro_ai">Macro IA</string>
+    <string name="action_watchlist">Liste de Suivi</string>
+    <string name="action_save_find">Enregistrer la Trouvaille</string>
+    <string name="action_open_matrix">Explorer la Matrice Complète</string>
+    <string name="action_bookmark_maker">Suivre le Fabricant</string>
+
+    <string name="sheet_matrix_title">Matrice de Poinçons et Protection EPNS</string>
+    <string name="sheet_matrix_sub">Touchez n\'importe quelle lettre-date ou motif pour ajuster la chronologie.</string>
+    <string name="tab_date_letters">Lettres-Dates</string>
+    <string name="tab_electroplate">Protection EPNS</string>
+    <string name="tab_porcelain_motifs">Motifs de Porcelaine</string>
+    <string name="tab_kiln_codes">Four et n° Rd.</string>
+    <string name="hint_search_marks">Rechercher fabricant, poinçon ou code…</string>
+    <string name="label_rd_number_input">N° Rd. Post-1884</string>
+    <string name="label_wedgwood_input">Code Wedgwood à 3 lettres</string>
+    <string name="label_rd_estimate">Estimation de l\'Époque</string>
+    <string name="label_wedgwood_decode">Décodage de Four</string>
+    <string name="label_repro_alert">Contrôle de Reproduction</string>
+
+    <string name="sheet_flip_title">Marge de Revente et Registre de Brocante</string>
+    <string name="label_purchase_price">Achat ($)</string>
+    <string name="label_sale_price">Vente Est. ($)</string>
+    <string name="label_shipping_cost">Port ($)</string>
+    <string name="label_restoration_cost">Préparation / Polissage ($)</string>
+    <string name="label_platform_fees">Plateforme de Vente</string>
+    <string name="label_net_profit">Bénéfice Net</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">Seuil de Rentabilité</string>
+    <string name="rating_strong">Excellente Revente</string>
+    <string name="rating_moderate">Modéré</string>
+    <string name="rating_thin">Marge Faible</string>
+    <string name="rating_pass">Passer / Perte</string>
+
+    <string name="section_saved_finds">Trouvailles Enregistrées</string>
+    <string name="empty_finds_title">Aucune trouvaille enregistrée</string>
+    <string name="empty_finds_body">Enregistrez un poinçon décodé de l\'Atlas ou ajoutez une photo pour suivre les marges réelles de revente.</string>
+    <string name="action_pick_photo">Ajouter une Photo</string>
+    <string name="action_log_current_find">Enregistrer le Poinçon Actuel</string>
+    <string name="action_export_csv">Exporter CSV</string>
+    <string name="action_export_text">Partager le Résumé</string>
+    <string name="action_export_pdf">PDF d\'Expertise (Pro)</string>
+    <string name="action_export_json">Sauvegarde JSON</string>
+    <string name="action_import_json">Restaurer JSON</string>
+
+    <string name="sheet_macro_title">Décodeur Macro IA de Poinçons</string>
+    <string name="sheet_macro_sub">OCR macro de marques au dos par Gemini 2.5 Flash avec détection de copies.</string>
+    <string name="hint_macro_clues">Indices facultatifs (ex. Ancre, épées de Meissen, EPNS)</string>
+    <string name="action_capture_photo">Caméra Macro</string>
+    <string name="action_pick_gallery">Photothèque</string>
+    <string name="action_run_ai_decode">Décoder le Poinçon</string>
+    <string name="label_ai_live">Gemini 2.5 Flash en Direct</string>
+    <string name="label_ai_offline">Moteur d\'Aperçu Hors Ligne</string>
+    <string name="label_confidence">Confiance</string>
+    <string name="action_save_ai_find">Enregistrer la Trouvaille IA</string>
+    <string name="banner_pro_required">Débloquez KilnMark Pro pour les scans macro Gemini 2.5 Flash, dossiers PDF et la synchro Cloud.</string>
+
+    <string name="sheet_watchlist_title">Fabricants Suivis et Analyses</string>
+    <string name="label_watch_maker_name">Nom du Fabricant / Manufacture</string>
+    <string name="label_watch_max_price">Plafond d\'Achat Cible ($)</string>
+    <string name="action_add_watch">Ajouter à la Liste</string>
+    <string name="empty_watchlist">Aucun fabricant suivi. Touchez Suivre le Fabricant sur un poinçon ou ajoutez-en un ci-dessus.</string>
+    <string name="section_category_analytics">Analyse des Reventes par Catégorie</string>
+
+    <string name="sheet_settings_title">Paramètres du Curateur et Coffre</string>
+    <string name="section_pro_status">Abonnement KilnMark Pro</string>
+    <string name="action_manage_pro">Voir les Offres Pro</string>
+    <string name="label_debug_pro_preview">Aperçu Pro (Hors ligne / Tests QA)</string>
+    <string name="label_dynamic_color">Palette Dynamique Material You</string>
+    <string name="section_cloud_sync">Coffre Cloud Multi-Appareils (Pro)</string>
+    <string name="action_google_signin">Se connecter avec Google</string>
+    <string name="action_google_signout">Se déconnecter</string>
+    <string name="action_sync_now">Synchroniser Maintenant</string>
+    <string name="label_offline_engine_info" formatted="false">Atlas de Garantie &amp; Porcelaine 100% Hors Ligne Actif</string>
+
+    <string name="sheet_paywall_title">Passer à KilnMark Pro</string>
+    <string name="sheet_paywall_sub">Conçu pour les chineurs exigeants, commissaires-priseurs et marchands d\'argenterie.</string>
+    <string name="pro_perk_ai">OCR macro Gemini 2.5 Flash pour marques et argent usé</string>
+    <string name="pro_perk_pdf">Dossiers PDF de provenance et d\'expertise prêts pour les clients</string>
+    <string name="pro_perk_sync">Coffre Cloud Firestore chiffré sur plusieurs appareils</string>
+    <string name="pro_perk_watch">Listes de fabricants suivis et analyses par catégorie</string>
+    <string name="badge_best_value">MEILLEURE OFFRE</string>
+    <string name="plan_yearly_title">Pass Curateur Annuel</string>
+    <string name="plan_monthly_title">Pass Terrain Mensuel</string>
+    <string name="plan_lifetime_title">Accès Studio à Vie</string>
+    <string name="action_subscribe">Débloquer l\'Offre</string>
+    <string name="action_restore_purchases">Restaurer les Achats</string>
+    <string name="banner_pending_purchase">Votre achat Play Store est en attente de confirmation. Pro sera activé automatiquement.</string>
+</resources>

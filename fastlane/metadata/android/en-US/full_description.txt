@@ -1,0 +1,17 @@
+Decode antique silver hallmarks, British registration diamonds, and porcelain kiln backstamps right in the thrift aisle — 100% offline, zero ads, and no forced sign-up.
+
+Built for estate pickers, vintage dealers, and collectors who need fast, verifiable mark attributions without generic AI guesswork.
+
+FREE OFFLINE CURATOR ATLAS:
+• Interactive Assay Shield & Date-Letter Scrubber: Explore London, Birmingham, Sheffield, Chester, Edinburgh, Dublin, and Continental (.800/.950) cycles from 1824 to 1999 with dynamic shield morphing and sovereign duty-mark notes.
+• 1842–1883 British Registration Diamond Decoder: Live Period 1 & Period 2 quadrant decoder for Metal, Wood, Glass, and Porcelain/Earthenware, plus post-1884 Rd. No. era lookup.
+• EPNS & Electroplate Guard: Instantly verify EPNS, EPBM, A1, WMF 90, Christofle, and Sheffield pseudo-hallmarks before pricing an item as solid sterling.
+• Porcelain & Kiln Backstamp Matrix: Search Crown, Anchor, Crossed Swords, Staffordshire Knot, Wedgwood 3-letter kiln codes, Royal Worcester dot marks, Meissen, Spode, Minton, Rookwood, and Nippon/Occupied Japan stamps.
+• Thrift Flip Margin Calculator & Find Log: Compute net profit, ROI %, and breakeven across eBay, Etsy, Chairish, Auction, and Booth fees; log finds with Photo Picker and export CSV, Plain Text, or JSON backups.
+• Quick Settings Tile & Home Widget: Launch Hallmark Macro capture straight from your Android Quick Settings shade.
+
+KILNMARK PRO (OPTIONAL UPGRADE):
+• Gemini 2.5 Flash Macro Decoder: Analyze worn silver punches and low-contrast ceramic stamps with structured reproduction warnings.
+• Client-Ready Appraisal PDF Dossiers: Export crisp A4 provenance sheets with cropped hallmark evidence.
+• Maker Watchlists & Category Analytics: Track target buy caps and flip margins across Silver, Porcelain, Stoneware, and Electroplate.
+• Optional Google Sign-In Cloud Vault: Sync your inventory across devices with zero forced login wall.

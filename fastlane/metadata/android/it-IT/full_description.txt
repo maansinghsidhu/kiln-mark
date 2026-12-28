@@ -1,0 +1,17 @@
+Decodifica antichi marchi d'argento, diamanti di registrazione britannici e marchi di fornace per porcellana direttamente al mercatino delle pulci — 100% offline, zero pubblicità e senza registrazione obbligatoria.
+
+Progettato per antiquari, mercanti vintage e collezionisti che necessitano di attribuzioni di marchi rapide e verificabili senza congetture IA generiche.
+
+ATLANTE CURATORE GRATUITO OFFLINE:
+• Scudo di Saggio Interattivo & Cursore Lettera-Data: Esplora i cicli di Londra, Birmingham, Sheffield, Chester, Edimburgo, Dublino e Continentali (.800/.950) dal 1824 al 1999 con morphing dinamico dello scudo e note fiscali sovrane.
+• Decodificatore Diamante di Registrazione Britannico 1842–1883: Decodificatore di quadranti Periodo 1 e Periodo 2 per metallo, legno, vetro e porcellana/terraglia, più ricerca numeri di registrazione post-1884.
+• Protezione EPNS ed Elettrolitica: Verifica istantaneamente EPNS, EPBM, A1, WMF 90, Christofle e pseudo-marchi prima di valutare un oggetto come argento massiccio.
+• Matrice Marchi di Porcellana e Fornace: Cerca marchi Corona, Ancora, Spade Incrociate, Nodo di Staffordshire, codici a 3 lettere Wedgwood, punti Royal Worcester, Meissen, Spode, Minton, Rookwood e Nippon/Giappone Occupato.
+• Calcolatore Margini e Registro Reperti: Calcola utile netto, ROI % e punto di pareggio tra commissioni eBay, Etsy, Chairish, Aste e bancherelle; registra i reperti con il selettore foto ed esporta backup CSV, testo o JSON.
+• Tile Impostazioni Rapide e Widget Home: Avvia la cattura macro direttamente dalla tendina delle impostazioni rapide Android.
+
+KILNMARK PRO (AGGIORNAMENTO FACOLTATIVO):
+• Decodificatore Macro Gemini 2.5 Flash: Analizza punzoni d'argento usurati e marchi ceramici a basso contrasto con avvisi di riproduzione strutturati.
+• Dossier di Stima PDF Pronti per il Cliente: Esporta schede di provenienza A4 nitide con prove fotografiche dei marchi.
+• Preferiti Produttori & Analisi Categorie: Traccia i tetti di spesa e i margini di guadagno tra argento, porcellana, stoneware ed elettrolitico.
+• Cloud Vault Facoltativo con Google Sign-In: Sincronizza il tuo inventario tra dispositivi senza alcun obbligo di accesso.

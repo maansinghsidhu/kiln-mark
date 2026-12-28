@@ -1,0 +1,6 @@
+Rilascio iniziale di KilnMark v1.0.0:
+• Scudo saggio argento interattivo e cursore diamante di registrazione (1842-1930+)
+• Matrice marchi offline per Londra, Birmingham, Sheffield, Chester, Edimburgo, Dublino e Continente
+• Matrice marchi porcellana, codice Wedgwood a 3 lettere e decodificatore Rd. No. post-1884 + protezione EPNS
+• Calcolatore margini offline, registro reperti con selettore foto ed esportazione CSV/JSON
+• Decodificatore macro Pro IA, dossier PDF di stima, preferiti e Cloud Sync

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">Atlas Keramik &amp; Hallmark Perak</string>
+    <string name="tile_hallmark_macro">Makro Hallmark</string>
+    <string name="shortcut_macro_short">Pindaian Makro</string>
+    <string name="shortcut_macro_long">Pindaian Makro Hallmark</string>
+    <string name="shortcut_matrix_short">Matriks Tanggal</string>
+    <string name="shortcut_matrix_long">Matriks Huruf Tanggal Perak</string>
+    <string name="widget_title">Kurator KilnMark</string>
+    <string name="widget_description">Temuan thrift terbaru, margin flip bersih, dan pindai hallmark cepat.</string>
+    <string name="widget_empty_title">Siap untuk lorong thrift</string>
+    <string name="widget_empty_sub">Ketuk untuk mendecode tanda perak &amp; porselen</string>
+    <string name="widget_cta_matrix">Atlas</string>
+    <string name="widget_cta_macro">Pindaian Makro</string>
+
+    <string name="mode_silver_assay">Uji Kadar Perak</string>
+    <string name="mode_porcelain_diamond">Porselen &amp; Berlian</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRATIS</string>
+    <string name="cd_settings">Buka Pengaturan dan Langganan Pro</string>
+    <string name="cd_canvas_assay">Pukulan hallmark perak interaktif untuk %1$s, huruf %2$s, tahun %3$d</string>
+    <string name="cd_canvas_diamond">Berlian registrasi Inggris interaktif untuk %1$d, %2$s %3$d</string>
+    <string name="cd_year_prev">Tahun sebelumnya</string>
+    <string name="cd_year_next">Tahun berikutnya</string>
+    <string name="cd_close_sheet">Tutup lembar</string>
+    <string name="cd_delete_item">Hapus entri</string>
+
+    <string name="label_era_timeline">SCRUBBER LINIMASA ERA</string>
+    <string name="label_assay_office">Kantor Pengujian</string>
+    <string name="label_town_mark">Tanda Kota</string>
+    <string name="label_purity_standard">Standar Kemurnian</string>
+    <string name="label_date_cycle">Siklus Tanggal</string>
+    <string name="label_duty_mark">Tanda Cukai Kerajaan</string>
+    <string name="label_diamond_class">Kelas Paten</string>
+    <string name="label_diamond_decoded">Tanggal Paten Didecode</string>
+    <string name="label_diamond_parcel">Paket #</string>
+    <string name="label_estimated_cycle">Kecocokan siklus terdekat (di luar rentang inti)</string>
+
+    <string name="action_stamp_matrix">Matriks Stempel</string>
+    <string name="action_flip_log">Flip &amp; Catat</string>
+    <string name="action_macro_ai">AI Makro</string>
+    <string name="action_watchlist">Daftar Pantau</string>
+    <string name="action_save_find">Simpan Temuan</string>
+    <string name="action_open_matrix">Jelajahi Matriks Penuh</string>
+    <string name="action_bookmark_maker">Pantau Pembuat</string>
+
+    <string name="sheet_matrix_title">Matriks Stempel &amp; Pelindung Elektroplat</string>
+    <string name="sheet_matrix_sub">Ketuk huruf tanggal atau motif backstamp untuk menjepit linimasa.</string>
+    <string name="tab_date_letters">Huruf Tanggal</string>
+    <string name="tab_electroplate">Pelindung EPNS</string>
+    <string name="tab_porcelain_motifs">Motif Porselen</string>
+    <string name="tab_kiln_codes">Kiln &amp; No. Rd.</string>
+    <string name="hint_search_marks">Cari pembuat, tanda, atau kode…</string>
+    <string name="label_rd_number_input">No. Rd. Pasca-1884</string>
+    <string name="label_wedgwood_input">Kode 3-Huruf Wedgwood</string>
+    <string name="label_rd_estimate">Estimasi Era Desain</string>
+    <string name="label_wedgwood_decode">Decode Kesan Kiln</string>
+    <string name="label_repro_alert">Pemeriksaan Reproduksi</string>
+
+    <string name="sheet_flip_title">Margin Flip &amp; Catatan Temuan Thrift</string>
+    <string name="label_purchase_price">Harga Beli ($)</string>
+    <string name="label_sale_price">Perkiraan Jual ($)</string>
+    <string name="label_shipping_cost">Pengiriman ($)</string>
+    <string name="label_restoration_cost">Persiapan / Polish ($)</string>
+    <string name="label_platform_fees">Tempat Penjualan</string>
+    <string name="label_net_profit">Keuntungan Bersih</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">Impas</string>
+    <string name="rating_strong">Flip Kuat</string>
+    <string name="rating_moderate">Sedang</string>
+    <string name="rating_thin">Margin Tipis</string>
+    <string name="rating_pass">Lewati / Rugi</string>
+
+    <string name="section_saved_finds">Temuan Thrift Tersimpan</string>
+    <string name="empty_finds_title">Belum ada temuan tercatat</string>
+    <string name="empty_finds_body">Simpan hallmark yang didecode dari Atlas atau lampirkan foto untuk melacak margin flip nyata.</string>
+    <string name="action_pick_photo">Lampirkan Foto</string>
+    <string name="action_log_current_find">Catat Tanda Ini</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_export_text">Bagikan Ringkasan</string>
+    <string name="action_export_pdf">PDF Penilaian (Pro)</string>
+    <string name="action_export_json">Cadangan JSON</string>
+    <string name="action_import_json">Pulihkan JSON</string>
+
+    <string name="sheet_macro_title">Decoder AI Makro Hallmark</string>
+    <string name="sheet_macro_sub">OCR backstamp makro Gemini 2.5 Flash dengan pelindung reproduksi.</string>
+    <string name="hint_macro_clues">Petunjuk tanda opsional (mis. Anchor, Pedang Meissen, EPNS)</string>
+    <string name="action_capture_photo">Kamera Makro</string>
+    <string name="action_pick_gallery">Galeri Foto</string>
+    <string name="action_run_ai_decode">Decode Hallmark</string>
+    <string name="label_ai_live">Gemini 2.5 Flash Langsung</string>
+    <string name="label_ai_offline">Mesin Pratinjau Offline</string>
+    <string name="label_confidence">Kepercayaan</string>
+    <string name="action_save_ai_find">Simpan Temuan AI ke Buku Besar</string>
+    <string name="banner_pro_required">Buka KilnMark Pro untuk pindaian makro Gemini 2.5 Flash, dossier PDF estate, dan Sinkronisasi Cloud.</string>
+
+    <string name="sheet_watchlist_title">Daftar Pantau Pembuat &amp; Analitik</string>
+    <string name="label_watch_maker_name">Nama Pembuat / Pabrik</string>
+    <string name="label_watch_max_price">Batas Beli Target ($)</string>
+    <string name="action_add_watch">Tambahkan ke Daftar Pantau</string>
+    <string name="empty_watchlist">Belum ada pembuat dipantau. Ketuk Pantau Pembuat pada hallmark apa pun atau tambahkan di atas.</string>
+    <string name="section_category_analytics">Analitik Flip Kategori</string>
+
+    <string name="sheet_settings_title">Pengaturan Kurator &amp; Vault</string>
+    <string name="section_pro_status">Keanggotaan KilnMark Pro</string>
+    <string name="action_manage_pro">Lihat Paket Pro</string>
+    <string name="label_debug_pro_preview">Tombol Pratinjau Pro (Offline / Pengujian QA)</string>
+    <string name="label_dynamic_color">Palet Dinamis Material You</string>
+    <string name="section_cloud_sync">Vault Cloud Multi-Perangkat (Pro)</string>
+    <string name="action_google_signin">Masuk dengan Google</string>
+    <string name="action_google_signout">Keluar</string>
+    <string name="action_sync_now">Sinkronkan Buku Besar Sekarang</string>
+    <string name="label_offline_engine_info" formatted="false">Atlas Uji &amp; Porselen 100% Offline Aktif</string>
+
+    <string name="sheet_paywall_title">Tingkatkan ke KilnMark Pro</string>
+    <string name="sheet_paywall_sub">Dibangun untuk pencari barang antik serius, likuidator estate, dan dealer perak.</string>
+    <string name="pro_perk_ai">Backstamp makro Gemini 2.5 Flash &amp; OCR perak aus</string>
+    <string name="pro_perk_pdf">Dossier PDF Penilaian Provenance &amp; Estate siap klien</string>
+    <string name="pro_perk_sync">Vault Cloud Firestore terenkripsi multi-perangkat</string>
+    <string name="pro_perk_watch">Daftar pantau pembuat tersimpan &amp; analitik flip kategori</string>
+    <string name="badge_best_value">NILAI TERBAIK</string>
+    <string name="plan_yearly_title">Pass Kurator Tahunan</string>
+    <string name="plan_monthly_title">Pass Lapangan Bulanan</string>
+    <string name="plan_lifetime_title">Buka Studio Seumur Hidup</string>
+    <string name="action_subscribe">Buka Paket</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+    <string name="banner_pending_purchase">Pembelian Play Store Anda menunggu konfirmasi. Pro terbuka otomatis setelah selesai.</string>
+</resources>

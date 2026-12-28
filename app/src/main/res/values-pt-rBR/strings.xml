@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KilnMark</string>
+    <string name="app_tagline">Atlas de Contrastes de Prata e Cerâmica</string>
+    <string name="tile_hallmark_macro">Macro de Contrastes</string>
+    <string name="shortcut_macro_short">Scan Macro</string>
+    <string name="shortcut_macro_long">Escaneamento Macro de Contrastes</string>
+    <string name="shortcut_matrix_short">Matriz de Datas</string>
+    <string name="shortcut_matrix_long">Matriz de Letras de Data em Prata</string>
+    <string name="widget_title">Curador KilnMark</string>
+    <string name="widget_description">Último achado de brechó, margem líquida e scan rápido de contraste.</string>
+    <string name="widget_empty_title">Pronto para o garimpo</string>
+    <string name="widget_empty_sub">Toque para decodificar marcas de prata e porcelana</string>
+    <string name="widget_cta_matrix">Atlas</string>
+    <string name="widget_cta_macro">Scan Macro</string>
+
+    <string name="mode_silver_assay">Ensaio de Prata</string>
+    <string name="mode_porcelain_diamond">Porcelana e Diamante</string>
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_free_tier">GRÁTIS</string>
+    <string name="cd_settings">Abrir Configurações e Assinatura Pro</string>
+    <string name="cd_canvas_assay">Punção interativa de prata para %1$s, letra %2$s, ano %3$d</string>
+    <string name="cd_canvas_diamond">Diamante de registro britânico interativo para %1$d, %2$s %3$d</string>
+    <string name="cd_year_prev">Ano anterior</string>
+    <string name="cd_year_next">Próximo ano</string>
+    <string name="cd_close_sheet">Fechar painel</string>
+    <string name="cd_delete_item">Remover item</string>
+
+    <string name="label_era_timeline">LINHA DO TEMPO DAS ERAS</string>
+    <string name="label_assay_office">Casa de Ensaio</string>
+    <string name="label_town_mark">Marca da Cidade</string>
+    <string name="label_purity_standard">Padrão de Pureza</string>
+    <string name="label_date_cycle">Ciclo de Datas</string>
+    <string name="label_duty_mark">Marca de Imposto Real</string>
+    <string name="label_diamond_class">Classe da Patente</string>
+    <string name="label_diamond_decoded">Data da Patente Decodificada</string>
+    <string name="label_diamond_parcel">Lote nº</string>
+    <string name="label_estimated_cycle">Ciclo correspondente mais próximo (além da faixa principal)</string>
+
+    <string name="action_stamp_matrix">Matriz de Selos</string>
+    <string name="action_flip_log">Margem &amp; Registro</string>
+    <string name="action_macro_ai">Macro IA</string>
+    <string name="action_watchlist">Lista de Interesse</string>
+    <string name="action_save_find">Salvar Achado</string>
+    <string name="action_open_matrix">Explorar Matriz Completa</string>
+    <string name="action_bookmark_maker">Seguir Fabricante</string>
+
+    <string name="sheet_matrix_title">Matriz de Selos &amp; Proteção EPNS</string>
+    <string name="sheet_matrix_sub">Toque em qualquer letra de data ou motivo de verso para fixar na linha do tempo.</string>
+    <string name="tab_date_letters">Letras de Data</string>
+    <string name="tab_electroplate">Proteção EPNS</string>
+    <string name="tab_porcelain_motifs">Motivos de Porcelana</string>
+    <string name="tab_kiln_codes">Forno &amp; Nº Rd.</string>
+    <string name="hint_search_marks">Buscar fabricante, marca ou código…</string>
+    <string name="label_rd_number_input">Nº Rd. Pós-1884</string>
+    <string name="label_wedgwood_input">Código Wedgwood de 3 Letras</string>
+    <string name="label_rd_estimate">Estimativa da Era do Design</string>
+    <string name="label_wedgwood_decode">Decodificação de Forno</string>
+    <string name="label_repro_alert">Verificação de Reprodução</string>
+
+    <string name="sheet_flip_title">Margem de Revenda &amp; Registro de Achados</string>
+    <string name="label_purchase_price">Compra (R$)</string>
+    <string name="label_sale_price">Venda Est. (R$)</string>
+    <string name="label_shipping_cost">Frete (R$)</string>
+    <string name="label_restoration_cost">Preparo / Polimento (R$)</string>
+    <string name="label_platform_fees">Canal de Venda</string>
+    <string name="label_net_profit">Lucro Líquido</string>
+    <string name="label_roi_pct">ROI</string>
+    <string name="label_breakeven">Ponto de Equilíbrio</string>
+    <string name="rating_strong">Ótima Revenda</string>
+    <string name="rating_moderate">Moderada</string>
+    <string name="rating_thin">Margem Estreita</string>
+    <string name="rating_pass">Descartar / Prejuízo</string>
+
+    <string name="section_saved_finds">Achados Salvos</string>
+    <string name="empty_finds_title">Nenhum achado registrado</string>
+    <string name="empty_finds_body">Salve um contraste decodificado do Atlas ou anexe uma foto para acompanhar margens reais de revenda.</string>
+    <string name="action_pick_photo">Anexar Foto</string>
+    <string name="action_log_current_find">Registrar Marca Atual</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="action_export_text">Compartilhar Resumo</string>
+    <string name="action_export_pdf">PDF de Avaliação (Pro)</string>
+    <string name="action_export_json">Backup JSON</string>
+    <string name="action_import_json">Restaurar JSON</string>
+
+    <string name="sheet_macro_title">Decodificador Macro IA de Contrastes</string>
+    <string name="sheet_macro_sub">OCR macro de selos com Gemini 2.5 Flash e detector de reproduções.</string>
+    <string name="hint_macro_clues">Pistas opcionais da marca (ex.: Âncora, espadas Meissen, EPNS)</string>
+    <string name="action_capture_photo">Câmera Macro</string>
+    <string name="action_pick_gallery">Galeria de Fotos</string>
+    <string name="action_run_ai_decode">Decodificar Contraste</string>
+    <string name="label_ai_live">Gemini 2.5 Flash ao Vivo</string>
+    <string name="label_ai_offline">Motor de Prévia Offline</string>
+    <string name="label_confidence">Confiança</string>
+    <string name="action_save_ai_find">Salvar Achado de IA</string>
+    <string name="banner_pro_required">Desbloqueie o KilnMark Pro para escaneamentos macro Gemini 2.5 Flash, dossiês PDF e sincronização na nuvem.</string>
+
+    <string name="sheet_watchlist_title">Fabricantes Monitorados &amp; Análises</string>
+    <string name="label_watch_maker_name">Nome do Fabricante / Fábrica</string>
+    <string name="label_watch_max_price">Teto de Compra (R$)</string>
+    <string name="action_add_watch">Adicionar à Lista</string>
+    <string name="empty_watchlist">Nenhum fabricante monitorado ainda. Toque em Seguir Fabricante em qualquer marca ou adicione acima.</string>
+    <string name="section_category_analytics">Análise de Revenda por Categoria</string>
+
+    <string name="sheet_settings_title">Configurações do Curador &amp; Cofre</string>
+    <string name="section_pro_status">Assinatura KilnMark Pro</string>
+    <string name="action_manage_pro">Ver Planos Pro</string>
+    <string name="label_debug_pro_preview">Alternar Prévia Pro (Offline / Testes QA)</string>
+    <string name="label_dynamic_color">Paleta Dinâmica Material You</string>
+    <string name="section_cloud_sync">Cofre na Nuvem Multidispositivo (Pro)</string>
+    <string name="action_google_signin">Entrar com Google</string>
+    <string name="action_google_signout">Sair</string>
+    <string name="action_sync_now">Sincronizar Agora</string>
+    <string name="label_offline_engine_info" formatted="false">Atlas de Ensaios &amp; Porcelana 100% Offline Ativo</string>
+
+    <string name="sheet_paywall_title">Assine o KilnMark Pro</string>
+    <string name="sheet_paywall_sub">Feito para garimpeiros de antiguidades, inventariantes e negociantes de prata.</string>
+    <string name="pro_perk_ai">OCR macro Gemini 2.5 Flash para selos e prata desgastada</string>
+    <string name="pro_perk_pdf">Dossiês em PDF de procedência e avaliação para clientes</string>
+    <string name="pro_perk_sync">Cofre criptografado no Cloud Firestore em vários dispositivos</string>
+    <string name="pro_perk_watch">Listas de fabricantes monitorados e análises por categoria</string>
+    <string name="badge_best_value">MELHOR VALOR</string>
+    <string name="plan_yearly_title">Passe Anual de Curador</string>
+    <string name="plan_monthly_title">Passe Mensal de Campo</string>
+    <string name="plan_lifetime_title">Desbloqueio Vitalício Studio</string>
+    <string name="action_subscribe">Desbloquear Plano</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+    <string name="banner_pending_purchase">Sua compra na Play Store aguarda confirmação. O Pro será liberado automaticamente.</string>
+</resources>
