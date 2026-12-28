@@ -2,7 +2,7 @@
 
 **Yürürlük Tarihi:** 28 Aralık 2026  
 **Yayıncı:** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**İletişim:** maanindersinghsidhu@gmail.com  
+**İletişim:** support@northfieldsoftware.co.uk  
 **Web Referansı:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. Çevrimdışı Öncelikli Mimari
@@ -18,4 +18,4 @@ KilnMark'ın temel gümüş ayar gezgini, İngiliz tescil elmas çözücüsü, p
 - **Google Play Faturalandırma:** Abonelikler ve ömür boyu kilit açma işlemleri doğrudan Google Play tarafından işlenir. KilnMark ödeme kartı detaylarını toplamaz veya saklamaz.
 
 ## 4. Veri Silme & Dışa Aktarma
-Yerel defterinizin tamamını istediğiniz zaman CSV, Düz Metin, PDF (Pro) veya JSON yedeği aracılığıyla dışa aktarabilir, uygulamadaki bireysel kayıtları silebilir veya isteğe bağlı bulut senkronizasyonlu kayıtların silinmesini istemek için `maanindersinghsidhu@gmail.com` adresine başvurabilirsiniz.
+Yerel defterinizin tamamını istediğiniz zaman CSV, Düz Metin, PDF (Pro) veya JSON yedeği aracılığıyla dışa aktarabilir, uygulamadaki bireysel kayıtları silebilir veya isteğe bağlı bulut senkronizasyonlu kayıtların silinmesini istemek için `support@northfieldsoftware.co.uk` adresine başvurabilirsiniz.

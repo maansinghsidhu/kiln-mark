@@ -2,7 +2,7 @@
 
 **تاريخ السريان:** 28 ديسمبر 2026  
 **الناشر:** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**الجهة الاتصالية:** maanindersinghsidhu@gmail.com  
+**الجهة الاتصالية:** support@northfieldsoftware.co.uk  
 **مرجع الويب:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. بنية العمل بدون إنترنت أولاً
@@ -18,4 +18,4 @@
 - **فواتير Google Play:** تتم معالجة الاشتراكات وعمليات فتح الميزات مدى الحياة مباشرة بواسطة Google Play. لا تجمع KilnMark أو تخزن تفاصيل بطاقات الدفع.
 
 ## 4. حذف البيانات وتصديرها
-يمكنك تصدير سجلك المحلي بالكامل في أي وقت عبر ملفات CSV، أو نص عادي، أو PDF (للإصدار الاحترافي)، أو نسخة احتياطية بصيغة JSON، أو حذف سجلات فردية داخل التطبيق، أو الاتصال عبر `maanindersinghsidhu@gmail.com` لطلب حذف أي سجلات متزامنة سحابياً اختيارية.
+يمكنك تصدير سجلك المحلي بالكامل في أي وقت عبر ملفات CSV، أو نص عادي، أو PDF (للإصدار الاحترافي)، أو نسخة احتياطية بصيغة JSON، أو حذف سجلات فردية داخل التطبيق، أو الاتصال عبر `support@northfieldsoftware.co.uk` لطلب حذف أي سجلات متزامنة سحابياً اختيارية.

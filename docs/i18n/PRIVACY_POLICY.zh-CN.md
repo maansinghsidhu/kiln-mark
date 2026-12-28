@@ -2,7 +2,7 @@
 
 **生效日期：** 2026年12月28日  
 **发布者：** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**联系邮箱：** maanindersinghsidhu@gmail.com  
+**联系邮箱：** support@northfieldsoftware.co.uk  
 **网页参考：** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. 离线优先架构
@@ -18,4 +18,4 @@ KilnMark 的核心白银检测浏览器、英国注册钻石解码器、瓷器�
 - **Google Play 计费：** 订阅和永久解锁由 Google Play 直接处理。KilnMark 不会收集或存储任何支付卡明细。
 
 ## 4. 数据删除与导出
-您可以随时通过 CSV、纯文本、PDF (Pro) 或 JSON 备份导出您的整个本地账本，在应用中删除单个记录，或联系 `maanindersinghsidhu@gmail.com` 请求删除可选的云同步记录。
+您可以随时通过 CSV、纯文本、PDF (Pro) 或 JSON 备份导出您的整个本地账本，在应用中删除单个记录，或联系 `support@northfieldsoftware.co.uk` 请求删除可选的云同步记录。

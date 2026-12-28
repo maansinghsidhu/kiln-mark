@@ -2,7 +2,7 @@
 
 **Data di Efficacia:** 28 dicembre 2026  
 **Editore:** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**Contatto:** maanindersinghsidhu@gmail.com  
+**Contatto:** support@northfieldsoftware.co.uk  
 **Riferimento Web:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. Architettura Offline-First
@@ -18,4 +18,4 @@ Il nucleo di KilnMark — esploratore di saggi d'argento, decodificatore di diam
 - **Google Play Billing:** Abbonamenti e sblocchi a vita sono elaborati direttamente da Google Play. KilnMark non raccoglie né memorizza dati di carte di pagamento.
 
 ## 4. Cancellazione ed Esportazione dei Dati
-Puoi esportare l'intero registro locale in qualsiasi momento tramite CSV, testo semplice, PDF (Pro) o backup JSON, eliminare singoli record nell'app o contattare `maanindersinghsidhu@gmail.com` per richiedere la cancellazione dei record opzionali sincronizzati sul cloud.
+Puoi esportare l'intero registro locale in qualsiasi momento tramite CSV, testo semplice, PDF (Pro) o backup JSON, eliminare singoli record nell'app o contattare `support@northfieldsoftware.co.uk` per richiedere la cancellazione dei record opzionali sincronizzati sul cloud.

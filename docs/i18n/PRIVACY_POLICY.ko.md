@@ -2,7 +2,7 @@
 
 **시행일:** 2026년 12월 28일  
 **발행자:** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**연락처:** maanindersinghsidhu@gmail.com  
+**연락처:** support@northfieldsoftware.co.uk  
 **웹 참조:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. 오프라인 우선 아키텍처
@@ -18,4 +18,4 @@ KilnMark의 핵심 은 시금 탐색기, 영국 등록 다이아몬드 해독기
 - **Google Play 결제:** 구독 및 평생 잠금 해제는 Google Play에서 직접 처리합니다. KilnMark는 결제 카드 세부 정보를 수집하거나 저장하지 않습니다.
 
 ## 4. 데이터 삭제 및 내보내기
-CSV, 일반 텍스트, PDF(Pro) 또는 JSON 백업을 통해 언제든지 전체 로컬 원장을 내보내거나, 앱에서 개별 레코드를 삭제하거나, `maanindersinghsidhu@gmail.com`으로 연락하여 선택적 클라우드 동기화 레코드의 삭제를 요청할 수 있습니다.
+CSV, 일반 텍스트, PDF(Pro) 또는 JSON 백업을 통해 언제든지 전체 로컬 원장을 내보내거나, 앱에서 개별 레코드를 삭제하거나, `support@northfieldsoftware.co.uk`으로 연락하여 선택적 클라우드 동기화 레코드의 삭제를 요청할 수 있습니다.

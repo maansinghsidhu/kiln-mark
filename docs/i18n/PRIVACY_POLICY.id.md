@@ -2,7 +2,7 @@
 
 **Tanggal Berlaku:** 28 Desember 2026  
 **Penerbit:** Northfield Software LTD (89 Queens Head Road, Birmingham, UK)  
-**Kontak:** maanindersinghsidhu@gmail.com  
+**Kontak:** support@northfieldsoftware.co.uk  
 **Referensi Web:** https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#kiln-mark
 
 ## 1. Arsitektur Utamakan-Offline
@@ -18,4 +18,4 @@ Explorer uji kadar perak inti KilnMark, decoder berlian registrasi Inggris, penc
 - **Google Play Billing:** Langganan dan buka kunci seumur hidup diproses langsung oleh Google Play. KilnMark tidak mengumpulkan atau menyimpan detail kartu pembayaran.
 
 ## 4. Penghapusan & Ekspor Data
-Anda dapat mengekspor seluruh buku besar lokal Anda kapan saja melalui CSV, Teks Polos, PDF (Pro), atau cadangan JSON, menghapus catatan individual di aplikasi, atau menghubungi `maanindersinghsidhu@gmail.com` untuk meminta penghapusan catatan yang disinkronkan cloud opsional.
+Anda dapat mengekspor seluruh buku besar lokal Anda kapan saja melalui CSV, Teks Polos, PDF (Pro), atau cadangan JSON, menghapus catatan individual di aplikasi, atau menghubungi `support@northfieldsoftware.co.uk` untuk meminta penghapusan catatan yang disinkronkan cloud opsional.

@@ -27,9 +27,9 @@ appId: com.northfield.kilnmark
     id: "matrix_tab_date_letters"
 - extendedWaitUntil:
     visible:
-      id: "matrix_cell_1900_a"
+      id: "matrix_cell_1824_M"
     timeout: 5000
 - tapOn:
-    id: "matrix_cell_1900_a"
-- assertVisible: "1900"
+    id: "matrix_cell_1824_M"
+- assertVisible: "1835"
 - takeScreenshot: "01-silver-matrix-snapped"

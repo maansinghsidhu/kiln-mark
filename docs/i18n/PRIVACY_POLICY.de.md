@@ -2,7 +2,7 @@
 
 **Gültig ab:** 28. Dezember 2026  
 **Herausgeber:** Northfield Software LTD (89 Queens Head Road, Birmingham, Vereinigtes Königreich)  
-**Kontakt:** maanindersinghsidhu@gmail.com  
+**Kontakt:** support@northfieldsoftware.co.uk  
 
 ## 1. Offline-First Architektur
 KilnMarks Silberbeschau-Explorer, der britische Registrierungsdiamant-Decoder, der Porzellanmarken-Finder, der EPNS-Schutz, der Wiederverkaufs-Rechner und die lokale Room-Datenbank arbeiten zu 100 % offline auf Ihrem Gerät, ohne Anmeldung oder Internetverbindung.
@@ -17,4 +17,4 @@ KilnMarks Silberbeschau-Explorer, der britische Registrierungsdiamant-Decoder, d
 - **Google Play Billing:** Abonnements und einmalige Käufe werden direkt von Google Play abgewickelt. KilnMark erfasst oder speichert keine Zahlungskartendaten.
 
 ## 4. Datenlöschung und -export
-Sie können Ihr gesamtes lokales Protokoll jederzeit über CSV, Klartext, PDF (Pro) oder JSON-Backup exportieren, einzelne Einträge in der App löschen oder sich unter `maanindersinghsidhu@gmail.com` an uns wenden, um die Löschung optionaler Cloud-synchronisierter Datensätze anzufordern.
+Sie können Ihr gesamtes lokales Protokoll jederzeit über CSV, Klartext, PDF (Pro) oder JSON-Backup exportieren, einzelne Einträge in der App löschen oder sich unter `support@northfieldsoftware.co.uk` an uns wenden, um die Löschung optionaler Cloud-synchronisierter Datensätze anzufordern.
