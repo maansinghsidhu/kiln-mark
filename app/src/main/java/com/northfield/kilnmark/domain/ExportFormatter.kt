@@ -45,9 +45,13 @@ object ExportFormatter {
     fun sanitizeCsvCell(raw: String): String {
         val cleaned = raw.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')
         val trimmed = cleaned.trimStart()
-        val dangerousPrefix = trimmed.firstOrNull()?.let { ch ->
-            ch == '=' || ch == '+' || ch == '-' || ch == '@' || ch == '\t' || ch == '\r'
-        } ?: false
+        val firstRaw = cleaned.firstOrNull()
+        val firstTrimmed = trimmed.firstOrNull()
+        val dangerousPrefix =
+            (firstRaw == '=' || firstRaw == '+' || firstRaw == '-' ||
+                firstRaw == '@' || firstRaw == '\t' || firstRaw == '\r') ||
+                (firstTrimmed == '=' || firstTrimmed == '+' ||
+                    firstTrimmed == '-' || firstTrimmed == '@')
         val safeValue = if (dangerousPrefix) "'$cleaned" else cleaned
         val escapedQuotes = safeValue.replace("\"", "\"\"")
         return "\"$escapedQuotes\""

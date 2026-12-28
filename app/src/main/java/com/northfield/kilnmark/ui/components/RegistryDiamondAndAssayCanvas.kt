@@ -62,6 +62,13 @@ private data class CartoucheBox(
     val morph: Float,
 )
 
+private data class DiamondBounds(
+    val cx: Float,
+    val cy: Float,
+    val halfW: Float,
+    val halfH: Float,
+)
+
 private data class CanvasLabelSpec(
     val text: String,
     val centerX: Float,
@@ -193,8 +200,13 @@ private fun DrawScope.drawSilverAssayRow(
     val topY = (size.height - punchHeight) / 2f
     val gap = (size.width - (punchWidth * 3f)) / 4f
 
-    drawTownPunch(decoded, gap, topY, punchWidth, punchHeight, palette, textMeasurer)
-    drawPurityPunch(decoded, gap * 2f + punchWidth, topY, punchWidth, punchHeight, palette, textMeasurer)
+    drawTownPunch(decoded, CartoucheBox(gap, topY, punchWidth, punchHeight, 0.25f), palette, textMeasurer)
+    drawPurityPunch(
+        decoded = decoded,
+        box = CartoucheBox(gap * 2f + punchWidth, topY, punchWidth, punchHeight, 0.75f),
+        palette = palette,
+        textMeasurer = textMeasurer,
+    )
     drawDatePunch(
         decoded = decoded,
         box = CartoucheBox(gap * 3f + punchWidth * 2f, topY, punchWidth, punchHeight, shieldFactor),
@@ -205,26 +217,23 @@ private fun DrawScope.drawSilverAssayRow(
 
 private fun DrawScope.drawTownPunch(
     decoded: DecodedAssayResult,
-    left: Float,
-    topY: Float,
-    w: Float,
-    h: Float,
+    box: CartoucheBox,
     palette: CanvasPalette,
     textMeasurer: TextMeasurer,
 ) {
-    drawCartouche(CartoucheBox(left, topY, w, h, 0.25f), palette.surfaceHigh, palette.primary)
+    drawCartouche(box, palette.surfaceHigh, palette.primary)
     drawTownMarkEmblem(
         officeId = decoded.office.id,
-        center = Offset(left + w / 2f, topY + h * 0.48f),
-        radius = w * 0.26f,
+        center = Offset(box.left + box.width / 2f, box.top + box.height * 0.48f),
+        radius = box.width * 0.26f,
         ink = palette.primary,
     )
     drawCenteredLabel(
         textMeasurer,
         CanvasLabelSpec(
             text = decoded.office.name.uppercase(),
-            centerX = left + w / 2f,
-            y = topY + h + 6.dp.toPx(),
+            centerX = box.left + box.width / 2f,
+            y = box.top + box.height + 6.dp.toPx(),
             color = palette.onSurface.copy(alpha = 0.72f),
             fontSizeSp = 9.5f,
             serif = false,
@@ -234,28 +243,32 @@ private fun DrawScope.drawTownPunch(
 
 private fun DrawScope.drawPurityPunch(
     decoded: DecodedAssayResult,
-    left: Float,
-    topY: Float,
-    w: Float,
-    h: Float,
+    box: CartoucheBox,
     palette: CanvasPalette,
     textMeasurer: TextMeasurer,
 ) {
     drawCartouche(
-        CartoucheBox(left, topY, w, h, 0.75f),
+        box,
         palette.surfaceHigh,
         palette.onSurface.copy(alpha = 0.65f),
     )
     drawCenteredLabel(
         textMeasurer,
-        CanvasLabelSpec(decoded.purity.fineness, left + w / 2f, topY + h * 0.37f, palette.onSurface, 18f, true),
+        CanvasLabelSpec(
+            decoded.purity.fineness,
+            box.left + box.width / 2f,
+            box.top + box.height * 0.37f,
+            palette.onSurface,
+            18f,
+            true,
+        ),
     )
     drawCenteredLabel(
         textMeasurer,
         CanvasLabelSpec(
             "STANDARD",
-            left + w / 2f,
-            topY + h + 6.dp.toPx(),
+            box.left + box.width / 2f,
+            box.top + box.height + 6.dp.toPx(),
             palette.onSurface.copy(alpha = 0.72f),
             9.5f,
             false,
@@ -392,59 +405,55 @@ private fun DrawScope.drawBritishRegistryDiamond(
     palette: CanvasPalette,
     textMeasurer: TextMeasurer,
 ) {
-    val cx = size.width * 0.38f
-    val cy = size.height * 0.53f
-    val halfW = minOf(size.width * 0.26f, size.height * 0.55f)
-    val halfH = size.height * 0.41f
+    val bounds = DiamondBounds(
+        cx = size.width * 0.38f,
+        cy = size.height * 0.53f,
+        halfW = minOf(size.width * 0.26f, size.height * 0.55f),
+        halfH = size.height * 0.41f,
+    )
 
-    drawDiamondShapeAndCrest(cx, cy, halfW, halfH, decoded, palette, textMeasurer)
-    drawDiamondQuadrants(cx, cy, halfW, halfH, decoded, palette, textMeasurer)
+    drawDiamondShapeAndCrest(bounds, decoded, palette, textMeasurer)
+    drawDiamondQuadrants(bounds, decoded, palette, textMeasurer)
     drawDiamondLegendPanel(decoded, periodProgress, palette, textMeasurer)
 }
 
 private fun DrawScope.drawDiamondShapeAndCrest(
-    cx: Float,
-    cy: Float,
-    halfW: Float,
-    halfH: Float,
+    bounds: DiamondBounds,
     decoded: DecodedDiamondResult,
     palette: CanvasPalette,
     textMeasurer: TextMeasurer,
 ) {
-    val crestCenter = Offset(cx, cy - halfH - 6.dp.toPx())
+    val crestCenter = Offset(bounds.cx, bounds.cy - bounds.halfH - 6.dp.toPx())
     drawCircle(color = palette.primary, radius = 14.dp.toPx(), center = crestCenter)
     drawCenteredLabel(
         textMeasurer,
         CanvasLabelSpec(decoded.diamondClass.roman, crestCenter.x, crestCenter.y - 8.dp.toPx(), Color.White, 11f, true),
     )
     val diamond = Path().apply {
-        moveTo(cx, cy - halfH)
-        lineTo(cx + halfW, cy)
-        lineTo(cx, cy + halfH)
-        lineTo(cx - halfW, cy)
+        moveTo(bounds.cx, bounds.cy - bounds.halfH)
+        lineTo(bounds.cx + bounds.halfW, bounds.cy)
+        lineTo(bounds.cx, bounds.cy + bounds.halfH)
+        lineTo(bounds.cx - bounds.halfW, bounds.cy)
         close()
     }
     drawPath(diamond, color = palette.surfaceHigh)
     drawPath(diamond, color = palette.primary, style = Stroke(width = 2.4.dp.toPx()))
     drawLine(
         palette.primary.copy(alpha = 0.7f),
-        Offset(cx - halfW * 0.5f, cy - halfH * 0.5f),
-        Offset(cx + halfW * 0.5f, cy + halfH * 0.5f),
+        Offset(bounds.cx - bounds.halfW * 0.5f, bounds.cy - bounds.halfH * 0.5f),
+        Offset(bounds.cx + bounds.halfW * 0.5f, bounds.cy + bounds.halfH * 0.5f),
         1.4f,
     )
     drawLine(
         palette.primary.copy(alpha = 0.7f),
-        Offset(cx + halfW * 0.5f, cy - halfH * 0.5f),
-        Offset(cx - halfW * 0.5f, cy + halfH * 0.5f),
+        Offset(bounds.cx + bounds.halfW * 0.5f, bounds.cy - bounds.halfH * 0.5f),
+        Offset(bounds.cx - bounds.halfW * 0.5f, bounds.cy + bounds.halfH * 0.5f),
         1.4f,
     )
 }
 
 private fun DrawScope.drawDiamondQuadrants(
-    cx: Float,
-    cy: Float,
-    halfW: Float,
-    halfH: Float,
+    bounds: DiamondBounds,
     decoded: DecodedDiamondResult,
     palette: CanvasPalette,
     textMeasurer: TextMeasurer,
@@ -455,23 +464,30 @@ private fun DrawScope.drawDiamondQuadrants(
     val bottomVal = if (isP1) decoded.parcelNumber.toString() else decoded.monthCode
     val leftVal = if (isP1) decoded.monthCode else decoded.parcelNumber.toString()
 
-    val yearCenter = if (isP1) Offset(cx, cy - halfH * 0.56f) else Offset(cx + halfW * 0.52f, cy)
+    val yearCenter = if (isP1) {
+        Offset(bounds.cx, bounds.cy - bounds.halfH * 0.56f)
+    } else {
+        Offset(bounds.cx + bounds.halfW * 0.52f, bounds.cy)
+    }
     drawCircle(color = palette.secondary.copy(alpha = 0.25f), radius = 15.dp.toPx(), center = yearCenter)
 
     val topColor = if (isP1) palette.secondary else palette.onSurface
     val rightColor = if (!isP1) palette.secondary else palette.onSurface
-    drawCenteredLabel(textMeasurer, CanvasLabelSpec(topVal, cx, cy - halfH * 0.68f, topColor, 13f, true))
     drawCenteredLabel(
         textMeasurer,
-        CanvasLabelSpec(rightVal, cx + halfW * 0.52f, cy - 9.dp.toPx(), rightColor, 13f, true),
+        CanvasLabelSpec(topVal, bounds.cx, bounds.cy - bounds.halfH * 0.68f, topColor, 13f, true),
     )
     drawCenteredLabel(
         textMeasurer,
-        CanvasLabelSpec(bottomVal, cx, cy + halfH * 0.34f, palette.onSurface, 13f, true),
+        CanvasLabelSpec(rightVal, bounds.cx + bounds.halfW * 0.52f, bounds.cy - 9.dp.toPx(), rightColor, 13f, true),
     )
     drawCenteredLabel(
         textMeasurer,
-        CanvasLabelSpec(leftVal, cx - halfW * 0.52f, cy - 9.dp.toPx(), palette.onSurface, 13f, true),
+        CanvasLabelSpec(bottomVal, bounds.cx, bounds.cy + bounds.halfH * 0.34f, palette.onSurface, 13f, true),
+    )
+    drawCenteredLabel(
+        textMeasurer,
+        CanvasLabelSpec(leftVal, bounds.cx - bounds.halfW * 0.52f, bounds.cy - 9.dp.toPx(), palette.onSurface, 13f, true),
     )
 }
 

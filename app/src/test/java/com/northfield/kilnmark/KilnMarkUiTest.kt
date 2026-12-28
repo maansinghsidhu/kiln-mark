@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.kilnmark.data.local.KilnMarkDatabase
@@ -60,13 +61,13 @@ class KilnMarkUiTest {
         }
 
         composeRule.onNodeWithTag("canvas_hallmark_scrubber").assertIsDisplayed()
-        composeRule.onNodeWithTag("txt_decoded_date_letter").assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_decoded_date_letter").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithTag("tab_mode_porcelain").performClick()
-        composeRule.onNodeWithTag("card_decoded_diamond").assertIsDisplayed()
+        composeRule.onNodeWithTag("tab_mode_porcelain").performScrollTo().performClick()
+        composeRule.onNodeWithTag("card_decoded_diamond").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithTag("btn_year_prev").performClick()
-        composeRule.onNodeWithTag("txt_selected_year").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_year_prev").performScrollTo().performClick()
+        composeRule.onNodeWithTag("txt_selected_year").performScrollTo().assertIsDisplayed()
     }
 
     @Test

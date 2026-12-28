@@ -345,13 +345,11 @@ object PorcelainBackstampEngine {
         motif: MotifCategory? = null,
         query: String = "",
     ): List<PorcelainBackstampEntry> {
-        val clean = query.trim()
+        val tokens = query.trim().lowercase().split(Regex("\\s+")).filter { it.length >= 2 }
         return backstamps.filter { entry ->
             val motifOk = motif == null || entry.motif == motif
-            val textOk = clean.isEmpty() ||
-                entry.maker.contains(clean, ignoreCase = true) ||
-                entry.origin.contains(clean, ignoreCase = true) ||
-                entry.visualSignature.contains(clean, ignoreCase = true)
+            val haystack = "${entry.maker} ${entry.origin} ${entry.visualSignature}".lowercase()
+            val textOk = tokens.isEmpty() || tokens.any { token -> haystack.contains(token) }
             motifOk && textOk
         }
     }
